@@ -16,7 +16,7 @@ base = css[css.index(":root {"):css.index("#sky {")]
 btn = block(".btn {", ".btn.ghost:hover") + ".btn.ghost:hover { border-color: var(--star); }\n"
 cbt = block("/* ---------- CBT 모의고사 사이드바", "@media (min-width: 900px) { body.cbt-on")
 page = block("/* ---------- 시험 페이지 (exam.html)")
-extra = block("/* ---------- 모바일 최적화") + """
+extra = block("/* ---------- 모바일 최적화", "/* ---------- 첫 페이지 대표 별자리 모양") + """
 .exam-wrap { padding-top: 40px; }
 .exam-hero em { font-style: normal; color: var(--star); }
 """

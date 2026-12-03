@@ -1,7 +1,7 @@
 /* 별자리 퀴즈 게임 '별 징검다리 점프' 스타일 (index.html #quizBox, 동작은 js/quiz-game.js)
    색은 css/style.css의 :root 변수(--star, --panel 등)를 쓴다. */
 
-.qg { max-width: 720px; }
+.qg { width: 100%; }
 .qg-pixel, .qg-hud, .qg-pad-no, .qg-pop, .qg-map p, .qg-result-stats { font-family: ui-monospace, "Consolas", "D2Coding", monospace; letter-spacing: .02em; }
 
 /* 위: 하트 · 단계 · 점수 */
@@ -15,7 +15,7 @@
 .qg-score { color: var(--star); }
 
 /* 가운데: 게임 화면 */
-.qg-scene { position: relative; height: 270px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(to bottom, #0f0b1a, #1d1529 60%, #2d2424); }
+.qg-scene { position: relative; height: 300px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(to bottom, #0f0b1a, #1d1529 60%, #2d2424); }
 .qg-scene[hidden] { display: none; }
 .qg-sky {
   --pan: 0; position: absolute; inset: 0; opacity: .8; transition: background-position .6s ease-in-out;
