@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>북두칠성 CBT 모의고사 | 별자리 스페이스</title>
+  <meta name="description" content="북두칠성 CBT 모의고사 10문항. 제한 시간 안에 풀고 점수와 해설을 확인하세요.">
+  <meta name="theme-color" content="#2d2424">
+  <!-- 이 파일 하나로 동작한다(외부 CSS·JS 없음). 원본: css/style.css, js/cbt-data.js, js/cbt.js / 다시 만들기: python tools/build-cbt-single.py -->
+  <style>
+:root {
+  --bg: #2d2424;
+  --panel: #3a2f2f;
+  --panel-2: #463939;
+  --line: #5a4a4a;
+  --text: #f2f2f5;
+  --muted: #cbbdbd;
+  --star: #ffe9a8;
+  --accent: #c9b6ff;
+  --ok: #7fe0b0;
+  --no: #ff8a8a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; color-scheme: dark; }
+body {
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.7;
+}
+.btn {
+  display: inline-block; padding: 12px 26px; border-radius: 999px; text-decoration: none; font-weight: 700;
+  background: var(--star); color: #000; border: 0; cursor: pointer; font-size: .98rem; font-family: inherit;
+}
+.btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); margin-left: 8px; }
+.btn.ghost:hover { border-color: var(--star); }
+/* ---------- CBT 모의고사 사이드바 (seasons.html) ---------- */
+.cbt-badge { display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 6px; font-size: .68rem; font-weight: 800; letter-spacing: .04em; color: #1a1414; background: var(--star); vertical-align: 2px; }
+.cbt-panel { position: fixed; top: 0; right: 0; z-index: 60; width: min(420px, 100%); height: 100vh; height: 100dvh; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, #3d3131, #241c1c); border-left: 1px solid var(--line); box-shadow: -18px 0 40px rgba(0, 0, 0, .45); transform: translateX(105%); transition: transform .3s ease; }
+.cbt-panel.open { transform: none; }
+.cbt-head { display: flex; align-items: flex-start; gap: 10px; }
+.cbt-head > div:first-child { flex: 1; }
+.cbt-kicker { color: var(--accent); font-size: .75rem; font-weight: 700; letter-spacing: .06em; margin: 0; }
+.cbt-title { margin: 2px 0 0; font-size: 1.35rem; }
+.cbt-timer { font-variant-numeric: tabular-nums; font-weight: 800; font-size: 1.05rem; padding: 6px 10px; border-radius: 10px; background: rgba(0, 0, 0, .3); border: 1px solid var(--line); color: var(--star); }
+.cbt-timer.warn { color: var(--no); border-color: var(--no); }
+.cbt-timer.end { color: var(--muted); }
+.cbt-close { background: none; border: 0; color: var(--muted); font-size: 1.6rem; line-height: 1; cursor: pointer; padding: 2px 6px; }
+.cbt-close:hover { color: var(--text); }
+.cbt-info { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: .82rem; color: var(--muted); padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.cbt-progress { color: var(--text); font-weight: 700; }
+.cbt-nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.cbt-num { padding: 7px 0; border-radius: 8px; border: 1px solid var(--line); background: rgba(0, 0, 0, .2); color: var(--muted); font-weight: 700; cursor: pointer; }
+.cbt-num.done { background: rgba(201, 182, 255, .18); border-color: var(--accent); color: var(--text); }
+.cbt-num.ok { background: rgba(127, 224, 176, .16); border-color: var(--ok); color: var(--ok); }
+.cbt-num.no { background: rgba(255, 138, 138, .14); border-color: var(--no); color: var(--no); }
+.cbt-num.cur { outline: 2px solid var(--star); outline-offset: 1px; }
+.cbt-body { flex: 1; }
+.cbt-qno { margin: 0; color: var(--star); font-weight: 800; font-size: .85rem; }
+.cbt-q { margin: 4px 0 12px; font-size: 1.05rem; font-weight: 700; line-height: 1.55; }
+.cbt-choices { display: grid; gap: 8px; }
+.cbt-choice { display: flex; gap: 10px; align-items: flex-start; text-align: left; width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font-size: .95rem; line-height: 1.45; cursor: pointer; }
+.cbt-choice:hover:not(:disabled) { border-color: var(--accent); }
+.cbt-choice:disabled { cursor: default; }
+.cbt-choice.picked { border-color: var(--accent); background: rgba(201, 182, 255, .16); }
+.cbt-choice.right { border-color: var(--ok); background: rgba(127, 224, 176, .14); }
+.cbt-choice.wrong { border-color: var(--no); background: rgba(255, 138, 138, .14); }
+.cbt-mark { color: var(--star); font-weight: 800; }
+.cbt-explain { margin-top: 12px; padding: 12px; border-radius: 10px; background: rgba(0, 0, 0, .25); font-size: .88rem; }
+.cbt-explain p { margin: 0 0 4px; }
+.cbt-explain .why { margin-top: 8px; color: var(--muted); }
+.cbt-result { text-align: center; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0, 0, 0, .25); }
+.cbt-result.pass { border-color: var(--ok); }
+.cbt-result.fail { border-color: var(--no); }
+.cbt-score { margin: 0; font-size: 2rem; font-weight: 800; color: var(--star); }
+.cbt-verdict { margin: 2px 0 6px; font-weight: 700; }
+.cbt-result.pass .cbt-verdict { color: var(--ok); }
+.cbt-result.fail .cbt-verdict { color: var(--no); }
+.cbt-hint { margin: 0; font-size: .78rem; color: var(--muted); }
+.cbt-foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-top: 12px; border-top: 1px solid var(--line); }
+.cbt-foot .btn { margin: 0; cursor: pointer; font: inherit; }
+.cbt-foot .btn:last-child { margin-left: auto; }
+.cbt-foot .btn:disabled { opacity: .4; cursor: default; }
+.cbt-confirm { flex-basis: 100%; margin: 0 0 4px; color: var(--star); font-size: .9rem; }
+.cbt-star-link { align-self: center; background: none; border: 0; color: var(--accent); font: inherit; font-size: .88rem; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+/* ---------- 시험 페이지 (exam.html) ---------- */
+.exam-wrap { max-width: 720px; margin: 0 auto; padding: 28px 16px 56px; }
+.cbt-page { display: flex; flex-direction: column; gap: 16px; padding: 22px; border-radius: 16px; border: 1px solid var(--line); background: linear-gradient(180deg, #3d3131, #241c1c); box-shadow: 0 18px 40px rgba(0, 0, 0, .35); }
+.cbt-page .cbt-nav { grid-template-columns: repeat(10, 1fr); }
+.cbt-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; }
+.cbt-empty { color: var(--muted); text-align: center; }
+@media (max-width: 560px) { .cbt-page { padding: 16px; } .cbt-page .cbt-nav { grid-template-columns: repeat(5, 1fr); } }
+.exam-hero { padding: 24px 0 8px; }
+.exam-hero .tag { color: var(--star); letter-spacing: .3em; font-size: .8rem; margin: 0 0 10px; }
+.exam-hero h1 { margin: 0 0 8px; }
+.exam-hero .sub { color: var(--muted); margin: 0; }
+
+.exam-wrap { padding-top: 40px; }
+.exam-hero em { font-style: normal; color: var(--star); }
+  </style>
+</head>
+<body>
+  <main class="exam-wrap">
+    <section class="exam-hero">
+      <p class="tag">CBT EXAM · 별자리 스페이스</p>
+      <h1>북두칠성 <em>모의고사</em></h1>
+      <p class="sub">보기를 누르거나 숫자 키 1~4로 답을 고르고, ←/→ 키로 문제를 옮겨요. 시간이 다 되면 자동으로 제출돼요.</p>
+    </section>
+    <section class="cbt-page" id="cbt-page" aria-labelledby="cbt-title"></section>
+  </main>
+  <script>
+// CBT 모의고사 문제 (seasons.html 오른쪽 사이드바)
+// 키는 별자리 id(data-star)와 같다. 여기에 있는 별자리를 누르면 가운데 팝업 대신 CBT 시험 창이 열린다.
+//   answer: 정답 보기 번호(1~4)
+window.CBT_DATA = {
+  "ursa-major": {
+    title: "북두칠성",
+    subject: "봄철 별자리",
+    minutes: 10,
+    pass: 60,
+    questions: [
+      {
+        q: "북두칠성은 어느 별자리의 일부일까요?",
+        choices: ["작은곰자리", "큰곰자리", "목동자리", "용자리"],
+        answer: 2,
+        explain: "북두칠성은 큰곰자리의 꼬리와 엉덩이 부분에 해당하는 일곱 별이에요."
+      },
+      {
+        q: "북두칠성을 이루는 밝은 별은 몇 개일까요?",
+        choices: ["5개", "6개", "7개", "9개"],
+        answer: 3,
+        explain: "이름의 '칠(七)'처럼 일곱 개의 별이 국자 모양을 이뤄요."
+      },
+      {
+        q: "북두칠성은 국제천문연맹이 정한 88개 별자리 중 하나일까요?",
+        choices: ["그렇다, 독립된 별자리다", "아니다, 큰곰자리 안의 별 무리다", "아니다, 작은곰자리의 일부다", "그렇다, 봄철 대표 별자리다"],
+        answer: 2,
+        explain: "북두칠성은 공식 별자리가 아니라 큰곰자리 안에서 눈에 띄는 별 무리(성군)예요."
+      },
+      {
+        q: "국자 끝 두 별 사이 거리를 약 몇 배 늘리면 북극성에 닿을까요?",
+        choices: ["약 2배", "약 3배", "약 5배", "약 10배"],
+        answer: 3,
+        explain: "국자 끝 두 별을 이은 방향으로 그 거리의 약 5배를 가면 북극성이 있어요."
+      },
+      {
+        q: "북극성을 찾을 때 길잡이가 되는 국자 끝 두 별의 이름은?",
+        choices: ["미자르와 알코르", "두베와 메라크", "베가와 데네브", "아르크투루스와 스피카"],
+        answer: 2,
+        explain: "두베와 메라크를 '지극성(북극성을 가리키는 별)'이라고 불러요."
+      },
+      {
+        q: "북두칠성 손잡이의 곡선을 따라 내려가면 처음 만나는 밝은 주황색 별은?",
+        choices: ["시리우스", "안타레스", "아르크투루스", "베텔게우스"],
+        answer: 3,
+        explain: "손잡이 곡선을 이어 가면 목동자리의 아르크투루스를 만나요."
+      },
+      {
+        q: "'봄의 대곡선'을 순서대로 바르게 나열한 것은?",
+        choices: ["북두칠성 → 스피카 → 아르크투루스", "북두칠성 → 아르크투루스 → 스피카", "아르크투루스 → 북두칠성 → 레굴루스", "북극성 → 북두칠성 → 스피카"],
+        answer: 2,
+        explain: "북두칠성 손잡이 → 아르크투루스(목동자리) → 스피카(처녀자리)로 이어지는 큰 곡선이에요."
+      },
+      {
+        q: "북두칠성 손잡이의 미자르 바로 옆에 붙어 보이는 희미한 별은?",
+        choices: ["알코르", "알데바란", "알타이르", "알비레오"],
+        answer: 1,
+        explain: "미자르 옆의 희미한 알코르는 옛날 시력 검사에 쓰였다는 이야기가 있어요."
+      },
+      {
+        q: "북쪽 하늘을 바라볼 때, 북두칠성은 하룻밤 동안 북극성을 중심으로 어느 방향으로 돌까요?",
+        choices: ["시계 방향", "시계 반대 방향", "돌지 않는다", "위아래로만 움직인다"],
+        answer: 2,
+        explain: "지구가 서쪽에서 동쪽으로 자전하기 때문에, 북쪽 하늘의 별은 북극성을 중심으로 시계 반대 방향으로 돌아요."
+      },
+      {
+        q: "우리나라에서 저녁 무렵 북두칠성이 하늘 높이 떠서 가장 보기 좋은 계절은?",
+        choices: ["봄", "여름", "가을", "겨울"],
+        answer: 1,
+        explain: "봄 저녁에는 북두칠성이 머리 위 가까이 높이 올라와 찾기 쉬워요. 그래서 봄철 별자리 길잡이로 써요."
+      }
+    ]
+  }
+};
+
+window.CBT_DATA = { "ursa-major": window.CBT_DATA["ursa-major"] };
+
+// CBT 모의고사: 별자리 이름(data-star)을 누르면 오른쪽 사이드바에 시험 창이 열린다.
+// 문제는 js/cbt-data.js(window.CBT_DATA). 문제가 없는 별자리는 기존 가운데 팝업을 연다(main.js).
+// 화면 글자는 모두 textContent로 넣는다(innerHTML 쓰지 않음).
+(() => {
+  const DATA = window.CBT_DATA || {};
+  // 사이드바(seasons.html #cbt-panel) 또는 시험 페이지(exam.html #cbt-page)에 그린다.
+  const panel = document.getElementById("cbt-panel") || document.getElementById("cbt-page");
+  if (!panel) return;
+  const PAGE = panel.id === "cbt-page";
+
+  const MARK = ["①", "②", "③", "④"];
+  const sfx = () => (typeof SFX !== "undefined" ? SFX : null);
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  const btn = (cls, text, onClick) => {
+    const b = el("button", cls, text);
+    b.type = "button";
+    b.addEventListener("click", onClick);
+    return b;
+  };
+
+  // 시험 상태
+  let id = null, exam = null, cur = 0, picks = [], left = 0, timer = null, done = false, confirming = false;
+  let lastFocus = null;
+
+  const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+  const answeredCount = () => picks.filter((p) => p != null).length;
+  const score = () => {
+    const right = exam.questions.filter((q, i) => picks[i] === q.answer).length;
+    return { right, total: exam.questions.length, point: Math.round((right / exam.questions.length) * 100) };
+  };
+
+  const stopTimer = () => { clearInterval(timer); timer = null; };
+  const startTimer = () => {
+    stopTimer();
+    timer = setInterval(() => {
+      left -= 1;
+      const t = panel.querySelector(".cbt-timer");
+      if (t) { t.textContent = fmt(Math.max(left, 0)); t.classList.toggle("warn", left <= 60); }
+      if (left <= 0) submit();
+    }, 1000);
+  };
+
+  function start(examId) {
+    id = examId; exam = DATA[examId];
+    cur = 0; picks = new Array(exam.questions.length).fill(null);
+    left = exam.minutes * 60; done = false; confirming = false;
+    render(); startTimer();
+  }
+
+  function submit() {
+    stopTimer(); done = true; confirming = false; cur = 0;
+    const s = score();
+    render();
+    if (sfx()) s.point >= exam.pass ? sfx().sparkle(7, 0.08) : sfx().click();
+  }
+
+  function pick(n) {
+    if (done) return;
+    picks[cur] = n;
+    sfx()?.click();
+    render();
+  }
+
+  function go(i) {
+    cur = Math.min(Math.max(i, 0), exam.questions.length - 1);
+    confirming = false;
+    render();
+  }
+
+  // ---------- 그리기 ----------
+  function render() {
+    const total = exam.questions.length;
+    const q = exam.questions[cur];
+
+    // 머리: 과목, 남은 시간, 닫기
+    const head = el("header", "cbt-head");
+    const titleBox = el("div");
+    titleBox.append(el("p", "cbt-kicker", `CBT 모의고사 · ${exam.subject}`), el("h2", "cbt-title", exam.title));
+    titleBox.querySelector("h2").id = "cbt-title";
+    const timerBox = el("div", "cbt-timer" + (done ? " end" : left <= 60 ? " warn" : ""), done ? "종료" : fmt(left));
+    timerBox.setAttribute("aria-label", "남은 시간");
+    head.append(titleBox, timerBox);
+    if (!PAGE) {
+      head.append(btn("cbt-close", "×", close));
+      head.lastChild.setAttribute("aria-label", "시험 창 닫기");
+    }
+
+    // 정보 줄
+    const info = el("div", "cbt-info");
+    info.append(
+      el("span", null, `문항 ${total} · 제한 ${exam.minutes}분 · 합격 ${exam.pass}점`),
+      el("span", "cbt-progress", done ? `정답 ${score().right} / ${total}` : `푼 문항 ${answeredCount()} / ${total}`)
+    );
+
+    // 문항 번호판
+    const nav = el("div", "cbt-nav");
+    nav.setAttribute("aria-label", "문항 번호");
+    exam.questions.forEach((qq, i) => {
+      let cls = "cbt-num";
+      if (i === cur) cls += " cur";
+      if (done) cls += picks[i] === qq.answer ? " ok" : " no";
+      else if (picks[i] != null) cls += " done";
+      const b = btn(cls, String(i + 1), () => go(i));
+      b.setAttribute("aria-label", `${i + 1}번 문제`);
+      if (i === cur) b.setAttribute("aria-current", "true");
+      nav.appendChild(b);
+    });
+
+    // 결과(제출 후)
+    const parts = [head, info];
+    if (done) {
+      const s = score();
+      const pass = s.point >= exam.pass;
+      const res = el("div", "cbt-result " + (pass ? "pass" : "fail"));
+      res.append(el("p", "cbt-score", `${s.point}점`), el("p", "cbt-verdict", pass ? "합격이에요!" : `불합격 · 합격 기준 ${exam.pass}점`),
+        el("p", "cbt-hint", "번호판에서 초록은 정답, 빨강은 오답이에요. 번호를 눌러 해설을 보세요."));
+      parts.push(res);
+    }
+    parts.push(nav);
+
+    // 문제
+    const body = el("div", "cbt-body");
+    body.append(el("p", "cbt-qno", `문제 ${cur + 1}`), el("p", "cbt-q", q.q));
+    const list = el("div", "cbt-choices");
+    list.setAttribute("role", "radiogroup");
+    list.setAttribute("aria-label", `${cur + 1}번 보기`);
+    q.choices.forEach((c, k) => {
+      const n = k + 1;
+      let cls = "cbt-choice";
+      if (picks[cur] === n) cls += " picked";
+      if (done && n === q.answer) cls += " right";
+      if (done && picks[cur] === n && n !== q.answer) cls += " wrong";
+      const b = btn(cls, null, () => pick(n));
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", String(picks[cur] === n));
+      b.disabled = done;
+      b.append(el("span", "cbt-mark", MARK[k]), el("span", null, c));
+      list.appendChild(b);
+    });
+    body.appendChild(list);
+    if (done) {
+      const ex = el("div", "cbt-explain");
+      const mine = picks[cur] ? `${MARK[picks[cur] - 1]} ${q.choices[picks[cur] - 1]}` : "고르지 않음";
+      ex.append(el("p", null, `내가 고른 답: ${mine}`), el("p", null, `정답: ${MARK[q.answer - 1]} ${q.choices[q.answer - 1]}`), el("p", "why", q.explain));
+      body.appendChild(ex);
+    }
+    parts.push(body);
+
+    // 아래 버튼
+    const foot = el("footer", "cbt-foot");
+    if (confirming) {
+      const un = total - answeredCount();
+      foot.append(el("p", "cbt-confirm", un ? `안 푼 문제가 ${un}개 있어요. 제출할까요?` : "답안을 제출할까요?"),
+        btn("btn ghost", "계속 풀기", () => { confirming = false; render(); }),
+        btn("btn", "제출", submit));
+    } else {
+      const prev = btn("btn ghost", "◀ 이전", () => go(cur - 1));
+      prev.disabled = cur === 0;
+      const next = btn("btn ghost", "다음 ▶", () => go(cur + 1));
+      next.disabled = cur === total - 1;
+      foot.append(prev, next);
+      if (done) {
+        foot.append(btn("btn", "다시 풀기", () => start(id)));
+      } else {
+        foot.append(btn("btn", "답안 제출", () => { confirming = true; render(); }));
+      }
+    }
+    parts.push(foot);
+
+    // 아래 링크: 사이드바에서는 그림 팝업과 시험 페이지, 시험 페이지에서는 계절 별자리로
+    const links = el("div", "cbt-links");
+    if (PAGE) {
+      const a = el("a", "cbt-star-link", "✦ 계절 별자리 보러 가기");
+      a.href = "seasons.html";
+      links.appendChild(a);
+    } else {
+      if (typeof window.openStar === "function") links.appendChild(btn("cbt-star-link", "✦ 별자리 그림 보기", () => window.openStar(id)));
+      const a = el("a", "cbt-star-link", "시험 페이지에서 크게 보기 ↗");
+      a.href = `exam.html?id=${encodeURIComponent(id)}`;
+      links.appendChild(a);
+    }
+    parts.push(links);
+
+    panel.replaceChildren(...parts);
+  }
+
+  // ---------- 열고 닫기 ----------
+  function open(examId) {
+    if (!DATA[examId]) return false;
+    lastFocus = document.activeElement;
+    if (examId !== id || !exam) start(examId);
+    else { render(); if (!done) startTimer(); }
+    panel.hidden = false;
+    requestAnimationFrame(() => panel.classList.add("open"));
+    document.body.classList.add("cbt-on");
+    panel.querySelector(".cbt-close")?.focus();
+    sfx()?.sparkle(4, 0.06);
+    return true;
+  }
+
+  function close() {
+    stopTimer(); // 닫아 두는 동안 시간은 멈춘다
+    panel.classList.remove("open");
+    document.body.classList.remove("cbt-on");
+    setTimeout(() => { if (!panel.classList.contains("open")) panel.hidden = true; }, 300);
+    lastFocus?.focus?.();
+  }
+
+  // 키보드: 1~4 보기 고르기, ←/→ 문제 이동, Esc 닫기
+  document.addEventListener("keydown", (e) => {
+    if (panel.hidden || document.querySelector("dialog[open]")) return;
+    if (e.key === "Escape") { if (!PAGE) close(); return; }
+    if (!exam || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (/^[1-4]$/.test(e.key) && !done) { pick(Number(e.key)); return; }
+    if (e.key === "ArrowRight") go(cur + 1);
+    if (e.key === "ArrowLeft") go(cur - 1);
+  });
+
+  window.CBT = { has: (k) => !!DATA[k], open, close };
+
+  // 시험 페이지: 주소의 ?id= 시험(없으면 첫 시험)을 바로 시작한다.
+  if (PAGE) {
+    const ids = Object.keys(DATA);
+    const want = new URLSearchParams(location.search).get("id");
+    const first = DATA[want] ? want : ids[0];
+    if (first) start(first);
+    else panel.replaceChildren(el("p", "cbt-empty", "준비된 시험이 없어요."));
+  }
+})();
+
+  </script>
+</body>
+</html>

@@ -352,8 +352,14 @@ if (starDialog && window.CONSTELLATIONS && typeof starDialog.showModal === "func
     SFX.sparkle(c.stars.length, STEP);
   };
 
+  window.openStar = openStar; // CBT 사이드바의 '별자리 그림 보기'에서 쓴다
+  // CBT 문제가 있는 별자리(js/cbt-data.js)는 오른쪽 사이드바 시험 창을, 나머지는 가운데 팝업을 연다.
   document.querySelectorAll("[data-star]").forEach((btn) => {
-    btn.addEventListener("click", () => openStar(btn.dataset.star));
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.star;
+      if (window.CBT && window.CBT.has(id)) window.CBT.open(id);
+      else openStar(id);
+    });
   });
 
   // 효과음 켜기/끄기

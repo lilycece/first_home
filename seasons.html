@@ -32,6 +32,7 @@
           <li class="hide-m"><a href="index.html#guide">찾는 법</a></li>
           <li><a href="constellation-3d.html">별자리 3D</a></li>
           <li><a href="index.html#quiz">퀴즈</a></li>
+          <li><a href="exam.html">모의고사</a></li>
         </ul>
       </nav>
     </div>
@@ -69,7 +70,7 @@
           <div class="grid">
             <div class="card">
               <h3>대표 별자리</h3>
-              <ul><li><button type="button" class="star-link" data-star="ursa-major">큰곰자리 (북두칠성)</button></li><li><button type="button" class="star-link" data-star="bootes">목동자리 · 아르크투루스</button></li><li><button type="button" class="star-link" data-star="virgo">처녀자리 · 스피카</button></li><li><button type="button" class="star-link" data-star="leo">사자자리 · 레굴루스</button></li></ul>
+              <ul><li><button type="button" class="star-link" data-star="ursa-major">큰곰자리 (북두칠성) <span class="cbt-badge">CBT</span></button></li><li><button type="button" class="star-link" data-star="bootes">목동자리 · 아르크투루스</button></li><li><button type="button" class="star-link" data-star="virgo">처녀자리 · 스피카</button></li><li><button type="button" class="star-link" data-star="leo">사자자리 · 레굴루스</button></li></ul>
             </div>
             <div class="card">
               <h3>찾는 법</h3>
@@ -138,6 +139,9 @@
   </main>
 
   <!-- 별자리 팝업 1개를 같이 쓴다. 내용은 js/constellations.js에서 채운다. -->
+  <!-- CBT 모의고사 사이드바: js/cbt.js가 내용을 채운다 -->
+  <aside class="cbt-panel" id="cbt-panel" aria-labelledby="cbt-title" hidden></aside>
+
   <dialog class="star-dialog" id="star-dialog" aria-labelledby="star-dialog-title">
     <div class="dialog-tools">
       <button type="button" class="dialog-sound" aria-pressed="true" title="효과음 켜기/끄기">🔊</button>
@@ -149,7 +153,7 @@
     <ul id="star-dialog-facts"></ul>
     <p class="dialog-note">그림은 실제 별 위치를 단순하게 바꾼 것이에요.</p>
   </dialog>
-  <!-- 공통 푸터: index.html, seasons.html이 같은 내용을 쓴다 -->
+  <!-- 공통 푸터: 모든 페이지가 같은 내용을 쓴다 -->
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
@@ -177,6 +181,7 @@
         <a href="index.html#guide">별자리 찾는 법</a>
         <a href="constellation-3d.html">별자리 3D</a>
         <a href="index.html#quiz">별자리 퀴즈</a>
+        <a href="exam.html">CBT 모의고사</a>
       </nav>
     </div>
     <div class="container footer-bottom">
@@ -185,6 +190,8 @@
   </footer>
 
   <script src="js/constellations.js"></script>
+  <script src="js/cbt-data.js"></script>
+  <script src="js/cbt.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
