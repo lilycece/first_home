@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>별자리 여행 | 밤하늘을 읽는 법</title>
+  <meta name="description" content="계절별 별자리, 대표 별자리 모양, 별자리 찾는 법과 퀴즈로 배우는 별자리 학습 사이트입니다.">
+  <meta property="og:title" content="별자리 여행">
+  <meta property="og:description" content="계절마다 바뀌는 밤하늘, 별자리로 읽어 보세요.">
+  <meta name="theme-color" content="#2d2424">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a class="logo" href="index.html">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <polyline points="4,22 10,18 15,20 20,12 27,8" fill="none" stroke="#c9b6ff" stroke-width="1.2" opacity=".7"/>
+            <circle cx="4" cy="22" r="1.6" fill="#ffe9a8"/><circle cx="10" cy="18" r="1.3" fill="#ffe9a8"/>
+            <circle cx="15" cy="20" r="1.4" fill="#ffe9a8"/><circle cx="20" cy="12" r="1.8" fill="#ffe9a8"/>
+            <circle cx="27" cy="8" r="1.3" fill="#ffe9a8"/>
+          </svg>
+          별자리 여행
+        </a>
+        <ul>
+          <li><a href="seasons.html">계절 별자리</a></li>
+          <li class="hide-m"><a href="#shapes">모양 보기</a></li>
+          <li class="hide-m"><a href="#guide">찾는 법</a></li>
+          <li><a href="constellation-3d.html">별자리 3D</a></li>
+          <li><a href="#quiz">퀴즈</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="tag">CONSTELLATIONS</p>
+        <h1>오늘 밤, <em>별을 잇는</em><br>법을 배워요</h1>
+        <p>계절마다 바뀌는 밤하늘. 밝은 별 몇 개만 알면 별자리가 보이기 시작합니다.</p>
+        <a class="btn" href="seasons.html">계절 별자리 보기</a>
+        <a class="btn ghost" href="#quiz">퀴즈 풀기</a>
+      </div>
+    </section>
+
+    <div class="container layout no-side">
+      <div class="content">
+
+        <section id="seasons">
+          <h2>계절별 별자리</h2>
+          <p class="sub">저녁 9시 무렵, 우리나라 밤하늘 기준이에요.</p>
+          <div class="grid">
+            <a class="card link-card" href="seasons.html#spring" data-season="spring">
+              <p class="season">SPRING · 봄 <span class="now-badge">지금 계절</span></p>
+              <h3>봄의 대곡선</h3>
+              <p class="more">자세히 보기 →</p>
+            </a>
+            <a class="card link-card" href="seasons.html#summer" data-season="summer">
+              <p class="season">SUMMER · 여름 <span class="now-badge">지금 계절</span></p>
+              <h3>여름의 대삼각형</h3>
+              <p class="more">자세히 보기 →</p>
+            </a>
+            <a class="card link-card" href="seasons.html#autumn" data-season="autumn">
+              <p class="season">AUTUMN · 가을 <span class="now-badge">지금 계절</span></p>
+              <h3>가을의 대사각형</h3>
+              <p class="more">자세히 보기 →</p>
+            </a>
+            <a class="card link-card" href="seasons.html#winter" data-season="winter">
+              <p class="season">WINTER · 겨울 <span class="now-badge">지금 계절</span></p>
+              <h3>겨울의 대삼각형</h3>
+              <p class="more">자세히 보기 →</p>
+            </a>
+          </div>
+        </section>
+
+        <section id="shapes">
+          <h2>대표 별자리 모양</h2>
+          <p class="sub">점을 선으로 이으면 그림이 됩니다.</p>
+          <div class="grid">
+            <div class="card figure">
+              <svg viewBox="0 0 100 70" role="img" aria-label="북두칠성 모양">
+                <line x1="10" y1="20" x2="24" y2="18"/><line x1="24" y1="18" x2="36" y2="22"/>
+                <line x1="36" y1="22" x2="48" y2="30"/><line x1="48" y1="30" x2="52" y2="46"/>
+                <line x1="52" y1="46" x2="74" y2="50"/><line x1="74" y1="50" x2="78" y2="32"/>
+                <line x1="78" y1="32" x2="48" y2="30"/>
+                <circle cx="10" cy="20" r="1.6"/><circle cx="24" cy="18" r="1.8"/><circle cx="36" cy="22" r="1.7"/>
+                <circle cx="48" cy="30" r="1.4"/><circle cx="52" cy="46" r="1.6"/><circle cx="74" cy="50" r="1.8"/>
+                <circle cx="78" cy="32" r="1.9"/>
+              </svg>
+              <h3>북두칠성</h3>
+              <p>큰곰자리의 일부. 국자 모양의 일곱 별로, 북극성을 찾는 길잡이예요.</p>
+            </div>
+            <div class="card figure">
+              <svg viewBox="0 0 100 70" role="img" aria-label="오리온자리 모양">
+                <line x1="30" y1="10" x2="68" y2="14"/><line x1="30" y1="10" x2="42" y2="34"/>
+                <line x1="68" y1="14" x2="56" y2="34"/><line x1="42" y1="34" x2="49" y2="35"/>
+                <line x1="49" y1="35" x2="56" y2="34"/><line x1="42" y1="34" x2="32" y2="60"/>
+                <line x1="56" y1="34" x2="70" y2="58"/>
+                <circle cx="30" cy="10" r="2.3"/><circle cx="68" cy="14" r="1.6"/>
+                <circle cx="42" cy="34" r="1.5"/><circle cx="49" cy="35" r="1.5"/><circle cx="56" cy="34" r="1.5"/>
+                <circle cx="32" cy="60" r="1.5"/><circle cx="70" cy="58" r="2.3"/>
+              </svg>
+              <h3>오리온자리</h3>
+              <p>나란한 세 별(허리띠)이 눈에 띄는 겨울 별자리. 붉은 베텔게우스와 푸른 리겔.</p>
+            </div>
+            <div class="card figure">
+              <svg viewBox="0 0 100 70" role="img" aria-label="카시오페이아자리 모양">
+                <line x1="12" y1="24" x2="30" y2="46"/><line x1="30" y1="46" x2="48" y2="28"/>
+                <line x1="48" y1="28" x2="68" y2="44"/><line x1="68" y1="44" x2="86" y2="20"/>
+                <circle cx="12" cy="24" r="1.7"/><circle cx="30" cy="46" r="1.9"/><circle cx="48" cy="28" r="2"/>
+                <circle cx="68" cy="44" r="1.8"/><circle cx="86" cy="20" r="1.7"/>
+              </svg>
+              <h3>카시오페이아자리</h3>
+              <p>W 또는 M 모양의 다섯 별. 북두칠성 반대편에서 북극성을 가리켜요.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="guide">
+          <h2>별자리 찾는 법</h2>
+          <p class="sub">처음이라면 이 순서대로.</p>
+          <div class="steps">
+            <div class="step"><div><h3>어두운 곳으로</h3><p>도시 불빛에서 멀어질수록 별이 많이 보여요. 달이 없는 밤이 좋아요.</p></div></div>
+            <div class="step"><div><h3>눈을 어둠에 익히기</h3><p>휴대폰 화면을 끄고 15~20분 기다리면 희미한 별까지 보입니다.</p></div></div>
+            <div class="step"><div><h3>북극성부터</h3><p>북두칠성 국자 끝 두 별 사이 거리를 약 5배 늘리면 북극성이에요.</p></div></div>
+            <div class="step"><div><h3>밝은 별로 길 잇기</h3><p>계절의 대삼각형·대사각형을 먼저 찾고, 그 주변 별자리로 넓혀 가요.</p></div></div>
+          </div>
+        </section>
+
+        <section id="quiz">
+          <h2>별자리 퀴즈</h2>
+          <p class="sub">보기를 눌러 답을 확인하세요.</p>
+          <div id="quizBox"></div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- 공통 푸터: index.html, seasons.html이 같은 내용을 쓴다 -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="footer-logo">✦ 별자리 여행</p>
+        <p>계절마다 바뀌는 밤하늘을 별자리로 읽는 법을 배우는 곳.</p>
+      </div>
+
+      <div class="footer-contact" id="contact">
+        <h3>문의하기</h3>
+        <p>관측 방법, 별자리 이야기, 수업 자료가 궁금하면 편하게 물어보세요.</p>
+        <div class="footer-btns">
+          <a class="btn" id="mailBtn" href="#">이메일 보내기</a>
+          <a class="btn ghost" id="kakaoBtn" href="#" target="_blank" rel="noopener">카카오톡 문의</a>
+        </div>
+        <dl>
+          <dt>이메일</dt><dd id="mailText">example@example.com</dd>
+          <dt>답변</dt><dd>평일 기준 1~2일</dd>
+        </dl>
+      </div>
+
+      <nav class="footer-links" aria-label="바로가기">
+        <h3>바로가기</h3>
+        <a href="seasons.html">계절별 별자리</a>
+        <a href="index.html#shapes">대표 별자리 모양</a>
+        <a href="index.html#guide">별자리 찾는 법</a>
+        <a href="constellation-3d.html">별자리 3D</a>
+        <a href="index.html#quiz">별자리 퀴즈</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 별자리 여행. 이 사이트는 방문자의 개인정보를 수집하지 않습니다. 문의는 이메일과 카카오톡으로 받습니다.</p>
+    </div>
+  </footer>
+
+  <script src="js/quiz-data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
