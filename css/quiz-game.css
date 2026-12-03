@@ -1,0 +1,144 @@
+/* 별자리 퀴즈 게임 '별 징검다리 점프' 스타일 (index.html #quizBox, 동작은 js/quiz-game.js)
+   색은 css/style.css의 :root 변수(--star, --panel 등)를 쓴다. */
+
+.qg { max-width: 720px; }
+.qg-pixel, .qg-hud, .qg-pad-no, .qg-pop, .qg-map p, .qg-result-stats { font-family: ui-monospace, "Consolas", "D2Coding", monospace; letter-spacing: .02em; }
+
+/* 위: 하트 · 단계 · 점수 */
+.qg-hud { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; font-weight: 800; font-size: .9rem; font-family: ui-monospace, "Consolas", monospace; }
+.qg-hud[hidden] { display: none; }
+.qg-hearts { display: flex; gap: 6px; }
+.qg-heart svg { width: 22px; height: auto; display: block; image-rendering: pixelated; transition: opacity .3s, filter .3s; }
+.qg-heart.lost svg { opacity: .22; filter: grayscale(1); }
+.qg-heart.hit { animation: qg-heart-hit .5s steps(4); }
+.qg-stage { color: var(--muted); }
+.qg-score { color: var(--star); }
+
+/* 가운데: 게임 화면 */
+.qg-scene { position: relative; height: 270px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(to bottom, #0f0b1a, #1d1529 60%, #2d2424); }
+.qg-scene[hidden] { display: none; }
+.qg-sky {
+  --pan: 0; position: absolute; inset: 0; opacity: .8; transition: background-position .6s ease-in-out;
+  background-image:
+    radial-gradient(circle, #fff 0 1px, transparent 1.5px),
+    radial-gradient(circle, #ffe9a8 0 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(201, 182, 255, .8) 0 1.5px, transparent 2px);
+  background-size: 90px 70px, 140px 110px, 230px 160px;
+  background-position: calc(var(--pan) * -1px) 0, calc(var(--pan) * -.6px + 40px) 30px, calc(var(--pan) * -.3px + 100px) 60px;
+}
+@media (prefers-reduced-motion: reduce) { .qg-sky { transition: none; } }
+
+/* 목표 별자리 미니맵 */
+.qg-map { position: absolute; left: 10px; top: 10px; z-index: 2; width: 118px; padding: 4px 6px 2px; border-radius: 8px; background: rgba(0, 0, 0, .38); border: 1px solid rgba(255, 255, 255, .08); }
+.qg-map p { margin: 0; font-size: .62rem; color: var(--muted); }
+.qg-map svg { display: block; width: 100%; height: auto; }
+.qg-map line, .qg-result-sky line { stroke-linecap: round; }
+.qg-map line.off, .qg-result-sky line.off { stroke: rgba(255, 255, 255, .14); stroke-width: .8; stroke-dasharray: 2 2; }
+.qg-map line.on, .qg-result-sky line.on { stroke: rgba(201, 182, 255, .85); stroke-width: 1.2; }
+.qg-map circle.off, .qg-result-sky circle.off { fill: rgba(255, 255, 255, .25); }
+.qg-map circle.on, .qg-result-sky circle.on { fill: var(--star); filter: drop-shadow(0 0 1.5px rgba(255, 233, 168, .9)); }
+.qg-map circle.target { fill: #fff; animation: qg-blink 1s steps(2) infinite; }
+
+/* 발판 별 */
+.qg-pad { position: absolute; z-index: 1; width: 76px; transform: translateX(-50%); cursor: pointer; }
+.qg-pad-base {
+  display: block; height: 14px; background: var(--star); box-shadow: inset 0 -4px 0 #e0a63a, 0 0 16px rgba(255, 233, 168, .45);
+  clip-path: polygon(4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px), 0 4px, 4px 4px);
+}
+.qg-pad-no { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); min-width: 22px; padding: 1px 6px; text-align: center; font-weight: 800; font-size: .8rem; color: #1a1414; background: #f2e7ff; box-shadow: 0 2px 0 rgba(0, 0, 0, .35); }
+.qg-start { left: 14%; top: 74%; cursor: default; }
+.qg-start .qg-pad-base { background: #c9b6ff; box-shadow: inset 0 -4px 0 #8f78d6, 0 0 14px rgba(201, 182, 255, .4); }
+.qg-pad:hover .qg-pad-base { filter: brightness(1.12); }
+.qg-pad.enter { animation: qg-pad-in .35s ease-out backwards; }
+.qg-pad.lit .qg-pad-base { background: #fff6cf; box-shadow: inset 0 -4px 0 #ffd36b, 0 0 26px rgba(255, 233, 168, .95); }
+.qg-pad.answer .qg-pad-base { animation: qg-blink .5s steps(2) 4; background: #7fe0b0; box-shadow: inset 0 -4px 0 #3fae7c, 0 0 18px rgba(127, 224, 176, .7); }
+.qg-pad.shake { animation: qg-shake .26s steps(4); }
+.qg-pad.fall { animation: qg-fall .6s ease-in forwards; }
+.qg-pad.leave { opacity: 0; transition: opacity .35s; }
+
+/* 캐릭터 '반짝이' */
+.qg-hero { position: absolute; left: 0; top: 0; z-index: 3; width: 48px; height: 48px; pointer-events: none; will-change: transform; }
+.qg-hero-in { width: 100%; height: 100%; animation: qg-bob 1s steps(2) infinite; }
+.qg-hero svg, .qg-result-hero svg { width: 100%; height: 100%; display: block; image-rendering: pixelated; filter: drop-shadow(0 0 6px rgba(255, 233, 168, .55)); }
+.qg-hero.blink { animation: qg-hero-blink .9s steps(6); }
+.qg-hero .face, .qg-result-hero .face { display: none; }
+.qg-hero:not([data-face]) .face-normal,
+.qg-hero[data-face="normal"] .face-normal, .qg-hero[data-face="happy"] .face-happy, .qg-hero[data-face="dizzy"] .face-dizzy,
+.qg-result-hero[data-face="happy"] .face-happy, .qg-result-hero[data-face="dizzy"] .face-dizzy { display: inline; }
+
+/* 떠오르는 점수 */
+.qg-pop { position: absolute; z-index: 4; transform: translateX(-50%); font-weight: 800; font-size: 1rem; color: var(--star); text-shadow: 0 2px 0 #000; pointer-events: none; animation: qg-float .95s ease-out forwards; }
+
+/* 아래: 문제와 보기 */
+.qg-panel { margin-top: 14px; }
+.qg-panel[hidden] { display: none; }
+.qg-q { font-weight: 800; font-size: 1.05rem; color: var(--text); margin-bottom: 10px; }
+.qg-opts { display: grid; gap: 8px; }
+.qg-opt { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 14px; text-align: left; font: inherit; color: var(--text); background: var(--panel); border: 2px solid var(--line); border-radius: 10px; cursor: pointer; transition: border-color .2s, transform .1s; }
+.qg-opt:hover:not(:disabled) { border-color: var(--star); }
+.qg-opt:active:not(:disabled) { transform: translateY(2px); }
+.qg-opt:disabled { cursor: default; }
+.qg-opt-no { flex: none; display: grid; place-items: center; width: 26px; height: 26px; font-family: ui-monospace, "Consolas", monospace; font-weight: 800; color: #1a1414; background: #f2e7ff; box-shadow: 0 2px 0 rgba(0, 0, 0, .35); }
+.qg-opt.picked { border-color: var(--accent); }
+.qg-opt.ok { border-color: var(--ok); background: rgba(127, 224, 176, .12); }
+.qg-opt.ok .qg-opt-no { background: var(--ok); }
+.qg-opt.no { border-color: var(--no); background: rgba(255, 138, 138, .12); }
+.qg-opt.no .qg-opt-no { background: var(--no); }
+
+.qg-feedback { margin-top: 12px; padding: 14px; border-radius: 12px; border: 2px solid var(--line); background: rgba(0, 0, 0, .25); animation: qg-fade-up .3s ease-out; }
+.qg-feedback[hidden] { display: none; }
+.qg-feedback.ok { border-color: var(--ok); }
+.qg-feedback.no { border-color: var(--no); }
+.qg-fb-title { font-weight: 800; margin-bottom: 4px; }
+.qg-feedback.ok .qg-fb-title { color: var(--ok); }
+.qg-feedback.no .qg-fb-title { color: var(--no); }
+.qg-fb-why { color: var(--muted); font-size: .92rem; margin-bottom: 12px; }
+.qg-next { display: block; margin-left: auto; }
+.qg-next:disabled { opacity: .5; cursor: default; }
+
+/* 결과: 완성된 별자리 */
+.qg-result { text-align: center; padding: 22px 16px; border-radius: 16px; border: 1px solid var(--line); background: linear-gradient(to bottom, #0f0b1a, #231a2e 70%, #2d2424); }
+.qg-result[hidden] { display: none; }
+.qg-result-hero { width: 64px; height: 64px; margin: 0 auto 6px; animation: qg-bob .8s steps(2) infinite; }
+.qg-result-title { font-size: 1.4rem; font-weight: 800; color: var(--star); }
+.qg-result-sub { color: var(--muted); margin: 2px 0 10px; }
+.qg-result-sky { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; }
+.qg-result-sky circle { transform-box: fill-box; transform-origin: center; animation: qg-dot-in .4s ease-out backwards; }
+.qg-result-sky line.draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: line-draw .4s ease-out forwards; }
+.qg-result-stats { margin: 8px 0 16px; font-weight: 800; color: var(--text); font-size: .9rem; }
+.qg-review { text-align: left; display: grid; gap: 10px; margin-bottom: 16px; }
+.qg-review h3 { font-size: 1rem; }
+.qg-review-card { padding: 12px 14px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); font-size: .9rem; }
+.qg-review-card p { color: var(--muted); }
+.qg-review-card .review-q { color: var(--text); font-weight: 700; margin-bottom: 4px; }
+.qg-review-card .review-mine { color: var(--no); }
+.qg-review-card .review-ok { color: var(--ok); }
+.qg-retry { margin: 0 auto; }
+
+/* 애니메이션 */
+@keyframes qg-bob { 50% { transform: translateY(-3px); } }
+@keyframes qg-blink { 50% { opacity: .3; } }
+@keyframes qg-pad-in { from { opacity: 0; transform: translate(-50%, 8px) scale(.9); } }
+@keyframes qg-dot-in { from { opacity: 0; transform: scale(.2); } }
+@keyframes qg-fade-up { from { opacity: 0; transform: translateY(6px); } }
+@keyframes qg-shake { 25% { transform: translate(calc(-50% - 3px), 0); } 75% { transform: translate(calc(-50% + 3px), 0); } }
+@keyframes qg-fall { to { transform: translate(-50%, 180px) rotate(28deg); opacity: 0; } }
+@keyframes qg-float { from { opacity: 1; transform: translate(-50%, 0); } to { opacity: 0; transform: translate(-50%, -34px); } }
+@keyframes qg-hero-blink { 0%, 100% { opacity: 1; } 16%, 50%, 84% { opacity: .15; } }
+@keyframes qg-heart-hit { 25% { transform: scale(1.4); } 50% { transform: scale(.8); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .qg-hero-in, .qg-result-hero, .qg-map circle.target, .qg-pad.enter, .qg-feedback, .qg-result-sky circle { animation: none; }
+  .qg-result-sky line.draw { animation: none; stroke-dashoffset: 0; }
+}
+
+/* 모바일 */
+@media (max-width: 600px) {
+  .qg-scene { height: 230px; }
+  .qg-pad { width: 60px; }
+  .qg-hero { width: 40px; height: 40px; }
+  .qg-map { width: 96px; }
+  .qg-hud { font-size: .8rem; }
+  .qg-heart svg { width: 18px; }
+  .qg-opt { padding: 13px 12px; }
+}

@@ -16,7 +16,7 @@ base = css[css.index(":root {"):css.index("#sky {")]
 btn = block(".btn {", ".btn.ghost:hover") + ".btn.ghost:hover { border-color: var(--star); }\n"
 cbt = block("/* ---------- CBT 모의고사 사이드바", "@media (min-width: 900px) { body.cbt-on")
 page = block("/* ---------- 시험 페이지 (exam.html)")
-extra = """
+extra = block("/* ---------- 모바일 최적화") + """
 .exam-wrap { padding-top: 40px; }
 .exam-hero em { font-style: normal; color: var(--star); }
 """
@@ -41,7 +41,7 @@ html = f"""<!DOCTYPE html>
     <section class="exam-hero">
       <p class="tag">CBT EXAM · 별자리 스페이스</p>
       <h1>북두칠성 <em>모의고사</em></h1>
-      <p class="sub">보기를 누르거나 숫자 키 1~4로 답을 고르고, ←/→ 키로 문제를 옮겨요. 시간이 다 되면 자동으로 제출돼요.</p>
+      <p class="sub">보기를 눌러 답을 고르세요<span class="kbd-hint">(숫자 키 1~4, ←/→ 키로 문제 이동)</span>. 시간이 다 되면 자동으로 제출돼요.</p>
     </section>
     <section class="cbt-page" id="cbt-page" aria-labelledby="cbt-title"></section>
   </main>

@@ -472,3 +472,168 @@ nav a.active { color: var(--star); }
 .exam-hero .tag { color: var(--star); letter-spacing: .3em; font-size: .8rem; margin: 0 0 10px; }
 .exam-hero h1 { margin: 0 0 8px; }
 .exam-hero .sub { color: var(--muted); margin: 0; }
+
+/* ---------- 첫 페이지 계절 카드: 한 줄에 4개 (태블릿 2×2, 아주 좁으면 1열) ---------- */
+.season-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.season-card { --tone: var(--star); position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 210px; padding: 18px 16px 16px; overflow: hidden; border-top: 3px solid var(--tone); }
+.season-card[data-season="spring"] { --tone: #ffb7c9; }
+.season-card[data-season="summer"] { --tone: #8fd3ff; }
+.season-card[data-season="autumn"] { --tone: #ffc27a; }
+.season-card[data-season="winter"] { --tone: #c9b6ff; }
+.season-card::after { content: ""; position: absolute; right: -30px; top: -30px; width: 110px; height: 110px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--tone) 22%, transparent), transparent 70%); pointer-events: none; }
+.season-card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; min-height: 22px; }
+.season-card .season { color: var(--tone); font-size: .72rem; letter-spacing: .12em; }
+.season-card .now-badge { margin: 0; }
+.season-card-name { font-size: 2rem; font-weight: 800; line-height: 1.1; color: var(--text) !important; margin-top: 4px; }
+.season-card h3 { font-size: 1.02rem; margin: 0; }
+.season-card-stars { font-size: .84rem !important; line-height: 1.5; color: var(--muted); }
+.season-card .more { margin-top: auto; padding-top: 10px; font-size: .85rem; color: var(--tone); }
+.season-card:hover { border-color: var(--tone); border-top-color: var(--tone); }
+.season-card:hover .more { text-decoration: underline; text-underline-offset: 3px; }
+.season-card.is-now { box-shadow: 0 0 0 1px var(--tone), 0 10px 28px color-mix(in srgb, var(--tone) 18%, transparent); border-color: var(--tone); }
+.season-card:focus-visible { outline: 2px solid var(--tone); outline-offset: 2px; }
+@media (max-width: 820px) { .season-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 340px) { .season-cards { grid-template-columns: 1fr; } }
+.season-card .season-card-name { font-size: 2rem; }
+.season-card .now-badge { white-space: nowrap; }
+@media (max-width: 600px) {
+  .logo-text { white-space: nowrap; }
+  nav ul a { white-space: nowrap; }
+  .logo-mascot { display: none; }
+}
+@media (max-width: 420px) {
+  nav ul { gap: 10px; font-size: .8rem; }
+  .season-card { min-height: 0; padding: 14px 12px; }
+  .season-card .season-card-name { font-size: 1.6rem; }
+  .season-card .season { font-size: .66rem; letter-spacing: .08em; }
+}
+/* 모바일 헤더: 로고 한 줄, 메뉴 한 줄 (가로 넘침 방지) */
+@media (max-width: 600px) {
+  nav { height: auto; flex-wrap: wrap; padding: 8px 0 6px; row-gap: 4px; }
+  nav ul { width: 100%; justify-content: space-between; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  nav ul::-webkit-scrollbar { display: none; }
+  .logo-mascot { display: inline-block; height: 26px; }
+}
+
+/* ---------- 모바일 최적화 (터치 기기·좁은 화면) ---------- */
+a, button { -webkit-tap-highlight-color: transparent; }
+button, .btn, .cbt-num, .cbt-choice { touch-action: manipulation; }
+img, svg, canvas { max-width: 100%; }
+/* 손가락으로 누르기 쉽게: 숫자 키 안내는 키보드가 있는 기기에서만 */
+@media (hover: none) {
+  .kbd-hint { display: none; }
+  .card:hover, .season-card:hover { transform: none; }
+}
+.kbd-hint { margin-left: 4px; }
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  /* 별자리 이름 버튼: 누르는 영역을 넓힌다 */
+  .star-link { padding: 6px 0; }
+  .season-block li { min-height: 36px; }
+  /* 모양 카드: 그림이 화면을 다 차지하지 않게 */
+  .figure svg { max-height: 170px; }
+  /* 푸터 바로가기 2열 */
+  .footer-links { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; }
+  .footer-links h3 { grid-column: 1 / -1; }
+  .footer-links a { padding: 6px 0; }
+  .footer-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .footer-btns .btn { margin: 0; text-align: center; padding: 12px 10px; }
+  /* 시험 */
+  .cbt-panel, .cbt-page { gap: 12px; }
+  .cbt-choice { padding: 13px 12px; }
+  .cbt-num { padding: 9px 0; }
+  .cbt-foot .btn { padding: 11px 16px; }
+  .exam-wrap { padding-top: 16px; }
+  /* 별자리 3D: 헤더가 두 줄(약 74px)이라 높이를 맞추고, 버튼 줄은 가로로 넘겨 본다 */
+  .space3d { height: calc(100svh - 74px); }
+  .space-ui { top: 10px; left: 10px; max-width: calc(100% - 20px); gap: 6px; }
+  .space-title { font-size: 1rem; }
+  .space-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .space-row::-webkit-scrollbar { display: none; }
+  .space-row button { flex: none; padding: 7px 12px; }
+  .space-list button { padding: 8px 12px; }
+}
+
+/* ---------- 첫 페이지 대표 별자리 모양: 눌러서 별 잇기 ---------- */
+.draw-card { cursor: pointer; user-select: none; }
+.draw-card:focus-visible { outline: 2px solid var(--star); outline-offset: 3px; }
+.draw-card svg { position: relative; }
+.draw-card svg line { stroke-dasharray: 1; stroke-dashoffset: 1; stroke: rgba(201, 182, 255, .85); stroke-width: .7; stroke-linecap: round; }
+.draw-card svg circle { transform-box: fill-box; transform-origin: center; animation: dot-twinkle 2.6s ease-in-out infinite alternate; animation-delay: calc(var(--j, 0) * -.37s); }
+.draw-card.drawn svg line { animation: line-draw .32s ease-out forwards; animation-delay: calc(.12s + var(--i, 0) * .2s); }
+.draw-card.drawn svg circle { animation: dot-pop .4s ease-out backwards, dot-glow 2.6s ease-in-out .6s infinite alternate; animation-delay: calc(var(--j, 0) * .06s), calc(.6s + var(--j, 0) * -.37s); }
+.draw-card.drawn { border-color: color-mix(in srgb, var(--star) 45%, var(--line)); }
+.draw-hint { margin: -4px 0 8px; font-size: .8rem !important; color: var(--accent) !important; transition: opacity .3s; }
+.draw-card:hover .draw-hint { color: var(--star) !important; }
+@keyframes dot-twinkle { from { opacity: .45; } to { opacity: 1; } }
+@keyframes dot-pop { 0% { transform: scale(.3); } 60% { transform: scale(1.8); } 100% { transform: scale(1); } }
+@keyframes dot-glow { from { filter: drop-shadow(0 0 0 rgba(255, 233, 168, 0)); } to { filter: drop-shadow(0 0 2px rgba(255, 233, 168, .9)); } }
+@media (prefers-reduced-motion: reduce) {
+  .draw-card svg circle, .draw-card.drawn svg circle { animation: none; }
+  .draw-card.drawn svg line { animation: none; stroke-dashoffset: 0; }
+}
+
+/* ---------- 첫 페이지 '별자리 찾는 법': 길찾기 경로형 ---------- */
+.route { position: relative; --dot: 40px; }
+.route::before, .route-fill { content: ""; position: absolute; left: calc(var(--dot) / 2 - 1px); top: calc(var(--dot) / 2); width: 2px; }
+.route::before { bottom: calc(var(--dot) / 2); background: repeating-linear-gradient(to bottom, var(--line) 0 6px, transparent 6px 12px); }
+.route-fill { height: 0; max-height: calc(100% - var(--dot)); background: linear-gradient(to bottom, var(--accent), var(--star)); box-shadow: 0 0 10px rgba(255, 233, 168, .55); border-radius: 2px; z-index: 1; }
+.route-list { list-style: none; display: grid; gap: 18px; margin: 0; padding: 0; }
+.route-list > li { position: relative; display: grid; grid-template-columns: var(--dot) 1fr; gap: 14px; align-items: start; }
+.route-dot { position: relative; z-index: 2; width: var(--dot); height: var(--dot); border-radius: 50%; display: grid; place-items: center; background: var(--panel); border: 2px solid var(--line); color: var(--muted); font-weight: 800; font-size: .95rem; transition: background .35s, border-color .35s, color .35s, box-shadow .35s, transform .35s; }
+.route-start .route-dot { font-size: .68rem; letter-spacing: -.02em; }
+.route-label { align-self: center; color: var(--muted); font-size: .92rem; }
+.route-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; transition: border-color .35s, opacity .35s; }
+.route-card h3 { font-size: 1.02rem; margin: 4px 0 2px; }
+.route-card p { color: var(--muted); font-size: .93rem; }
+.route-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.route-meta span { font-size: .74rem; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--accent); background: rgba(0, 0, 0, .18); }
+.route-list > li.passed .route-dot { background: var(--star); border-color: var(--star); color: #1a1414; box-shadow: 0 0 0 5px rgba(255, 233, 168, .14), 0 0 18px rgba(255, 233, 168, .45); }
+.route-list > li.passed .route-card { border-color: color-mix(in srgb, var(--star) 35%, var(--line)); }
+.route-list > li.passed .route-label { color: var(--text); }
+.route-step:not(.passed) .route-card { opacity: .72; }
+.route-goal .route-dot { font-size: 1.1rem; }
+.route-goal.passed .route-dot { transform: scale(1.12); }
+.route-card.goal { background: linear-gradient(135deg, color-mix(in srgb, var(--star) 14%, var(--panel)), var(--panel)); }
+.route-card.goal a { color: var(--star); font-weight: 700; text-decoration: none; }
+.route-card.goal a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ③ 북극성 찾기 화살표: 두 별 강조 → 5칸 화살표 → 북극성 */
+.polaris-map { position: relative; margin: 12px 0 0; border-radius: 12px; background: radial-gradient(ellipse at 75% 20%, #2a2140, #120e18 70%); border: 1px solid rgba(255, 255, 255, .06); overflow: hidden; }
+.polaris-map svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
+.polaris-map .dipper line { stroke: rgba(201, 182, 255, .45); stroke-width: .8; }
+.polaris-map .dipper circle { fill: #f6efd8; }
+.polaris-map .key-star { fill: var(--star); filter: drop-shadow(0 0 2px rgba(255, 233, 168, .9)); }
+.polaris-map .pointer { stroke: var(--star); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.polaris-map .arrow { stroke: var(--star); stroke-width: 1; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .85; }
+.polaris-map .ticks circle { fill: var(--star); opacity: 0; }
+.polaris-map .ticks text { fill: var(--muted); font-size: 6px; opacity: 0; }
+.polaris-map .lbl { fill: var(--muted); font-size: 7px; }
+.polaris-map .lbl.gold { fill: var(--star); font-size: 8px; font-weight: 700; }
+.polaris-map .lbl.small { font-size: 6px; }
+.polaris-map .polaris { opacity: 0; }
+.polaris-map .polaris .core { fill: #fff; }
+.polaris-map .polaris .halo { fill: rgba(255, 233, 168, .25); transform-box: fill-box; transform-origin: center; }
+.polaris-replay { position: absolute; left: 8px; top: 8px; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .15); background: rgba(0, 0, 0, .35); color: var(--muted); font: inherit; font-size: .75rem; cursor: pointer; opacity: 0; transition: opacity .3s; }
+.polaris-replay:hover { color: var(--text); }
+.polaris-map.play .pointer { animation: line-draw .5s ease-out .2s forwards; }
+.polaris-map.play .arrow { animation: line-draw 1.8s linear .8s forwards; }
+.polaris-map.play .ticks circle, .polaris-map.play .ticks text { animation: fade-in .25s ease-out forwards; animation-delay: calc(.8s + var(--k) * .36s); }
+.polaris-map.play .polaris { animation: fade-in .4s ease-out 2.6s forwards; }
+.polaris-map.play .polaris .halo { animation: polaris-pulse 1.8s ease-in-out 2.6s infinite; }
+.polaris-map.play .polaris-replay { opacity: 1; transition-delay: 3s; }
+@keyframes polaris-pulse { 0%, 100% { transform: scale(1); opacity: .9; } 50% { transform: scale(1.6); opacity: .35; } }
+@media (prefers-reduced-motion: reduce) {
+  .polaris-map .pointer, .polaris-map .arrow { stroke-dashoffset: 0; }
+  .polaris-map .ticks circle, .polaris-map .ticks text, .polaris-map .polaris, .polaris-replay { opacity: 1; }
+  .polaris-map.play * { animation: none !important; }
+  .route-dot, .route-card { transition: none; }
+}
+@media (max-width: 600px) {
+  .route { --dot: 34px; }
+  .route-list { gap: 14px; }
+  .route-list > li { gap: 10px; }
+  .route-card { padding: 14px; }
+  .route-dot { font-size: .85rem; }
+  .route-start .route-dot { font-size: .6rem; }
+}
