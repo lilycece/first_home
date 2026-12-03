@@ -124,7 +124,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 calc(28px + env(safe
 }
 @media (max-width: 600px) {
   nav ul { gap: 12px; font-size: .86rem; }
-  nav ul li.hide-m { display: none; }
+  /* 모바일에서도 메뉴 5개를 모두 보여 준다 (좁으면 가로로 밀어서 보기) */
   .btn.ghost { margin: 10px 0 0; }
 }
 
@@ -638,3 +638,19 @@ img, svg, canvas { max-width: 100%; }
 .logo-badge { width: 34px; height: 34px; flex: none; transition: transform .2s; }
 .logo:hover .logo-badge { transform: rotate(-8deg) scale(1.06); }
 @media (max-width: 600px) { .logo-badge { width: 28px; height: 28px; } }
+
+/* 모바일 메뉴 5개: 한 줄에 맞추고, 아주 좁은 화면은 가로로 밀어서 본다 */
+@media (max-width: 600px) {
+  nav ul { gap: 2px; font-size: .8rem; }
+  nav ul li { flex: none; }
+  nav ul a { display: block; padding: 6px 6px; }
+  nav ul a.active { background: rgba(255, 233, 168, .12); border-radius: 999px; }
+}
+@media (max-width: 360px) { nav ul { font-size: .74rem; } nav ul a { padding: 6px 4px; } }
+@media (max-width: 600px) {
+  nav ul { display: flex; justify-content: space-between; gap: 0; overflow-x: visible; font-size: .78rem; letter-spacing: -.02em; }
+  nav ul a { padding: 6px 4px; }
+}
+@media (max-width: 380px) { nav ul { font-size: .72rem; } nav ul a { padding: 6px 3px; } }
+@media (max-width: 330px) { nav ul { font-size: .68rem; } nav ul a { padding: 6px 2px; } }
+@media (max-width: 340px) { nav ul { justify-content: flex-start; overflow-x: auto; } }
