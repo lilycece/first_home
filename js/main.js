@@ -7,28 +7,14 @@ const nowSeason = month >= 3 && month <= 5 ? "spring"
   : month >= 6 && month <= 8 ? "summer"
   : month >= 9 && month <= 11 ? "autumn" : "winter";
 const seasonNames = { spring: "봄", summer: "여름", autumn: "가을", winter: "겨울" };
-// 첫 화면: 이번 계절 별자리를 실제 적경·적위로 하늘 빈자리에 얹는다.
-// 그림에 그려진 점선은 그대로 두고, 누르는 별은 이 그림만 해당한다.
-(() => {
-  const btn = document.getElementById("heroConst");
-  const data = window.SKY_DATA && window.SKY_DATA.constellations;
-  if (!btn || !data) return;
-  const note = document.getElementById("heroNote");
-  const noteName = document.getElementById("heroNoteName");
-  const noteLink = document.getElementById("heroNoteLink");
-  const NS = "http://www.w3.org/2000/svg";
-  const seasons = {
-    winter: { ids: ["orion"], name: "오리온자리", href: "stories.html?read=winter" },
-    spring: { ids: ["ursa-major"], name: "큰곰자리", href: "stories.html?read=spring" },
-    summer: { ids: ["lyra", "aquila"], name: "거문고자리 · 독수리자리", href: "stories.html?read=summer" },
-    autumn: { ids: ["andromeda"], name: "안드로메다자리", href: "stories.html?read=autumn" }
-  };
-  const spec = seasons[nowSeason];
-  if (!spec || spec.ids.some((id) => !data[id])) return;
 
+// 적경·적위를 평면에 놓아 별자리 모양을 만든다. 동쪽(큰 적경)이 왼쪽.
+function skyFigure(ids) {
+  const data = window.SKY_DATA && window.SKY_DATA.constellations;
+  if (!data || ids.some((id) => !data[id])) return null;
   const rows = [];
   const lines = [];
-  spec.ids.forEach((id) => {
+  ids.forEach((id) => {
     const base = rows.length;
     data[id].stars.forEach((s) => rows.push(s));
     data[id].lines.forEach(([a, b]) => lines.push([base + a, base + b]));
@@ -45,8 +31,7 @@ const seasonNames = { spring: "봄", summer: "여름", autumn: "가을", winter:
     return {
       x: -(cosDec * Math.sin(dRa) / z),
       y: -(Math.sin(dec) * Math.cos(dec0) - cosDec * Math.sin(dec0) * Math.cos(dRa)) / z,
-      mag: s[3],
-      color: s[4] || ""
+      mag: s[3]
     };
   });
   const xs = pts.map((p) => p.x);
@@ -56,27 +41,52 @@ const seasonNames = { spring: "봄", summer: "여름", autumn: "가을", winter:
   const minY = Math.min(...ys);
   const maxY = Math.max(...ys);
   const span = Math.max(maxX - minX, maxY - minY, 0.001);
-  const pad = span * 0.16;
+  return { pts, lines, minX, minY, maxX, maxY, span };
+}
+
+function skySvg(ids, kind) {
+  const fig = skyFigure(ids);
+  if (!fig) return null;
+  const NS = "http://www.w3.org/2000/svg";
+  const pad = fig.span * (kind === "hero" ? 0.22 : 0.14);
   const svg = document.createElementNS(NS, "svg");
-  svg.setAttribute("viewBox", `${minX - pad} ${minY - pad} ${maxX - minX + pad * 2} ${maxY - minY + pad * 2}`);
-  svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+  svg.setAttribute("viewBox", `${fig.minX - pad} ${fig.minY - pad} ${fig.maxX - fig.minX + pad * 2} ${fig.maxY - fig.minY + pad * 2}`);
+  svg.setAttribute("preserveAspectRatio", kind === "hero" ? "xMaxYMax meet" : "xMidYMid meet");
   svg.setAttribute("aria-hidden", "true");
-  const fills = { red: "#ffb089", orange: "#ffd09a", blue: "#d7e6ff", white: "#fff6dc" };
-  lines.forEach(([a, b]) => {
+  fig.lines.forEach(([a, b]) => {
     const ln = document.createElementNS(NS, "line");
-    ln.setAttribute("x1", pts[a].x); ln.setAttribute("y1", pts[a].y);
-    ln.setAttribute("x2", pts[b].x); ln.setAttribute("y2", pts[b].y);
+    ln.setAttribute("x1", fig.pts[a].x); ln.setAttribute("y1", fig.pts[a].y);
+    ln.setAttribute("x2", fig.pts[b].x); ln.setAttribute("y2", fig.pts[b].y);
     svg.appendChild(ln);
   });
-  pts.forEach((p, i) => {
+  fig.pts.forEach((p, i) => {
     const bright = Math.max(0, Math.min(1, (4.2 - p.mag) / 4.5));
     const c = document.createElementNS(NS, "circle");
     c.setAttribute("cx", p.x); c.setAttribute("cy", p.y);
-    c.setAttribute("r", span * (0.02 + bright * 0.034));
-    c.setAttribute("fill", fills[p.color] || "#fff6dc");
-    c.style.animationDelay = `${(i % 6) * 0.35}s`;
+    c.setAttribute("r", fig.span * (kind === "hero" ? 0.045 + bright * 0.055 : 0.02 + bright * 0.028));
+    c.style.animationDelay = `${(i % 6) * 0.32}s`;
     svg.appendChild(c);
   });
+  return svg;
+}
+
+// 첫 화면: 이번 계절 별자리를 실제 적경·적위로 하늘 빈자리에 얹는다.
+// 그림에 그려진 점선은 그대로 두고, 누르는 별은 이 그림만 해당한다.
+(() => {
+  const btn = document.getElementById("heroConst");
+  if (!btn) return;
+  const note = document.getElementById("heroNote");
+  const noteName = document.getElementById("heroNoteName");
+  const noteLink = document.getElementById("heroNoteLink");
+  const seasons = {
+    winter: { ids: ["orion"], name: "오리온자리", href: "stories.html?read=winter" },
+    spring: { ids: ["ursa-major"], name: "큰곰자리", href: "stories.html?read=spring" },
+    summer: { ids: ["lyra", "aquila"], name: "거문고자리 · 독수리자리", href: "stories.html?read=summer" },
+    autumn: { ids: ["andromeda"], name: "안드로메다자리", href: "stories.html?read=autumn" }
+  };
+  const spec = seasons[nowSeason];
+  const svg = spec && skySvg(spec.ids, "hero");
+  if (!svg) return;
   btn.appendChild(svg);
   btn.setAttribute("aria-label", spec.name);
   btn.hidden = false;
@@ -444,10 +454,15 @@ if (location.hash) {
   list.replaceChildren(...top.map(({ c }) => {
     const card = document.createElement("article");
     card.className = "tonight-card";
+    const copy = document.createElement("div");
+    copy.className = "tonight-copy";
     const h = document.createElement("h3");
     h.textContent = c.name;
     const p = document.createElement("p");
     p.textContent = c.blurb;
+    copy.append(h, p);
+    const fig = skySvg([c.id], "mini");
+    if (fig) fig.classList.add("tonight-fig");
     const actions = document.createElement("div");
     actions.className = "tonight-actions";
     const skyLink = document.createElement("a");
@@ -459,7 +474,7 @@ if (location.hash) {
     d3.href = `constellation-3d.html?focus=${encodeURIComponent(c.id)}`;
     d3.textContent = "3D로 보기";
     actions.append(skyLink, d3);
-    card.append(h, p, actions);
+    card.append(copy, ...(fig ? [fig] : []), actions);
     return card;
   }));
 })();
