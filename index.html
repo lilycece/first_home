@@ -7,6 +7,10 @@
   <meta name="description" content="계절별 별자리, 대표 별자리 모양, 별자리 찾는 법과 퀴즈로 배우는 별자리 학습 사이트입니다.">
   <meta property="og:title" content="별자리 스페이스">
   <meta property="og:description" content="계절마다 바뀌는 밤하늘, 별자리로 읽어 보세요.">
+  <meta property="og:image" content="https://lilycece.github.io/first_home/images/og-share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="별자리 스페이스 로고, 노란 별 캐릭터 반짝이">
   <meta name="theme-color" content="#2d2424">
   <link rel="icon" type="image/svg+xml" href="images/logo-banjjak.svg">
   <link rel="stylesheet" href="css/style.css">
@@ -24,10 +28,10 @@
         </a>
         <ul>
           <li><a href="seasons.html">계절 별자리</a></li>
+          <li><a href="stories.html">별자리 이야기</a></li>
           <li class="hide-m"><a href="#shapes">모양 보기</a></li>
           <li class="hide-m"><a href="#guide">찾는 법</a></li>
           <li><a href="constellation-3d.html">별자리 3D</a></li>
-          <li><a href="exam.html">모의고사</a></li>
         </ul>
       </nav>
     </div>
@@ -54,7 +58,6 @@
             <a class="card link-card season-card" href="seasons.html#spring" data-season="spring">
               <div class="season-card-top">
                 <p class="season">SPRING · 3~5월</p>
-                <span class="now-badge">지금 계절</span>
               </div>
               <p class="season-card-name">봄</p>
               <h3>봄의 대곡선</h3>
@@ -64,7 +67,6 @@
             <a class="card link-card season-card" href="seasons.html#summer" data-season="summer">
               <div class="season-card-top">
                 <p class="season">SUMMER · 6~8월</p>
-                <span class="now-badge">지금 계절</span>
               </div>
               <p class="season-card-name">여름</p>
               <h3>여름의 대삼각형</h3>
@@ -74,7 +76,6 @@
             <a class="card link-card season-card" href="seasons.html#autumn" data-season="autumn">
               <div class="season-card-top">
                 <p class="season">AUTUMN · 9~11월</p>
-                <span class="now-badge">지금 계절</span>
               </div>
               <p class="season-card-name">가을</p>
               <h3>가을의 대사각형</h3>
@@ -84,7 +85,6 @@
             <a class="card link-card season-card" href="seasons.html#winter" data-season="winter">
               <div class="season-card-top">
                 <p class="season">WINTER · 12~2월</p>
-                <span class="now-badge">지금 계절</span>
               </div>
               <p class="season-card-name">겨울</p>
               <h3>겨울의 대삼각형</h3>
@@ -98,7 +98,7 @@
           <h2>대표 별자리 모양</h2>
           <p class="sub">카드를 눌러 보세요. 별이 하나씩 이어지며 그림이 됩니다.</p>
           <div class="grid">
-            <div class="card figure draw-card" role="button" tabindex="0" aria-pressed="false">
+            <div class="card figure draw-card" id="shape-ursa" role="button" tabindex="0" aria-pressed="false">
               <svg viewBox="0 0 100 70" role="img" aria-label="북두칠성 모양">
                 <line pathLength="1" style="--i:0" x1="10" y1="20" x2="24" y2="18"/><line pathLength="1" style="--i:1" x1="24" y1="18" x2="36" y2="22"/>
                 <line pathLength="1" style="--i:2" x1="36" y1="22" x2="48" y2="30"/><line pathLength="1" style="--i:3" x1="48" y1="30" x2="52" y2="46"/>
@@ -112,7 +112,7 @@
               <h3>북두칠성</h3>
               <p>큰곰자리의 일부. 국자 모양의 일곱 별로, 북극성을 찾는 길잡이예요.</p>
             </div>
-            <div class="card figure draw-card" role="button" tabindex="0" aria-pressed="false">
+            <div class="card figure draw-card" id="shape-orion" role="button" tabindex="0" aria-pressed="false">
               <svg viewBox="0 0 100 70" role="img" aria-label="오리온자리 모양">
                 <line pathLength="1" style="--i:0" x1="30" y1="10" x2="68" y2="14"/><line pathLength="1" style="--i:1" x1="30" y1="10" x2="42" y2="34"/>
                 <line pathLength="1" style="--i:2" x1="68" y1="14" x2="56" y2="34"/><line pathLength="1" style="--i:3" x1="42" y1="34" x2="49" y2="35"/>
@@ -126,7 +126,7 @@
               <h3>오리온자리</h3>
               <p>나란한 세 별(허리띠)이 눈에 띄는 겨울 별자리. 붉은 베텔게우스와 푸른 리겔.</p>
             </div>
-            <div class="card figure draw-card" role="button" tabindex="0" aria-pressed="false">
+            <div class="card figure draw-card" id="shape-cassiopeia" role="button" tabindex="0" aria-pressed="false">
               <svg viewBox="0 0 100 70" role="img" aria-label="카시오페이아자리 모양">
                 <line pathLength="1" style="--i:0" x1="12" y1="24" x2="30" y2="46"/><line pathLength="1" style="--i:1" x1="30" y1="46" x2="48" y2="28"/>
                 <line pathLength="1" style="--i:2" x1="48" y1="28" x2="68" y2="44"/><line pathLength="1" style="--i:3" x1="68" y1="44" x2="86" y2="20"/>
@@ -257,11 +257,11 @@
       <nav class="footer-links" aria-label="바로가기">
         <h3>바로가기</h3>
         <a href="seasons.html">계절별 별자리</a>
+        <a href="stories.html">별자리 이야기</a>
         <a href="index.html#shapes">대표 별자리 모양</a>
         <a href="index.html#guide">별자리 찾는 법</a>
         <a href="constellation-3d.html">별자리 3D</a>
         <a href="index.html#quiz">별자리 퀴즈</a>
-        <a href="exam.html">CBT 모의고사</a>
       </nav>
     </div>
     <div class="container footer-bottom">

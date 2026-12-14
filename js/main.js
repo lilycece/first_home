@@ -10,11 +10,33 @@ if ($("mailText")) $("mailText").textContent = CONTACT_EMAIL;
 if ($("kakaoBtn")) $("kakaoBtn").href = KAKAO_URL;
 
 // 지금 계절 표시 (우리나라 기준: 봄 3~5월, 여름 6~8월, 가을 9~11월, 겨울 12~2월)
+// '지금 계절' 배지는 현재 계절에만 붙인다. HTML에 여러 개 두지 않는다.
 const month = new Date().getMonth() + 1;
 const nowSeason = month >= 3 && month <= 5 ? "spring"
   : month >= 6 && month <= 8 ? "summer"
   : month >= 9 && month <= 11 ? "autumn" : "winter";
-document.querySelectorAll(`[data-season="${nowSeason}"]`).forEach((el) => el.classList.add("is-now"));
+const seasonNames = { spring: "봄", summer: "여름", autumn: "가을", winter: "겨울" };
+document.querySelectorAll(`[data-season="${nowSeason}"]`).forEach((el) => {
+  el.classList.add("is-now");
+  const slot = el.querySelector(".season-card-top, .story-kicker, :scope > .season");
+  if (!slot || slot.querySelector(".now-badge")) return;
+  const badge = document.createElement("span");
+  badge.className = "now-badge";
+  badge.textContent = "지금 계절";
+  slot.append(badge);
+});
+
+// 이야기 페이지: 이번 계절 카드를 맨 앞에 두고, 안내 한 줄을 보여 준다.
+const storyList = document.querySelector(".story-list");
+if (storyList) {
+  const currentStory = storyList.querySelector(`.story-card[data-season="${nowSeason}"]`);
+  if (currentStory) storyList.prepend(currentStory);
+  const storyNow = document.getElementById("storyNow");
+  if (storyNow) {
+    storyNow.hidden = false;
+    storyNow.textContent = `지금은 ${seasonNames[nowSeason]}이에요.`;
+  }
+}
 
 // 계절 탭 전환 (seasons.html): 탭을 누르면 그 계절만 보여 준다.
 const seasonGrid = document.querySelector(".season-grid");
@@ -201,7 +223,7 @@ if (starDialog && window.CONSTELLATIONS && typeof starDialog.showModal === "func
     return n;
   };
 
-  const openStar = (id) => {
+  const openStar = (id, opts = {}) => {
     const c = window.CONSTELLATIONS[id];
     if (!c) return;
     document.getElementById("star-dialog-season").textContent = c.season;
@@ -238,19 +260,17 @@ if (starDialog && window.CONSTELLATIONS && typeof starDialog.showModal === "func
     const ul = document.getElementById("star-dialog-facts");
     ul.replaceChildren(...c.facts.map((f) => { const li = document.createElement("li"); li.textContent = f; return li; }));
 
+    if (starDialog.open) starDialog.close();
     starDialog.showModal();
-    SFX.sparkle(c.stars.length, STEP);
+    if (opts.sound !== false) SFX.sparkle(c.stars.length, STEP);
   };
 
-  window.openStar = openStar; // CBT 사이드바의 '별자리 그림 보기'에서 쓴다
-  // CBT 문제가 있는 별자리(js/cbt-data.js)는 오른쪽 사이드바 시험 창을, 나머지는 가운데 팝업을 연다.
   document.querySelectorAll("[data-star]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const id = btn.dataset.star;
-      if (window.CBT && window.CBT.has(id)) window.CBT.open(id);
-      else openStar(id);
-    });
+    btn.addEventListener("click", () => openStar(btn.dataset.star));
   });
+  // 이야기 페이지의 '그림 보기'는 ?star=별자리id#계절 로 같은 팝업을 연다. 소리만 자동 재생하지 않는다.
+  const linkedStar = new URLSearchParams(location.search).get("star");
+  if (linkedStar) openStar(linkedStar, { sound: false });
 
   // 효과음 켜기/끄기
   const paintSound = () => {
@@ -282,6 +302,16 @@ document.querySelectorAll(".draw-card").forEach((card) => {
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); draw(); }
   });
 });
+// 이야기에서 넘어온 #shape-orion 같은 주소는 해당 카드를 바로 이어 보여 준다.
+if (location.hash) {
+  const linkedCard = document.getElementById(location.hash.slice(1));
+  if (linkedCard?.classList.contains("draw-card") && !linkedCard.classList.contains("drawn")) {
+    linkedCard.classList.add("drawn");
+    linkedCard.setAttribute("aria-pressed", "true");
+    const hint = linkedCard.querySelector(".draw-hint");
+    if (hint) hint.textContent = "↺ 다시 이어 보기";
+  }
+}
 
 // 첫 페이지 '별자리 찾는 법' 길찾기 경로: 화면을 내리면 경로선이 차오르고, 지나온 단계가 켜진다.
 // ③ 북극성 단계에 닿으면 '두 별 → 5배 화살표 → 북극성' 애니메이션이 한 번 재생된다(다시 보기 버튼으로 재생).
