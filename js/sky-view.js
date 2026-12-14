@@ -89,7 +89,11 @@
   function fovX() {
     const w = stage.clientWidth || 1;
     const h = stage.clientHeight || 1;
-    return h > w * 1.15 ? 70 : 96;
+    // 폰은 가로 약 70°. 넓은 화면은 세로로 약 96°를 보여, 황소 하나만 화면을 채우지 않는다.
+    if (h > w * 1.05) return 72;
+    const fovY = 96 * Math.PI / 180;
+    const wide = 2 * Math.atan(Math.tan(fovY / 2) * (w / Math.max(h, 1))) * 180 / Math.PI;
+    return Math.max(96, Math.min(130, wide));
   }
 
   function project(az, alt) {
@@ -347,72 +351,6 @@
     });
   }
 
-  const FIGURES = [
-    { id: "orion", src: "images/figures/orion.webp", anchors: [[0, 528, 300], [1, 281, 971], [2, 291, 442]] },
-    { id: "taurus", src: "images/figures/taurus.webp", anchors: [[0, 187, 402], [1, 391, 286], [8, 496, 444]] },
-    { id: "pegasus", src: "images/figures/pegasus.webp", anchors: [[1, 520, 500], [2, 280, 700], [4, 751, 424]] },
-    { id: "gemini", src: "images/figures/gemini.webp", anchors: [[1, 356, 224], [5, 306, 960], [0, 524, 227]] }
-  ];
-  const figureImgs = new Map();
-  let figuresOn = true;
-  try { figuresOn = localStorage.getItem("sky-figures") !== "0"; } catch (err) { figuresOn = true; }
-
-  function figureImage(src) {
-    let img = figureImgs.get(src);
-    if (!img) {
-      img = new Image();
-      img.decoding = "async";
-      img.src = src;
-      figureImgs.set(src, img);
-    }
-    return img;
-  }
-
-  function paintFigure(img, pts) {
-    const [a, b, c] = pts;
-    const ix = b.ix - a.ix, iy = b.iy - a.iy, il = Math.hypot(ix, iy);
-    const sx = b.sx - a.sx, sy = b.sy - a.sy, sl = Math.hypot(sx, sy);
-    if (il < 8 || sl < 18 || sl > 820) return;
-    const scale = sl / il;
-    const iux = ix / il, iuy = iy / il, ipx = -iy / il, ipy = ix / il;
-    let flip = 1;
-    if (c) {
-      const ic = ix * (c.iy - a.iy) - iy * (c.ix - a.ix);
-      const sc = sx * (c.sy - a.sy) - sy * (c.sx - a.sx);
-      if (ic * sc < 0) flip = -1;
-    }
-    const sux = sx / sl, suy = sy / sl, spx = -suy * flip, spy = sux * flip;
-    const A = scale * (iux * sux + ipx * spx);
-    const C = scale * (iuy * sux + ipy * spx);
-    const B = scale * (iux * suy + ipx * spy);
-    const D = scale * (iuy * suy + ipy * spy);
-    ctx.save();
-    ctx.globalAlpha = 0.16;
-    ctx.globalCompositeOperation = "source-over";
-    ctx.transform(A, B, C, D, a.sx - A * a.ix - C * a.iy, a.sy - B * a.ix - D * a.iy);
-    ctx.drawImage(img, 0, 0);
-    ctx.restore();
-  }
-
-  function drawFigures(sky) {
-    if (!figuresOn) return;
-    FIGURES.forEach((fig) => {
-      const group = sky.constellations.find((item) => item.id === fig.id);
-      if (!group) return;
-      const img = figureImage(fig.src);
-      if (!img.complete || !img.naturalWidth) return;
-      const pts = fig.anchors.map(([index, ix, iy]) => {
-        const star = group.stars[index];
-        if (!star) return null;
-        const p = project(star.az, star.alt);
-        if (!p) return null;
-        return { ix, iy, sx: p.x, sy: p.y, alt: star.alt };
-      });
-      if (pts.some((p) => !p) || pts.filter((p) => p.alt > -4).length < 2) return;
-      paintFigure(img, pts);
-    });
-  }
-
   function render() {
     const w = stage.clientWidth;
     const h = stage.clientHeight;
@@ -434,7 +372,6 @@
     labelZones = uiZones();
     drawField(date, lat, lon);
     drawHorizon(w, h);
-    drawFigures(sky);
     sky.constellations.forEach((c) => {
       const hi = target && c.id === target.id && findCentered(target);
       c.lines.forEach(([a, b]) => {
@@ -668,15 +605,6 @@
   if (!needsGesture && window.DeviceOrientationEvent) enableSensors();
 
   sensorBtn.addEventListener("click", () => enableSensors(true));
-  const figBtn = document.getElementById("figBtn");
-  if (figBtn) {
-    figBtn.setAttribute("aria-pressed", figuresOn ? "true" : "false");
-    figBtn.addEventListener("click", () => {
-      figuresOn = !figuresOn;
-      figBtn.setAttribute("aria-pressed", figuresOn ? "true" : "false");
-      try { localStorage.setItem("sky-figures", figuresOn ? "1" : "0"); } catch (err) { /* 이번 화면만 바꾼다 */ }
-    });
-  }
 
   const guide = document.getElementById("skyGuide");
   const guideKey = "sky-guide";
