@@ -68,10 +68,10 @@ function skySvg(ids, kind) {
   const fig = skyFigure(ids, custom);
   if (!fig) return null;
   const NS = "http://www.w3.org/2000/svg";
-  const pad = fig.span * (kind === "hero" ? 0.22 : 0.14);
+  const pad = fig.span * (kind === "hero" ? 0.08 : 0.14);
   const svg = document.createElementNS(NS, "svg");
   svg.setAttribute("viewBox", `${fig.minX - pad} ${fig.minY - pad} ${fig.maxX - fig.minX + pad * 2} ${fig.maxY - fig.minY + pad * 2}`);
-  svg.setAttribute("preserveAspectRatio", kind === "hero" ? "xMaxYMid meet" : "xMidYMid meet");
+  svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
   svg.setAttribute("aria-hidden", "true");
   fig.lines.forEach(([a, b]) => {
     const ln = document.createElementNS(NS, "line");
@@ -79,12 +79,11 @@ function skySvg(ids, kind) {
     ln.setAttribute("x2", fig.pts[b].x); ln.setAttribute("y2", fig.pts[b].y);
     svg.appendChild(ln);
   });
-  const heroDesk = kind === "hero" && window.matchMedia("(min-width: 768px)").matches;
   fig.pts.forEach((p, i) => {
     const bright = Math.max(0, Math.min(1, (4.2 - p.mag) / 4.5));
     const c = document.createElementNS(NS, "circle");
     c.setAttribute("cx", p.x); c.setAttribute("cy", p.y);
-    const heroR = heroDesk ? 0.012 + bright * 0.01 : 0.045 + bright * 0.055;
+    const heroR = 0.011 + bright * 0.008;
     c.setAttribute("r", fig.span * (kind === "hero" ? heroR : 0.02 + bright * 0.028));
     c.style.animationDelay = `${(i % 6) * 0.32}s`;
     svg.appendChild(c);
@@ -118,27 +117,18 @@ function skySvg(ids, kind) {
   const seenKey = "hero-const-tapped";
   let seen = false;
   try { seen = localStorage.getItem(seenKey) === "1"; } catch (err) { seen = false; }
-  if (hint && !seen) {
+  const phone = window.matchMedia("(max-width: 767px)").matches;
+  if (hint && !seen && !phone) {
     hint.hidden = false;
     setTimeout(() => { hint.hidden = true; }, 7000);
   }
-  const reveal = () => {
+  btn.addEventListener("click", () => {
     const on = !btn.classList.contains("is-on");
     btn.classList.toggle("is-on", on);
     btn.setAttribute("aria-pressed", on ? "true" : "false");
     note.hidden = !on;
     if (hint) hint.hidden = true;
-    try { localStorage.setItem(seenKey, "1"); } catch (err) { /* 저장 못 해도 힌트만 숨긴다 */ }
-  };
-  let touchReveal = false;
-  btn.addEventListener("pointerup", (event) => {
-    if (event.pointerType !== "touch") return;
-    touchReveal = true;
-    reveal();
-  });
-  btn.addEventListener("click", () => {
-    if (touchReveal) { touchReveal = false; return; }
-    reveal();
+    try { localStorage.setItem(seenKey, "1"); } catch (err) { /* 저장 못 해도 막대는 열린다 */ }
   });
 })();
 
