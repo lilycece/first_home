@@ -358,7 +358,7 @@ nav a.active { color: var(--star); }
 .space-sky-back { display: inline-block; margin-top: 6px; color: var(--star); font-size: .92rem; font-weight: 700; text-decoration: none; }
 .space-sky-back:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-.home-hero { padding: 28px 0 8px; }
+.home-hero { padding: 28px 0 40px; }
 .home-hero h1 { margin-bottom: 10px; font-size: clamp(1.8rem, 7vw, 3rem); }
 .home-hero .container > p:not(.tag) { margin-bottom: 16px; font-size: 1rem; }
 .hero-play {
@@ -380,11 +380,6 @@ nav a.active { color: var(--star); }
   .hero-play { grid-template-columns: 1fr 1fr; }
   .hero-play-card { min-height: 168px; }
 }
-.home-now { text-align: center; padding: 36px 0 4px; }
-.home-now h2 { font-size: clamp(1.55rem, 4.6vw, 2.1rem); }
-.home-hero-story[hidden] { display: none !important; }
-.home-lead { color: var(--text); font-size: 1.2rem; line-height: 1.75; margin: 0 auto 18px; max-width: 22em; word-break: keep-all; }
-.home-art { max-width: 280px; margin: 0 auto 8px; }
 .cover-row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 2px 12px; }
 .cover { flex: 0 0 74%; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: flex-end; min-height: 190px; padding: 20px 18px; border-radius: 18px; text-decoration: none; color: inherit; background: var(--panel); border: 1px solid var(--line); }
 .cover.is-now { border-color: var(--star); }
@@ -515,8 +510,6 @@ body.stories-page { font-size: 17px; }
 .story-actions { display: grid; gap: 8px; }
 .story-actions .btn { display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: center; text-align: center; padding: 12px 16px; }
 .story-actions .btn.ghost { margin: 0; }
-.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-.hero-actions .btn.ghost { margin: 0; }
 .content section.season-jump { text-align: center; padding: 4px 0 36px; border-top: 0; }
 .season-jump p { color: var(--muted); font-size: 1.08rem; margin: 0 auto 16px; max-width: 28em; word-break: keep-all; }
 .shape-more { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 2px 0; font-size: .95rem; }

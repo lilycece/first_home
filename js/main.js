@@ -7,9 +7,6 @@ const nowSeason = month >= 3 && month <= 5 ? "spring"
   : month >= 6 && month <= 8 ? "summer"
   : month >= 9 && month <= 11 ? "autumn" : "winter";
 const seasonNames = { spring: "봄", summer: "여름", autumn: "가을", winter: "겨울" };
-document.querySelectorAll(".home-hero-story").forEach((el) => {
-  el.hidden = el.dataset.season !== nowSeason;
-});
 document.querySelectorAll(`[data-season="${nowSeason}"]`).forEach((el) => {
   el.classList.add("is-now");
   const slot = el.querySelector(".season-card-top, .story-kicker, :scope > .season");
