@@ -112,12 +112,79 @@ function skySvg(ids, kind) {
   btn.hidden = false;
   noteName.textContent = spec.name;
   noteLink.href = spec.href;
+  const hint = document.getElementById("heroTap");
+  const seenKey = "hero-const-tapped";
+  let seen = false;
+  try { seen = localStorage.getItem(seenKey) === "1"; } catch (err) { seen = false; }
+  if (hint && !seen) {
+    hint.hidden = false;
+    setTimeout(() => { hint.hidden = true; }, 7000);
+  }
+  const shareBtn = document.getElementById("heroShare");
+  if (shareBtn) {
+    shareBtn.addEventListener("click", () => {
+      if (typeof sharePlace !== "function") return;
+      const url = new URL(spec.href, location.href).href;
+      sharePlace({ title: "오늘밤 별", text: `${spec.name} 이야기`, url });
+    });
+  }
   btn.addEventListener("click", () => {
     const on = !btn.classList.contains("is-on");
     btn.classList.toggle("is-on", on);
     btn.setAttribute("aria-pressed", on ? "true" : "false");
     note.hidden = !on;
+    if (hint) hint.hidden = true;
+    try { localStorage.setItem(seenKey, "1"); } catch (err) { /* 저장 못 해도 힌트만 숨긴다 */ }
   });
+})();
+
+(() => {
+  const slot = document.getElementById("nightNews");
+  if (!slot || !window.NightNews) return;
+  const item = window.NightNews.news(new Date());
+  slot.replaceChildren();
+  if (item.href) {
+    const a = document.createElement("a");
+    a.href = item.href;
+    a.textContent = item.text;
+    slot.append(a);
+  } else {
+    slot.textContent = item.text;
+  }
+})();
+
+(() => {
+  const card = document.getElementById("installHint");
+  if (!card) return;
+  const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  let dismissed = false;
+  try { dismissed = localStorage.getItem("install-dismissed") === "1"; } catch (err) { dismissed = false; }
+  if (standalone || dismissed) return;
+  const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const iosNote = document.getElementById("installIos");
+  const addBtn = document.getElementById("installBtn");
+  if (ios && iosNote) iosNote.hidden = false;
+  card.hidden = false;
+  document.getElementById("installDismiss")?.addEventListener("click", () => {
+    card.hidden = true;
+    try { localStorage.setItem("install-dismissed", "1"); } catch (err) { /* 다음에 다시 보여 준다 */ }
+  });
+  let promptEvent = null;
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    promptEvent = event;
+    if (addBtn) addBtn.hidden = false;
+  });
+  addBtn?.addEventListener("click", async () => {
+    if (!promptEvent) return;
+    promptEvent.prompt();
+    await promptEvent.userChoice;
+    promptEvent = null;
+    addBtn.hidden = true;
+  });
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
 })();
 document.querySelectorAll(`[data-season="${nowSeason}"]`).forEach((el) => {
   el.classList.add("is-now");

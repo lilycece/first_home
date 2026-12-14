@@ -106,7 +106,8 @@
 .sky-stage .sky-cam[hidden] { display: none !important; }
 .sky-card h2 { font-size: 1.35rem; margin-bottom: 6px; }
 .sky-card p { color: var(--text); font-size: 1.05rem; line-height: 1.7; margin-bottom: 12px; word-break: keep-all; }
-.sky-card .btn { display: flex; justify-content: center; width: 100%; height: auto; min-height: 46px; align-items: center; }
+.sky-card .btn { display: flex; justify-content: center; width: 100%; height: auto; min-height: 46px; align-items: center; margin: 0; }
+.sky-card .btn + .btn { margin-top: 8px; }
 .sky-card-x {
   position: absolute;
   top: 8px;

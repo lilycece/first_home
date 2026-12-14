@@ -10,7 +10,7 @@
   <meta property="og:image" content="https://lilycece.github.io/first_home/images/og-share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="오늘밤 별, 겨울 밤 오리온을 그리는 그림">
+  <meta property="og:image:alt" content="오늘밤 별. 은하수 아래 어른과 아이가 오리온을 가리키는 밤하늘.">
   <meta property="og:url" content="https://lilycece.github.io/first_home/">
   <meta property="og:site_name" content="오늘밤 별">
   <meta property="og:type" content="website">
@@ -25,7 +25,7 @@
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preload" href="fonts/pretendard-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261214q">
+  <link rel="stylesheet" href="css/style.css?v=20261214r">
 </head>
 <body>
   <canvas id="sky" aria-hidden="true"></canvas>
@@ -57,15 +57,20 @@
         </div>
         <div class="hero-note" id="heroNote" hidden>
           <p class="hero-note-name" id="heroNoteName"></p>
-          <a class="hero-note-link" id="heroNoteLink" href="stories.html?read=winter">이 별자리 이야기 보기</a>
+          <span class="hero-note-actions">
+            <a class="hero-note-link" id="heroNoteLink" href="stories.html?read=winter">이 별자리 이야기 보기</a>
+            <button type="button" class="share-btn" id="heroShare">공유하기</button>
+          </span>
         </div>
         <button type="button" class="hero-const" id="heroConst" hidden aria-pressed="false"></button>
+        <p class="hero-tap" id="heroTap" hidden><span class="hero-tap-ring" aria-hidden="true"></span>눌러 보세요</p>
       </div>
     </section>
 
     <div class="container layout no-side">
       <div class="content">
         <section id="tonight">
+          <p class="night-news" id="nightNews"></p>
           <h2>오늘 밤 하늘</h2>
           <p class="sub">서울, 오늘 저녁 9시쯤 지평선 위로 잘 보이는 별이에요.</p>
           <div class="tonight-list" id="tonightList">
@@ -138,6 +143,13 @@
           </div>
         </section>
 
+        <aside class="install-hint" id="installHint" hidden>
+          <p>홈 화면에 추가하면 앱처럼 열려요</p>
+          <p class="install-ios" id="installIos" hidden>사파리의 공유 버튼에서 홈 화면에 추가를 눌러 주세요.</p>
+          <button type="button" class="btn" id="installBtn" hidden>추가하기</button>
+          <button type="button" class="install-x" id="installDismiss" aria-label="닫기">×</button>
+        </aside>
+
         <section class="home-play" id="play-home" aria-label="따라 그리기와 퀴즈">
           <h2>별을 따라 그리고<br>퀴즈로 익혀요</h2>
           <p class="sub">모양을 눌러 별을 잇고, 문제를 풀어 별자리를 기억해 보세요.</p>
@@ -176,8 +188,10 @@
     </div>
   </footer>
 
-  <script src="js/sky-data.js?v=20261214q"></script>
-  <script src="js/sky-math.js?v=20261214q"></script>
-  <script src="js/main.js?v=20261214q"></script>
+  <script src="js/night-news.js?v=20261214r"></script>
+  <script src="js/share.js?v=20261214r"></script>
+  <script src="js/sky-data.js?v=20261214r"></script>
+  <script src="js/sky-math.js?v=20261214r"></script>
+  <script src="js/main.js?v=20261214r"></script>
 </body>
 </html>
