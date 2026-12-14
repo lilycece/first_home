@@ -449,7 +449,7 @@ nav a.active { color: var(--star); }
   line-height: 1.5; word-break: keep-all; text-shadow: none;
 }
 .night-names {
-  margin: 0 0 var(--space); color: var(--muted); font-size: 15px; line-height: 1.5;
+  margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5;
   word-break: keep-all; text-shadow: none;
 }
 .home-3d {
@@ -512,6 +512,10 @@ nav a.active { color: var(--star); }
 @keyframes hero-twinkle {
   0%, 100% { opacity: .72; transform: scale(.88); }
   50% { opacity: 1; transform: scale(1.2); }
+}
+@keyframes hero-twinkle-desk {
+  0%, 100% { opacity: .88; transform: scale(.13); }
+  50% { opacity: 1; transform: scale(.16); }
 }
 @keyframes hero-hint {
   0%, 100% { opacity: .22; }
@@ -1072,13 +1076,17 @@ img, svg, canvas { max-width: 100%; }
   .hero-sky { top: 14%; left: 36px; right: auto; max-width: 440px; }
   .hero-sky h1 { font-size: 2.15rem; }
   .hero-const {
-    left: auto; right: 13%; top: 18%;
-    width: 140px; height: 122px;
+    left: auto; right: 5%; top: 4%;
+    width: 250px; height: 300px;
   }
   .hero-const circle {
-    filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px rgba(255, 217, 160, .75));
+    filter: none;
+    animation: none;
+    opacity: .95;
   }
-  .hero-tap { right: 16%; top: 10%; }
+  .hero-const line { opacity: .55; }
+  .hero-tap { right: 22%; top: 8%; }
+  #tonight .night-panel { height: 100%; display: flex; flex-direction: column; justify-content: center; }
   #tonight {
     display: grid;
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
