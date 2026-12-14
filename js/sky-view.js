@@ -196,7 +196,7 @@
       ctx.closePath();
       const top = Math.min(...pts.map((p) => p.y));
       const gnd = ctx.createLinearGradient(0, top, 0, h);
-      gnd.addColorStop(0, "rgba(19, 31, 69, .42)");
+      gnd.addColorStop(0, "rgba(14, 23, 54, .42)");
       gnd.addColorStop(1, "rgba(7, 14, 34, .78)");
       ctx.fillStyle = gnd;
       ctx.fill();
@@ -319,8 +319,8 @@
     const target = sky.constellations.find((c) => c.id === findId) || null;
 
     const g = ctx.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, "#131f45");
-    g.addColorStop(1, "#070e22");
+    g.addColorStop(0, "#0e1736");
+    g.addColorStop(1, "#070d22");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
 

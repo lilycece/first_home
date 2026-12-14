@@ -63,7 +63,7 @@
     return;
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setClearColor(0x070e22, 1);
+  renderer.setClearColor(0x070d22, 1);
   host.querySelector(".space-canvas").appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();

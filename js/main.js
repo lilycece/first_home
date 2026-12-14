@@ -79,11 +79,13 @@ function skySvg(ids, kind) {
     ln.setAttribute("x2", fig.pts[b].x); ln.setAttribute("y2", fig.pts[b].y);
     svg.appendChild(ln);
   });
+  const heroDesk = kind === "hero" && window.matchMedia("(min-width: 768px)").matches;
   fig.pts.forEach((p, i) => {
     const bright = Math.max(0, Math.min(1, (4.2 - p.mag) / 4.5));
     const c = document.createElementNS(NS, "circle");
     c.setAttribute("cx", p.x); c.setAttribute("cy", p.y);
-    c.setAttribute("r", fig.span * (kind === "hero" ? 0.045 + bright * 0.055 : 0.02 + bright * 0.028));
+    const heroR = heroDesk ? 0.012 + bright * 0.01 : 0.045 + bright * 0.055;
+    c.setAttribute("r", fig.span * (kind === "hero" ? heroR : 0.02 + bright * 0.028));
     c.style.animationDelay = `${(i % 6) * 0.32}s`;
     svg.appendChild(c);
   });
