@@ -7,6 +7,9 @@ const nowSeason = month >= 3 && month <= 5 ? "spring"
   : month >= 6 && month <= 8 ? "summer"
   : month >= 9 && month <= 11 ? "autumn" : "winter";
 const seasonNames = { spring: "봄", summer: "여름", autumn: "가을", winter: "겨울" };
+document.querySelectorAll(".home-hero-story").forEach((el) => {
+  el.hidden = el.dataset.season !== nowSeason;
+});
 document.querySelectorAll(`[data-season="${nowSeason}"]`).forEach((el) => {
   el.classList.add("is-now");
   const slot = el.querySelector(".season-card-top, .story-kicker, :scope > .season");
@@ -341,4 +344,43 @@ if (location.hash) {
   addEventListener("resize", onScroll);
   update();
   replay?.addEventListener("click", playPolaris);
+})();
+
+// 첫 화면 '오늘 밤 하늘': 서울, 오늘 21시(KST)에 지평선 위로 잘 보이는 별자리 3개.
+(() => {
+  const list = document.getElementById("tonightList");
+  if (!list || !window.SkyMath || !window.SKY_DATA) return;
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(new Date());
+  const get = (t) => parts.find((p) => p.type === t).value;
+  const when = new Date(`${get("year")}-${get("month")}-${get("day")}T12:00:00Z`);
+  const sky = window.SkyMath.skyNow(when, 37.5665, 126.978, window.SKY_DATA);
+  const top = sky.constellations.map((c) => {
+    const up = c.stars.filter((s) => s.alt > 12);
+    const score = up.reduce((sum, s) => sum + Math.max(0, 4 - s.mag), 0);
+    return { c, score };
+  }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 3);
+  if (!top.length) return;
+  list.replaceChildren(...top.map(({ c }) => {
+    const card = document.createElement("article");
+    card.className = "tonight-card";
+    const h = document.createElement("h3");
+    h.textContent = c.name;
+    const p = document.createElement("p");
+    p.textContent = c.blurb;
+    const actions = document.createElement("div");
+    actions.className = "tonight-actions";
+    const skyLink = document.createElement("a");
+    skyLink.className = "btn";
+    skyLink.href = `sky.html?find=${encodeURIComponent(c.id)}`;
+    skyLink.textContent = "하늘 보기";
+    const d3 = document.createElement("a");
+    d3.className = "btn ghost";
+    d3.href = `constellation-3d.html?focus=${encodeURIComponent(c.id)}`;
+    d3.textContent = "3D로 보기";
+    actions.append(skyLink, d3);
+    card.append(h, p, actions);
+    return card;
+  }));
 })();

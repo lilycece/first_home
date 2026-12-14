@@ -26,10 +26,10 @@
           <span class="logo-text">별자리 스페이스</span>
         </a>
         <ul>
-          <li><a href="seasons.html">계절 별자리</a></li>
-          <li><a href="stories.html" class="active" aria-current="page">별자리 이야기</a></li>
-          <li><a href="index.html#shapes">따라 그리기·퀴즈</a></li>
-          <li><a href="constellation-3d.html">별자리 3D</a></li>
+          <li><a href="stories.html" class="active" aria-current="page">이야기</a></li>
+          <li><a href="sky.html">하늘 보기</a></li>
+          <li><a href="play.html">놀이</a></li>
+          <li><a href="constellation-3d.html">3D</a></li>
         </ul>
       </nav>
     </div>
@@ -90,9 +90,15 @@
               <a class="btn ghost" href="sky.html?find=ursa-major">폰으로 찾기</a>
             </div>
             <div class="story-actions">
-              <a class="btn" href="index.html#shape-ursa">북두칠성 따라 그리기</a>
-              <a class="btn ghost" href="index.html#route-polaris">북극성 찾아보기</a>
+              <a class="btn" href="stories.html?read=spring" data-read="spring">이야기 읽기</a>
+              <a class="btn ghost" href="play.html#shape-ursa">북두칠성 따라 그리기</a>
             </div>
+            <aside class="season-sky" id="spring-sky">
+              <h3>이 계절 하늘의 대표 별</h3>
+              <p class="sub">봄의 대곡선. 북두칠성 손잡이에서 시작하는 커다란 곡선.</p>
+              <ul class="star-list"><li><button type="button" class="star-link" data-star="ursa-major">큰곰자리 (북두칠성)</button></li><li><button type="button" class="star-link" data-star="bootes">목동자리 · 아르크투루스</button></li><li><button type="button" class="star-link" data-star="virgo">처녀자리 · 스피카</button></li><li><button type="button" class="star-link" data-star="leo">사자자리 · 레굴루스</button></li></ul>
+              <p class="key">손잡이 → 아르크투루스 → 스피카</p>
+            </aside>
           </article>
 
           <article class="story-card" id="summer" data-season="summer">
@@ -130,8 +136,14 @@
               <a class="btn ghost" href="sky.html?find=lyra">폰으로 찾기</a>
             </div>
             <div class="story-actions">
-              <a class="btn" href="seasons.html#summer">여름 별자리에서 찾아보기</a>
+              <a class="btn" href="stories.html?read=summer" data-read="summer">이야기 읽기</a>
             </div>
+            <aside class="season-sky" id="summer-sky">
+              <h3>이 계절 하늘의 대표 별</h3>
+              <p class="sub">여름의 대삼각형. 머리 위에 뜨는 밝은 별 세 개.</p>
+              <ul class="star-list"><li><button type="button" class="star-link" data-star="lyra">거문고자리 · 베가 (직녀성)</button></li><li><button type="button" class="star-link" data-star="aquila">독수리자리 · 알타이르 (견우성)</button></li><li><button type="button" class="star-link" data-star="cygnus">백조자리 · 데네브</button></li><li><button type="button" class="star-link" data-star="scorpius">전갈자리 · 안타레스</button></li></ul>
+              <p class="key">은하수를 사이에 두고 직녀성과 견우성이 마주 봐요</p>
+            </aside>
           </article>
 
           <article class="story-card" id="autumn" data-season="autumn">
@@ -167,9 +179,15 @@
               <a class="btn ghost" href="sky.html?find=andromeda">폰으로 찾기</a>
             </div>
             <div class="story-actions">
-              <a class="btn" href="index.html#shape-cassiopeia">카시오페이아 따라 그리기</a>
-              <a class="btn ghost" href="seasons.html?star=andromeda#autumn">안드로메다 그림 보기</a>
+              <a class="btn" href="stories.html?read=autumn" data-read="autumn">이야기 읽기</a>
+              <a class="btn ghost" href="play.html#shape-cassiopeia">카시오페이아 따라 그리기</a>
             </div>
+            <aside class="season-sky" id="autumn-sky">
+              <h3>이 계절 하늘의 대표 별</h3>
+              <p class="sub">가을의 대사각형. 밝은 별이 적은 하늘에서 커다란 네모를 찾아요.</p>
+              <ul class="star-list"><li><button type="button" class="star-link" data-star="pegasus">페가수스자리</button></li><li><button type="button" class="star-link" data-star="andromeda">안드로메다자리</button></li><li><button type="button" class="star-link" data-star="cassiopeia">카시오페이아자리</button></li><li><button type="button" class="star-link" data-star="pisces">물고기자리</button></li></ul>
+              <p class="key">어두운 곳이라면 맨눈으로 안드로메다은하도 보여요</p>
+            </aside>
           </article>
 
           <article class="story-card" id="winter" data-season="winter">
@@ -201,9 +219,15 @@
               <a class="btn ghost" href="sky.html?find=orion">폰으로 찾기</a>
             </div>
             <div class="story-actions">
-              <a class="btn" href="index.html#shape-orion">오리온 따라 그리기</a>
-              <a class="btn ghost" href="seasons.html#winter">겨울의 대삼각형 보기</a>
+              <a class="btn" href="stories.html?read=winter" data-read="winter">이야기 읽기</a>
+              <a class="btn ghost" href="play.html#shape-orion">오리온 따라 그리기</a>
             </div>
+            <aside class="season-sky" id="winter-sky">
+              <h3>이 계절 하늘의 대표 별</h3>
+              <p class="sub">겨울의 대삼각형. 밝은 별이 가장 많은 계절.</p>
+              <ul class="star-list"><li><button type="button" class="star-link" data-star="orion">오리온자리 · 베텔게우스</button></li><li><button type="button" class="star-link" data-star="canis-major">큰개자리 · 시리우스</button></li><li><button type="button" class="star-link" data-star="canis-minor">작은개자리 · 프로키온</button></li><li><button type="button" class="star-link" data-star="taurus">황소자리 · 플레이아데스</button></li></ul>
+              <p class="key">시리우스는 태양을 빼면 밤하늘에서 가장 밝은 별이에요</p>
+            </aside>
           </article>
 
         </div>
@@ -222,11 +246,10 @@
 
       <nav class="footer-links" aria-label="바로가기">
         <h3>바로가기</h3>
-        <a href="seasons.html">계절 별자리</a>
-        <a href="stories.html">별자리 이야기</a>
-        <a href="index.html#shapes">따라 그리기·퀴즈</a>
-        <a href="constellation-3d.html">별자리 3D</a>
-        <a href="index.html#quiz">별자리 퀴즈</a>
+        <a href="stories.html">이야기</a>
+        <a href="sky.html">하늘 보기</a>
+        <a href="play.html">놀이</a>
+        <a href="constellation-3d.html">3D</a>
       </nav>
     </div>
     <div class="container footer-bottom">
@@ -234,6 +257,20 @@
     </div>
   </footer>
 
+  <dialog class="star-dialog" id="star-dialog" aria-labelledby="star-dialog-title">
+    <div class="dialog-tools">
+      <button type="button" class="dialog-sound" aria-pressed="true" title="효과음 켜기/끄기">🔊</button>
+      <button type="button" class="dialog-close" aria-label="닫기">×</button>
+    </div>
+    <p class="season" id="star-dialog-season"></p>
+    <h2 id="star-dialog-title"></h2>
+    <svg viewBox="0 0 100 70" role="img" id="star-dialog-svg"></svg>
+    <ul id="star-dialog-facts"></ul>
+    <p class="dialog-note">그림은 실제 별 위치를 단순하게 바꾼 것이에요.</p>
+  </dialog>
+  <script src="js/constellations.js"></script>
+  <script src="js/storybook-data.js"></script>
+  <script src="js/storybook.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

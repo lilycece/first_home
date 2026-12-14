@@ -33,10 +33,11 @@
   left: 12px;
   right: 12px;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px;
 }
-.sky-tools button {
+.sky-tools button, .sky-tools a.sky-3d {
   pointer-events: auto;
   border: 1px solid var(--line);
   background: rgba(42, 35, 80, .88);
@@ -48,6 +49,7 @@
   padding: 10px 14px;
   min-height: 44px;
 }
+.sky-tools a.sky-3d { text-decoration: none; display: inline-flex; align-items: center; }
 .sky-tools button[aria-pressed="true"] { border-color: var(--star); color: var(--star); }
 .sky-status, .sky-hint, .sky-find {
   position: absolute;

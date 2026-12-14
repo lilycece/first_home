@@ -372,7 +372,7 @@
     cardSeason.textContent = info.season || SEASONS[g.season].label;
     cardTitle.textContent = g.title;
     cardFacts.replaceChildren(...(info.facts || []).map((f) => { const li = document.createElement("li"); li.textContent = f; return li; }));
-    cardLink.href = `seasons.html#${g.season}`;
+    cardLink.href = `stories.html#${g.season}`;
     card.hidden = false;
     card.style.setProperty("--season", `#${SEASONS[g.season].color.getHexString()}`);
     sfx()?.sparkle(g.count, 0.07);
@@ -415,7 +415,9 @@
   const start = groups.filter((g) => g.season === nowSeason).reduce((s, g) => s.add(g.center), new THREE.Vector3()).normalize();
   const a0 = angleOf(start);
   yaw = a0.yaw + 0.6; pitch = a0.pitch - 0.15; fov = 80;
-  flyTo(start, 65); // 살짝 떨어진 곳에서 천천히 다가가며 시작
+  const focusId = new URLSearchParams(location.search).get("focus");
+  if (focusId && groups.some((g) => g.id === focusId)) select(focusId);
+  else flyTo(start, 65); // 살짝 떨어진 곳에서 천천히 다가가며 시작
   applyStyles();
 
   // ---------- 그리기 ----------
