@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>별자리 스페이스 | 아이와 읽는 별자리 이야기</title>
-  <meta name="description" content="엄마, 저 별은 뭐야? 어느 날 밤, 아이가 건넨 작은 질문에서 시작된 별자리 이야기.">
-  <meta property="og:title" content="별자리 스페이스 | 아이와 읽는 별자리 이야기">
-  <meta property="og:description" content="엄마, 저 별은 뭐야? 어느 날 밤, 아이가 건넨 작은 질문에서 시작된 별자리 이야기.">
+  <title>별자리 스페이스 | 오늘 밤 보이는 별 이야기</title>
+  <meta name="description" content="오늘 밤, 고개만 들면 보이는 별 이야기. 그림책부터 3D 별자리까지.">
+  <meta property="og:title" content="별자리 스페이스 | 오늘 밤 보이는 별 이야기">
+  <meta property="og:description" content="오늘 밤, 고개만 들면 보이는 별 이야기. 그림책부터 3D 별자리까지.">
   <meta property="og:image" content="https://lilycece.github.io/first_home/images/og-share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -24,7 +24,7 @@
   <link rel="icon" type="image/png" sizes="512x512" href="images/icon-512.png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="css/style.css?v=20261214m">
+  <link rel="stylesheet" href="css/style.css?v=20261214n">
 </head>
 <body>
   <canvas id="sky" aria-hidden="true"></canvas>
@@ -50,9 +50,10 @@
       <div class="hero-frame" id="heroFrame">
         <img src="images/hero/hero-main.webp" width="864" height="1152" alt="언덕에 앉은 엄마와 아이. 아이가 밤하늘의 별을 가리키고 있어요.">
         <div class="hero-sky">
-          <h1>엄마, 저 별은 뭐야?</h1>
+          <h1>오늘 밤, 고개만 들면<br>보이는 별 이야기</h1>
           <p>그림책부터 3D 별자리까지</p>
-          <a class="btn" id="heroStory" href="stories.html?read=winter">오늘 밤 아이와 별 찾기</a>
+          <a class="btn" href="sky.html">오늘 밤 하늘 보기</a>
+          <a class="hero-more" href="constellation-3d.html">3D로 돌려 보기</a>
         </div>
         <div class="hero-note" id="heroNote" hidden>
           <p class="hero-note-name" id="heroNoteName"></p>
@@ -64,9 +65,44 @@
 
     <div class="container layout no-side">
       <div class="content">
-        <section id="covers" aria-label="계절 이야기">
-          <h2>네 계절 이야기</h2>
-          <p class="sub">계절 그림책을 골라 보세요.</p>
+        <section id="tonight">
+          <h2>오늘 밤 하늘</h2>
+          <p class="sub">서울, 오늘 저녁 9시쯤 지평선 위로 잘 보이는 별이에요.</p>
+          <div class="tonight-list" id="tonightList">
+            <article class="tonight-card">
+              <h3>오리온자리</h3>
+              <p>허리에 나란한 별 세 개가 있는 사냥꾼이에요.</p>
+              <div class="tonight-actions">
+                <a class="btn" href="sky.html?find=orion">하늘 보기</a>
+                <a class="btn ghost" href="constellation-3d.html?focus=orion">3D로 보기</a>
+              </div>
+            </article>
+            <article class="tonight-card">
+              <h3>황소자리</h3>
+              <p>붉은 알데바란과 조그만 별 뭉치 플레이아데스가 있어요.</p>
+              <div class="tonight-actions">
+                <a class="btn" href="sky.html?find=taurus">하늘 보기</a>
+                <a class="btn ghost" href="constellation-3d.html?focus=taurus">3D로 보기</a>
+              </div>
+            </article>
+            <article class="tonight-card">
+              <h3>페가수스자리</h3>
+              <p>가을 하늘 높이 뜨는 큰 네모예요.</p>
+              <div class="tonight-actions">
+                <a class="btn" href="sky.html?find=pegasus">하늘 보기</a>
+                <a class="btn ghost" href="constellation-3d.html?focus=pegasus">3D로 보기</a>
+              </div>
+            </article>
+          </div>
+          <a class="home-3d" href="constellation-3d.html">
+            <strong>3D 별자리</strong>
+            <span>손가락으로 돌려 보는 우리 하늘</span>
+          </a>
+        </section>
+
+        <section id="covers" aria-label="아이와 함께라면">
+          <h2>아이와 함께라면</h2>
+          <p class="sub">계절 별자리 그림책</p>
           <div class="cover-row">
             <a class="cover" href="stories.html?read=spring" data-season="spring">
               <figure class="cover-art" aria-hidden="true">
@@ -114,36 +150,6 @@
           </div>
         </section>
 
-        <section id="tonight">
-          <h2>오늘 밤 하늘</h2>
-          <p class="sub">서울, 오늘 저녁 9시쯤 지평선 위로 잘 보이는 별이에요.</p>
-          <div class="tonight-list" id="tonightList">
-            <article class="tonight-card">
-              <h3>오리온자리</h3>
-              <p>허리에 나란한 별 세 개가 있는 사냥꾼이에요.</p>
-              <div class="tonight-actions">
-                <a class="btn" href="sky.html?find=orion">하늘 보기</a>
-                <a class="btn ghost" href="constellation-3d.html?focus=orion">3D로 보기</a>
-              </div>
-            </article>
-            <article class="tonight-card">
-              <h3>황소자리</h3>
-              <p>붉은 알데바란과 조그만 별 뭉치 플레이아데스가 있어요.</p>
-              <div class="tonight-actions">
-                <a class="btn" href="sky.html?find=taurus">하늘 보기</a>
-                <a class="btn ghost" href="constellation-3d.html?focus=taurus">3D로 보기</a>
-              </div>
-            </article>
-            <article class="tonight-card">
-              <h3>페가수스자리</h3>
-              <p>가을 하늘 높이 뜨는 큰 네모예요.</p>
-              <div class="tonight-actions">
-                <a class="btn" href="sky.html?find=pegasus">하늘 보기</a>
-                <a class="btn ghost" href="constellation-3d.html?focus=pegasus">3D로 보기</a>
-              </div>
-            </article>
-          </div>
-        </section>
       </div>
     </div>
   </main>
@@ -167,8 +173,8 @@
     </div>
   </footer>
 
-  <script src="js/sky-data.js?v=20261214m"></script>
-  <script src="js/sky-math.js?v=20261214m"></script>
-  <script src="js/main.js?v=20261214m"></script>
+  <script src="js/sky-data.js?v=20261214n"></script>
+  <script src="js/sky-math.js?v=20261214n"></script>
+  <script src="js/main.js?v=20261214n"></script>
 </body>
 </html>

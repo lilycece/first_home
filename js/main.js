@@ -7,9 +7,6 @@ const nowSeason = month >= 3 && month <= 5 ? "spring"
   : month >= 6 && month <= 8 ? "summer"
   : month >= 9 && month <= 11 ? "autumn" : "winter";
 const seasonNames = { spring: "봄", summer: "여름", autumn: "가을", winter: "겨울" };
-const heroStory = document.getElementById("heroStory");
-if (heroStory) heroStory.href = `stories.html?read=${nowSeason}`;
-
 // 첫 화면: 이번 계절 별자리를 실제 적경·적위로 하늘 빈자리에 얹는다.
 // 그림에 그려진 점선은 그대로 두고, 누르는 별은 이 그림만 해당한다.
 (() => {
