@@ -19,8 +19,7 @@
           <p class="book-count" aria-live="polite"></p>
         </div>
         <div class="book-end" hidden>
-          <a class="btn" id="bookFind">오늘 밤 하늘에서 찾아보기</a>
-          <a class="btn ghost" id="bookTrace">따라 그려 보기</a>
+          <a class="btn" id="bookFind">오늘 밤 하늘에서 찾아봐요</a>
         </div>
       </article>
     </div>`;
@@ -39,7 +38,8 @@
   let pointer = null;
 
   const fallbackSvg = (id) => {
-    const svg = document.querySelector(`.story-card[data-season="${id}"] .story-art svg`);
+    const card = document.querySelector(`.story-card[data-season="${id}"]`);
+    const svg = card ? card.querySelector(".story-fallback svg, .story-art svg") : null;
     return svg ? svg.cloneNode(true) : null;
   };
 
@@ -75,7 +75,6 @@
     next.hidden = last;
     count.textContent = `${index + 1} / ${story.pages.length}`;
     root.querySelector("#bookFind").href = `sky.html?find=${encodeURIComponent(story.find)}`;
-    root.querySelector("#bookTrace").href = story.trace;
     dots.querySelectorAll("button").forEach((b, n) => {
       b.classList.toggle("on", n === index);
       b.setAttribute("aria-selected", n === index ? "true" : "false");
