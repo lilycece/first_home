@@ -9,23 +9,42 @@ const nowSeason = month >= 3 && month <= 5 ? "spring"
 const seasonNames = { spring: "봄", summer: "여름", autumn: "가을", winter: "겨울" };
 
 // 적경·적위를 평면에 놓아 별자리 모양을 만든다. 동쪽(큰 적경)이 왼쪽.
-function skyFigure(ids) {
+// 페가수스 카드에는 큰 네모만 그린다. 나머지 별까지 넣으면 네모가 가늘어 보인다.
+const PEGASUS_SQUARE = {
+  stars: [
+    ["Markab", 23.08, 15.21, 2.5],
+    ["Scheat", 23.06, 28.08, 2.4],
+    ["Alpheratz", 0.14, 29.09, 2.1],
+    ["Algenib", 0.22, 15.18, 2.8]
+  ],
+  lines: [[0, 1], [1, 2], [2, 3], [3, 0]]
+};
+
+function skyFigure(ids, custom) {
   const data = window.SKY_DATA && window.SKY_DATA.constellations;
-  if (!data || ids.some((id) => !data[id])) return null;
-  const rows = [];
-  const lines = [];
-  ids.forEach((id) => {
-    const base = rows.length;
-    data[id].stars.forEach((s) => rows.push(s));
-    data[id].lines.forEach(([a, b]) => lines.push([base + a, base + b]));
-  });
+  let rows;
+  let lines;
+  if (custom) {
+    rows = custom.stars;
+    lines = custom.lines;
+  } else {
+    if (!data || ids.some((id) => !data[id])) return null;
+    rows = [];
+    lines = [];
+    ids.forEach((id) => {
+      const base = rows.length;
+      data[id].stars.forEach((s) => rows.push(s));
+      data[id].lines.forEach(([a, b]) => lines.push([base + a, base + b]));
+    });
+  }
   const rad = (d) => d * Math.PI / 180;
-  const ra0 = rad(rows.reduce((sum, s) => sum + s[1], 0) / rows.length * 15);
+  const ras = rows.map((s) => rad(s[1] * 15));
+  const ra0 = Math.atan2(ras.reduce((sum, r) => sum + Math.sin(r), 0), ras.reduce((sum, r) => sum + Math.cos(r), 0));
   const dec0 = rad(rows.reduce((sum, s) => sum + s[2], 0) / rows.length);
   const pts = rows.map((s) => {
     const ra = rad(s[1] * 15);
     const dec = rad(s[2]);
-    const dRa = ra - ra0;
+    const dRa = Math.atan2(Math.sin(ra - ra0), Math.cos(ra - ra0));
     const cosDec = Math.cos(dec);
     const z = Math.sin(dec) * Math.sin(dec0) + cosDec * Math.cos(dec0) * Math.cos(dRa);
     return {
@@ -45,7 +64,8 @@ function skyFigure(ids) {
 }
 
 function skySvg(ids, kind) {
-  const fig = skyFigure(ids);
+  const custom = kind === "mini" && ids.length === 1 && ids[0] === "pegasus" ? PEGASUS_SQUARE : null;
+  const fig = skyFigure(ids, custom);
   if (!fig) return null;
   const NS = "http://www.w3.org/2000/svg";
   const pad = fig.span * (kind === "hero" ? 0.22 : 0.14);

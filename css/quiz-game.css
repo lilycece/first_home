@@ -2,10 +2,10 @@
    색은 css/style.css의 :root 변수(--star, --panel 등)를 쓴다. */
 
 .qg { width: 100%; }
-.qg-pixel, .qg-hud, .qg-pad-no, .qg-pop, .qg-map p, .qg-result-stats { font-family: ui-monospace, "Consolas", "D2Coding", monospace; letter-spacing: .02em; }
+.qg-pixel, .qg-hud, .qg-pad-no, .qg-pop, .qg-map p, .qg-result-stats { font-family: inherit; letter-spacing: .02em; }
 
 /* 위: 하트 · 단계 · 점수 */
-.qg-hud { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; font-weight: 800; font-size: .9rem; font-family: ui-monospace, "Consolas", monospace; }
+.qg-hud { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; font-weight: 800; font-size: .9rem; font-family: inherit; }
 .qg-hud[hidden] { display: none; }
 .qg-hearts { display: flex; gap: 6px; }
 .qg-heart svg { width: 22px; height: auto; display: block; image-rendering: pixelated; transition: opacity .3s, filter .3s; }
@@ -78,7 +78,7 @@
 .qg-opt:hover:not(:disabled) { border-color: var(--star); }
 .qg-opt:active:not(:disabled) { transform: translateY(2px); }
 .qg-opt:disabled { cursor: default; }
-.qg-opt-no { flex: none; display: grid; place-items: center; width: 26px; height: 26px; font-family: ui-monospace, "Consolas", monospace; font-weight: 800; color: #1e1838; background: #f2e7ff; box-shadow: 0 2px 0 rgba(0, 0, 0, .35); }
+.qg-opt-no { flex: none; display: grid; place-items: center; width: 26px; height: 26px; font-family: inherit; font-weight: 800; color: #1e1838; background: #f2e7ff; box-shadow: 0 2px 0 rgba(0, 0, 0, .35); }
 .qg-opt.picked { border-color: var(--accent); }
 .qg-opt.ok { border-color: var(--ok); background: rgba(127, 224, 176, .12); }
 .qg-opt.ok .qg-opt-no { background: var(--ok); }
