@@ -89,7 +89,11 @@
   function fovX() {
     const w = stage.clientWidth || 1;
     const h = stage.clientHeight || 1;
-    return h > w * 1.15 ? 70 : 96;
+    // 폰은 가로 약 70°. 넓은 화면은 세로로 약 96°를 보여, 황소 하나만 화면을 채우지 않는다.
+    if (h > w * 1.05) return 72;
+    const fovY = 96 * Math.PI / 180;
+    const wide = 2 * Math.atan(Math.tan(fovY / 2) * (w / Math.max(h, 1))) * 180 / Math.PI;
+    return Math.max(96, Math.min(130, wide));
   }
 
   function project(az, alt) {
@@ -348,10 +352,10 @@
   }
 
   const FIGURES = [
-    { id: "orion", src: "images/figures/orion.webp", anchors: [[0, 528, 300], [1, 281, 971], [2, 291, 442]] },
-    { id: "taurus", src: "images/figures/taurus.webp", anchors: [[0, 187, 402], [1, 391, 286], [8, 496, 444]] },
-    { id: "pegasus", src: "images/figures/pegasus.webp", anchors: [[1, 520, 500], [2, 280, 700], [4, 751, 424]] },
-    { id: "gemini", src: "images/figures/gemini.webp", anchors: [[1, 356, 224], [5, 306, 960], [0, 524, 227]] }
+    { id: "orion", src: "images/figures/orion.webp", anchors: [[0, 430, 355], [1, 245, 905], [2, 295, 385]] },
+    { id: "taurus", src: "images/figures/taurus.webp", anchors: [[0, 165, 400], [1, 305, 290], [8, 430, 400]] },
+    { id: "pegasus", src: "images/figures/pegasus.webp", anchors: [[4, 675, 395], [1, 380, 500], [2, 230, 620]] },
+    { id: "gemini", src: "images/figures/gemini.webp", anchors: [[0, 275, 205], [1, 495, 205], [5, 555, 900]] }
   ];
   const figureImgs = new Map();
   let figuresOn = true;
@@ -372,7 +376,7 @@
     const [a, b, c] = pts;
     const ix = b.ix - a.ix, iy = b.iy - a.iy, il = Math.hypot(ix, iy);
     const sx = b.sx - a.sx, sy = b.sy - a.sy, sl = Math.hypot(sx, sy);
-    if (il < 8 || sl < 18 || sl > 820) return;
+    if (il < 8 || sl < 12) return;
     const scale = sl / il;
     const iux = ix / il, iuy = iy / il, ipx = -iy / il, ipy = ix / il;
     let flip = 1;
@@ -386,10 +390,18 @@
     const C = scale * (iuy * sux + ipy * spx);
     const B = scale * (iux * suy + ipx * spy);
     const D = scale * (iuy * suy + ipy * spy);
+    const e = a.sx - A * a.ix - C * a.iy;
+    const f = a.sy - B * a.ix - D * a.iy;
+    if (c) {
+      const err = Math.hypot(A * c.ix + C * c.iy + e - c.sx, B * c.ix + D * c.iy + f - c.sy);
+      const reach = Math.hypot(c.sx - a.sx, c.sy - a.sy);
+      if (reach > 8 && err / reach > 0.28) return;
+    }
+    if ((sl / il) * img.naturalHeight > (stage.clientHeight || 1) * 0.7) return;
     ctx.save();
-    ctx.globalAlpha = 0.16;
+    ctx.globalAlpha = 0.1;
     ctx.globalCompositeOperation = "source-over";
-    ctx.transform(A, B, C, D, a.sx - A * a.ix - C * a.iy, a.sy - B * a.ix - D * a.iy);
+    ctx.transform(A, B, C, D, e, f);
     ctx.drawImage(img, 0, 0);
     ctx.restore();
   }
