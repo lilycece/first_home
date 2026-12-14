@@ -7,6 +7,68 @@ const nowSeason = month >= 3 && month <= 5 ? "spring"
   : month >= 6 && month <= 8 ? "summer"
   : month >= 9 && month <= 11 ? "autumn" : "winter";
 const seasonNames = { spring: "봄", summer: "여름", autumn: "가을", winter: "겨울" };
+const heroStory = document.getElementById("heroStory");
+if (heroStory) heroStory.href = `stories.html?read=${nowSeason}`;
+
+// 첫 화면 그림 위 별: 누르면 그 무리의 선이 이어지고 이야기 링크가 나온다.
+(() => {
+  const frame = document.getElementById("heroFrame");
+  if (!frame) return;
+  const svg = document.getElementById("heroLines");
+  const note = document.getElementById("heroNote");
+  const noteName = document.getElementById("heroNoteName");
+  const noteLink = document.getElementById("heroNoteLink");
+  const NS = "http://www.w3.org/2000/svg";
+  const groups = {
+    orion: {
+      name: "오리온자리",
+      href: "stories.html?read=winter",
+      stars: [[67.2, 10], [78.2, 6.2], [74.8, 13.7], [89.6, 7.9]]
+    },
+    lyra: {
+      name: "거문고자리",
+      href: "stories.html?read=summer",
+      stars: [[67.7, 45.7], [77.9, 49.3]]
+    }
+  };
+  let open = null;
+  const buttons = [...frame.querySelectorAll(".hero-star")];
+  const draw = (id) => {
+    svg.replaceChildren();
+    const g = groups[id];
+    if (!g) return;
+    for (let i = 0; i < g.stars.length - 1; i++) {
+      const [x1, y1] = g.stars[i];
+      const [x2, y2] = g.stars[i + 1];
+      const ln = document.createElementNS(NS, "line");
+      ln.setAttribute("x1", x1); ln.setAttribute("y1", y1);
+      ln.setAttribute("x2", x2); ln.setAttribute("y2", y2);
+      svg.appendChild(ln);
+    }
+    noteName.textContent = g.name;
+    noteLink.href = g.href;
+    note.hidden = false;
+  };
+  const close = () => {
+    open = null;
+    svg.replaceChildren();
+    note.hidden = true;
+    buttons.forEach((b) => { b.classList.remove("is-on"); b.setAttribute("aria-pressed", "false"); });
+  };
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.group;
+      if (open === id) { close(); return; }
+      open = id;
+      buttons.forEach((b) => {
+        const on = b.dataset.group === id;
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      draw(id);
+    });
+  });
+})();
 document.querySelectorAll(`[data-season="${nowSeason}"]`).forEach((el) => {
   el.classList.add("is-now");
   const slot = el.querySelector(".season-card-top, .story-kicker, :scope > .season");
