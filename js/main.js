@@ -1,13 +1,4 @@
-// 별자리 스페이스 공통 스크립트: 문의 수단 설정, 별 배경, 퀴즈
-
-// 문의 수단: 실제 값으로 바꿔 주세요.
-const CONTACT_EMAIL = "example@example.com";
-const KAKAO_URL = "https://pf.kakao.com/";
-// 페이지마다 있는 요소가 다르므로, 있을 때만 설정한다.
-const $ = (id) => document.getElementById(id);
-if ($("mailBtn")) $("mailBtn").href = "mailto:" + CONTACT_EMAIL;
-if ($("mailText")) $("mailText").textContent = CONTACT_EMAIL;
-if ($("kakaoBtn")) $("kakaoBtn").href = KAKAO_URL;
+// 별자리 스페이스 공통 스크립트: 별 배경, 퀴즈, 계절 표시
 
 // 지금 계절 표시 (우리나라 기준: 봄 3~5월, 여름 6~8월, 가을 9~11월, 겨울 12~2월)
 // '지금 계절' 배지는 현재 계절에만 붙인다. HTML에 여러 개 두지 않는다.

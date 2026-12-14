@@ -252,22 +252,15 @@ nav a.active { color: var(--star); }
 .star-dialog svg circle.red { fill: #ff9a6b; }
 .star-dialog svg circle.blue { fill: #a8c8ff; }
 
-/* ---------- 공통 푸터 (문의하기 + 바로가기) ---------- */
+/* ---------- 공통 푸터 ---------- */
 .site-footer { border-top: 1px solid var(--line); padding: 0; background: rgba(0, 0, 0, .18); }
 .footer-grid {
-  display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 40px;
-  padding-top: 48px; padding-bottom: 40px;
+  display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px;
+  padding-top: 40px; padding-bottom: 28px;
 }
 .site-footer h3 { font-size: 1rem; color: var(--text); margin-bottom: 10px; }
 .site-footer p { color: var(--muted); font-size: .9rem; }
 .footer-logo { font-weight: 800; font-size: 1.1rem; color: var(--text) !important; margin-bottom: 8px; }
-.footer-contact > p { margin-bottom: 14px; }
-.footer-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-.footer-btns .btn { padding: 10px 20px; font-size: .92rem; }
-.footer-btns .btn.ghost { margin-left: 0; }
-.footer-contact dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: .86rem; }
-.footer-contact dt { color: var(--muted); }
-.footer-contact dd { color: var(--text); }
 .footer-links { display: flex; flex-direction: column; height: auto; justify-content: flex-start; align-items: flex-start; }
 .footer-links a { color: var(--muted); text-decoration: none; padding: 5px 0; font-size: .92rem; }
 .footer-links a:hover { color: var(--star); }
@@ -435,7 +428,22 @@ body.stories-page { font-size: 17px; }
 .story-find h3 { font-size: 1.08rem; margin-bottom: 6px; }
 .story-find p { color: var(--muted); font-size: 1.05rem; line-height: 1.8; word-break: keep-all; }
 .story-find strong { color: var(--star); font-weight: 700; }
-.story-card .btn { display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: center; text-align: center; padding: 12px 16px; }
+.story-actions { display: grid; gap: 8px; }
+.story-actions .btn { display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: center; text-align: center; padding: 12px 16px; }
+.story-actions .btn.ghost { margin: 0; }
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.hero-actions .btn.ghost { margin: 0; }
+.content section.season-jump { text-align: center; padding: 4px 0 36px; border-top: 0; }
+.season-jump p { color: var(--muted); font-size: 1.08rem; margin: 0 auto 16px; max-width: 28em; word-break: keep-all; }
+.shape-more { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 2px 0; font-size: .95rem; }
+.shape-more a { color: var(--accent); text-decoration: none; padding: 4px 0; }
+.shape-more a:hover { color: var(--star); }
+.cross-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.cross-links .btn { padding: 10px 16px; font-size: .95rem; }
+.cross-links .btn.ghost { margin: 0; }
+@media (max-width: 600px) {
+  .cross-links { display: grid; }
+}
 .story-note { max-width: 680px; margin: 18px auto 0; color: var(--muted); font-size: .92rem; text-align: center; }
 @media (min-width: 800px) {
   .story-card { padding: 26px 26px 22px; }
@@ -480,7 +488,7 @@ body.stories-page { font-size: 17px; }
   nav { height: auto; flex-wrap: wrap; padding: 8px 0 6px; row-gap: 4px; }
   nav ul { width: 100%; justify-content: space-between; gap: 6px; overflow-x: auto; scrollbar-width: none; }
   nav ul::-webkit-scrollbar { display: none; }
-  nav ul a { font-size: .78rem; }
+  nav ul a { font-size: .74rem; letter-spacing: -.03em; }
 }
 
 /* ---------- 모바일 최적화 (터치 기기·좁은 화면) ---------- */
@@ -504,8 +512,6 @@ img, svg, canvas { max-width: 100%; }
   .footer-links { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; }
   .footer-links h3 { grid-column: 1 / -1; }
   .footer-links a { padding: 6px 0; }
-  .footer-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .footer-btns .btn { margin: 0; text-align: center; padding: 12px 10px; }
   /* 별자리 3D: 헤더가 두 줄(약 74px)이라 높이를 맞추고, 버튼 줄은 가로로 넘겨 본다 */
   .space3d { height: calc(100svh - 74px); }
   .space-ui { top: 10px; left: 10px; max-width: calc(100% - 20px); gap: 6px; }
