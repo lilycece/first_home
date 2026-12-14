@@ -443,7 +443,7 @@
       video.hidden = true;
       camOn = false;
       camBtn.setAttribute("aria-pressed", "false");
-      camBtn.textContent = "카메라 겨지기";
+      camBtn.textContent = "카메라 켜기";
       return;
     }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
