@@ -185,28 +185,54 @@
     return pts;
   }
 
+  const FIELD = (() => {
+    let seed = 20261214;
+    const rnd = () => {
+      seed = (seed + 0x6d2b79f5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    const stars = [];
+    for (let i = 0; i < 240; i++) {
+      stars.push({ ra: rnd() * 24, dec: rnd() * 120 - 45, mag: 4.4 + rnd() * 2 });
+    }
+    return stars;
+  })();
+
+  function drawField(date, lat, lon) {
+    const lst = M.lst(date, lon);
+    ctx.fillStyle = "#f4f7fb";
+    FIELD.forEach((star) => {
+      const body = M.radecToAltAz(star.ra, star.dec, lat, lst);
+      if (body.alt < 1) return;
+      const p = project(body.az, body.alt);
+      if (!p) return;
+      ctx.globalAlpha = Math.max(0.12, 0.55 - star.mag * 0.07);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, star.mag < 5 ? 0.9 : 0.6, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+  }
+
   function drawHorizon(w, h) {
     const pts = horizonPoints(w, h);
     if (pts.length >= 2) {
       ctx.beginPath();
       ctx.moveTo(0, h);
-      ctx.lineTo(pts[0].x, pts[0].y);
-      pts.forEach((p) => ctx.lineTo(p.x, p.y));
+      ctx.lineTo(0, pts[0].y + 8);
+      pts.forEach((p, i) => {
+        const hill = Math.sin(p.x * 0.011 + view.az * 0.015) * 9 + Math.sin(p.x * 0.027) * 5;
+        const tree = i % 11 === 4 ? -18 : i % 17 === 7 ? -12 : 0;
+        ctx.lineTo(p.x, p.y + hill + tree);
+      });
       ctx.lineTo(w, h);
       ctx.closePath();
-      const top = Math.min(...pts.map((p) => p.y));
-      const gnd = ctx.createLinearGradient(0, top, 0, h);
-      gnd.addColorStop(0, "rgba(14, 23, 54, .42)");
-      gnd.addColorStop(1, "rgba(7, 14, 34, .78)");
-      ctx.fillStyle = gnd;
+      ctx.fillStyle = "#0c0f18";
       ctx.fill();
-      ctx.beginPath();
-      pts.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
-      ctx.strokeStyle = "rgba(255, 217, 160, .95)";
-      ctx.lineWidth = 2.5;
-      ctx.stroke();
     } else if (view.alt < 5) {
-      ctx.fillStyle = "rgba(7, 14, 34, .78)";
+      ctx.fillStyle = "#0c0f18";
       ctx.fillRect(0, 0, w, h);
     }
     [["북", 0], ["동", 90], ["남", 180], ["서", 270]].forEach(([label, az]) => {
@@ -215,7 +241,7 @@
       frameLabels.push({
         text: label, x: p.x, y: p.y - 8, priority: 0.2, align: "center",
         font: "700 16px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif",
-        fill: "#ffd9a0"
+        fill: "#d5dbe8"
       });
     });
     const under = project(view.az, -8);
@@ -348,8 +374,8 @@
     const B = scale * (iux * suy + ipx * spy);
     const D = scale * (iuy * suy + ipy * spy);
     ctx.save();
-    ctx.globalAlpha = 0.32;
-    ctx.globalCompositeOperation = "screen";
+    ctx.globalAlpha = 0.42;
+    ctx.globalCompositeOperation = "source-over";
     ctx.transform(A, B, C, D, a.sx - A * a.ix - C * a.iy, a.sy - B * a.ix - D * a.iy);
     ctx.drawImage(img, 0, 0);
     ctx.restore();
@@ -385,14 +411,15 @@
     const target = sky.constellations.find((c) => c.id === findId) || null;
 
     const g = ctx.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, "#0e1736");
-    g.addColorStop(1, "#070d22");
+    g.addColorStop(0, "#131a2a");
+    g.addColorStop(1, "#252c40");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
 
     const labelQueue = [];
     frameLabels = labelQueue;
     labelZones = uiZones();
+    drawField(date, lat, lon);
     drawHorizon(w, h);
     drawFigures(sky);
     sky.constellations.forEach((c) => {
@@ -403,9 +430,9 @@
         const pa = project(sa.az, sa.alt), pb = project(sb.az, sb.alt);
         if (!pa || !pb) return;
         const under = sa.alt < 0 || sb.alt < 0;
-        ctx.globalAlpha = under ? 0.32 : 1;
-        ctx.strokeStyle = hi ? "#ffd9a0" : "#f4c6d8";
-        ctx.lineWidth = hi ? 3.4 : 2.4;
+        ctx.globalAlpha = under ? 0.28 : 0.6;
+        ctx.strokeStyle = hi ? "#f1e6cf" : "#9fb0cc";
+        ctx.lineWidth = hi ? 2.1 : 1.35;
         ctx.beginPath();
         ctx.moveTo(pa.x, pa.y);
         ctx.lineTo(pb.x, pb.y);
@@ -417,8 +444,8 @@
         if (!p) return;
         const under = s.alt < 0;
         ctx.globalAlpha = under ? 0.38 : 1;
-        const rad = Math.max(2.8, 6.4 - s.mag * 0.9);
-        ctx.fillStyle = starColor(s);
+        const rad = Math.max(0.9, 2.7 - s.mag * 0.38);
+        ctx.fillStyle = "#f4f7fb";
         ctx.beginPath();
         ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
         ctx.fill();
@@ -429,8 +456,8 @@
             y: p.y - 2,
             priority: 5 - s.mag,
             align: "left",
-            font: "700 15px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif",
-            fill: "#ffe6c2"
+            font: "600 12px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif",
+            fill: "#d5dbe6"
           });
         }
       });
@@ -446,8 +473,8 @@
             y: p.y + 34,
             priority: 0.4,
             align: "center",
-            font: "700 17px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif",
-            fill: "#ffd9a0",
+            font: "700 16px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif",
+            fill: "#f1e6cf",
             lineWidth: 5
           });
         }
