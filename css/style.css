@@ -20,13 +20,16 @@ body {
 }
 #sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 header, main, footer { position: relative; z-index: 1; }
-.container { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+.container { max-width: 1180px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); }
 
 /* 내비게이션 */
 header {
   position: sticky; top: 0; z-index: 20;
   background: rgba(30, 24, 56, .82); backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
 }
 nav { display: flex; justify-content: space-between; align-items: center; height: 60px; }
 .logo { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 800; letter-spacing: -.02em; }
@@ -416,10 +419,11 @@ nav a.active { color: var(--star); }
 #storybook {
   position: fixed; inset: 0; z-index: 80; background: var(--bg);
   display: flex; flex-direction: column; align-items: center;
-  padding: 8px 0 calc(12px + env(safe-area-inset-bottom)); overflow: auto;
+  padding: calc(8px + env(safe-area-inset-top)) env(safe-area-inset-right) calc(12px + env(safe-area-inset-bottom)) env(safe-area-inset-left);
+  overflow: auto;
 }
 #storybook[hidden] { display: none !important; }
-.book-close { position: absolute; top: 10px; right: 12px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--text); font-size: 1.4rem; }
+.book-close { position: absolute; top: calc(10px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right)); z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--text); font-size: 1.4rem; }
 .book-stage { width: 100%; flex: 0 0 auto; }
 .book-page {
   display: grid; width: 100%;
@@ -457,9 +461,10 @@ nav a.active { color: var(--star); }
 .book-end { grid-area: end; display: grid; gap: 8px; width: min(100%, 420px); justify-self: center; }
 .book-end[hidden] { display: none !important; }
 .book-end .btn.ghost { margin: 0; }
-.book-dots { display: flex; gap: 8px; }
-.book-dots button { width: 11px; height: 11px; border-radius: 50%; border: 0; background: var(--line); padding: 0; }
-.book-dots button.on { background: var(--star); }
+.book-dots { display: flex; gap: 0; }
+.book-dots button { width: 28px; height: 44px; border-radius: 0; border: 0; background: transparent; padding: 0; position: relative; }
+.book-dots button::after { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: var(--line); }
+.book-dots button.on::after { background: var(--star); }
 @media (min-width: 900px) {
   #storybook { justify-content: center; padding: 28px 32px; }
   .book-stage { width: 100%; display: flex; justify-content: center; }
@@ -634,10 +639,18 @@ img, svg, canvas { max-width: 100%; }
 }
 .kbd-hint { margin-left: 4px; }
 @media (max-width: 600px) {
-  body { font-size: 15px; }
-  /* 별자리 이름 버튼: 누르는 영역을 넓힌다 */
-  .star-link { padding: 6px 0; }
-  .season-block li { min-height: 36px; }
+  body { font-size: 16px; }
+  .site-footer p, .footer-bottom p, .footer-links a, .story-note, .route-card p, .route-label { font-size: 15px; }
+  p > a { min-height: 44px; display: inline-flex; align-items: center; }
+  .cover-kicker, .cover p:last-child, .card p, .hero .tag, .route-card p, .tonight-card p, .draw-hint { font-size: 15px !important; }
+  .logo { min-height: 44px; }
+  .back a, .space-sky-back { display: inline-flex; align-items: center; min-height: 44px; }
+  .shape-more a, .polaris-replay { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 10px; font-size: 15px; }
+  .star-link { padding: 10px 0; min-height: 44px; }
+  .footer-links a { min-height: 44px; display: flex; align-items: center; font-size: 15px; }
+  .space-row button, .space-list button, .sky-label { min-height: 44px; }
+  .sky-label { font-size: 15px; padding: 8px 12px; }
+  .season-block li { min-height: 44px; }
   /* 모양 카드: 그림이 화면을 다 차지하지 않게 */
   .figure svg { max-height: 170px; }
   /* 푸터 바로가기 2열 */
@@ -645,7 +658,7 @@ img, svg, canvas { max-width: 100%; }
   .footer-links h3 { grid-column: 1 / -1; }
   .footer-links a { padding: 6px 0; }
   /* 별자리 3D: 헤더가 두 줄(약 74px)이라 높이를 맞추고, 버튼 줄은 가로로 넘겨 본다 */
-  .space3d { height: calc(100svh - 74px); }
+  .space3d { height: calc(100svh - 74px - env(safe-area-inset-top)); }
   .space-ui { top: 10px; left: 10px; max-width: calc(100% - 20px); gap: 6px; }
   .space-title { font-size: 1rem; }
   .space-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
@@ -656,7 +669,7 @@ img, svg, canvas { max-width: 100%; }
 
 /* ---------- 첫 페이지 대표 별자리 모양: 눌러서 별 잇기 ---------- */
 #shapes, #quiz, #guide { scroll-margin-top: 96px; }
-.draw-card { cursor: pointer; user-select: none; scroll-margin-top: 96px; }
+.draw-card { cursor: pointer; user-select: none; scroll-margin-top: 96px; touch-action: none; }
 #route-polaris { scroll-margin-top: 96px; }
 .draw-card:focus-visible { outline: 2px solid var(--star); outline-offset: 3px; }
 .draw-card svg { position: relative; }
@@ -759,5 +772,5 @@ img, svg, canvas { max-width: 100%; }
   nav ul a { display: block; white-space: nowrap; font-size: .9rem; letter-spacing: -.02em; padding: 8px 2px; }
 }
 @media (max-width: 420px) {
-  nav ul a { font-size: .82rem; letter-spacing: -.03em; padding: 8px 1px; }
+  nav ul a { font-size: 12px; letter-spacing: -.04em; padding: 0 1px; min-height: 44px; display: flex; align-items: center; }
 }

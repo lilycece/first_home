@@ -15,7 +15,7 @@
 .qg-score { color: var(--star); }
 
 /* 가운데: 게임 화면 */
-.qg-scene { position: relative; height: 300px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(to bottom, #0f0b1a, #1d1529 60%, #1e1838); }
+.qg-scene { position: relative; height: 300px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(to bottom, #0f0b1a, #1d1529 60%, #1e1838); touch-action: none; }
 .qg-scene[hidden] { display: none; }
 .qg-sky {
   --pan: 0; position: absolute; inset: 0; opacity: .8; transition: background-position .6s ease-in-out;
@@ -40,7 +40,7 @@
 .qg-map circle.target { fill: #fff; animation: qg-blink 1s steps(2) infinite; }
 
 /* 발판 별 */
-.qg-pad { position: absolute; z-index: 1; width: 76px; transform: translateX(-50%); cursor: pointer; }
+.qg-pad { position: absolute; z-index: 1; width: 92px; min-height: 56px; transform: translateX(-50%); cursor: pointer; touch-action: none; }
 .qg-pad-base {
   display: block; height: 14px; background: var(--star); box-shadow: inset 0 -4px 0 #e8b56a, 0 0 16px rgba(255, 217, 160, .45);
   clip-path: polygon(4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px), 0 4px, 4px 4px);
@@ -74,7 +74,7 @@
 .qg-panel[hidden] { display: none; }
 .qg-q { font-weight: 800; font-size: 1.05rem; color: var(--text); margin-bottom: 10px; }
 .qg-opts { display: grid; gap: 8px; }
-.qg-opt { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 14px; text-align: left; font: inherit; color: var(--text); background: var(--panel); border: 2px solid var(--line); border-radius: 10px; cursor: pointer; transition: border-color .2s, transform .1s; }
+.qg-opt { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 14px 16px; text-align: left; font: inherit; font-size: 16px; color: var(--text); background: var(--panel); border: 2px solid var(--line); border-radius: 10px; cursor: pointer; transition: border-color .2s, transform .1s; }
 .qg-opt:hover:not(:disabled) { border-color: var(--star); }
 .qg-opt:active:not(:disabled) { transform: translateY(2px); }
 .qg-opt:disabled { cursor: default; }
@@ -134,11 +134,11 @@
 
 /* 모바일 */
 @media (max-width: 600px) {
-  .qg-scene { height: 230px; }
-  .qg-pad { width: 60px; }
-  .qg-hero { width: 40px; height: 40px; }
+  .qg-scene { height: 250px; }
+  .qg-pad { width: 84px; min-height: 52px; }
+  .qg-hero { width: 44px; height: 44px; }
   .qg-map { width: 96px; }
-  .qg-hud { font-size: .8rem; }
-  .qg-heart svg { width: 18px; }
-  .qg-opt { padding: 13px 12px; }
+  .qg-hud { font-size: 15px; }
+  .qg-heart svg { width: 22px; }
+  .qg-opt { min-height: 52px; padding: 14px 12px; font-size: 16px; }
 }

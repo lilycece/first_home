@@ -24,8 +24,8 @@
   <link rel="icon" type="image/png" sizes="512x512" href="images/icon-512.png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="css/style.css?v=20261214c">
-  <link rel="stylesheet" href="css/sky.css?v=20261214c">
+  <link rel="stylesheet" href="css/style.css?v=20261214d">
+  <link rel="stylesheet" href="css/sky.css?v=20261214d">
 </head>
 <body>
   <header>
@@ -51,10 +51,10 @@
       <canvas id="skyCanvas" aria-hidden="true"></canvas>
       <div class="sky-ui">
         <div class="sky-tools">
-          <button type="button" id="sensorBtn">센서 켜기</button>
-          <button type="button" id="geoBtn">내 위치 하늘로 보기</button>
-          <button type="button" id="camBtn" aria-pressed="false">카메라 켜기</button>
-          <a class="sky-3d" href="constellation-3d.html">3D로 둘러보기</a>
+          <button type="button" id="sensorBtn" title="센서 켜기"><span class="sky-long">센서 켜기</span><span class="sky-short">센서</span></button>
+          <button type="button" id="geoBtn" title="내 위치 하늘로 보기"><span class="sky-long">내 위치 하늘로 보기</span><span class="sky-short">내 위치</span></button>
+          <button type="button" id="camBtn" aria-pressed="false" title="카메라 켜기"><span class="sky-long">카메라 켜기</span><span class="sky-short">카메라</span></button>
+          <a class="sky-3d" href="constellation-3d.html" title="3D로 둘러보기"><span class="sky-long">3D로 둘러보기</span><span class="sky-short">3D</span></a>
         </div>
         <p class="sky-note" id="sensorNote" hidden></p>
         <p class="sky-banner" id="skyBanner" hidden></p>
@@ -90,8 +90,8 @@
     </div>
   </footer>
 
-  <script src="js/sky-data.js?v=20261214c"></script>
-  <script src="js/sky-math.js?v=20261214c"></script>
-  <script src="js/sky-view.js?v=20261214c"></script>
+  <script src="js/sky-data.js?v=20261214d"></script>
+  <script src="js/sky-math.js?v=20261214d"></script>
+  <script src="js/sky-view.js?v=20261214d"></script>
 </body>
 </html>
