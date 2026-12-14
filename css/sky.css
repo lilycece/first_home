@@ -5,11 +5,13 @@
   min-height: 480px;
   background: #070d22;
   overflow: hidden;
-  touch-action: none;
 }
-#skyCanvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+#skyCanvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; touch-action: none; }
 .sky-ui { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-.sky-ui button, .sky-ui a { pointer-events: auto; }
+.sky-tools, .sky-card, .sky-note, .sky-guide, .sky-places, .sky-ui button, .sky-ui a {
+  pointer-events: auto;
+  touch-action: manipulation;
+}
 .sky-note, .sky-banner, .sky-status, .sky-hint, .sky-find {
   margin: 0;
   text-align: center;
@@ -69,8 +71,66 @@
   line-height: 1.45;
   text-shadow: 0 1px 2px rgba(0, 0, 0, .6);
 }
-.sky-status { bottom: calc(52px + env(safe-area-inset-bottom)); font-size: 15px; }
-.sky-hint { bottom: calc(10px + env(safe-area-inset-bottom)); font-size: 15px; }
+.sky-status { bottom: calc(12px + env(safe-area-inset-bottom)); font-size: 15px; }
+.sky-help {
+  width: 40px; min-width: 40px; padding: 0; border-radius: 50%;
+}
+.sky-guide {
+  position: absolute; top: auto;
+  left: 12px; right: 12px;
+  bottom: calc(48px + env(safe-area-inset-bottom));
+  z-index: 4;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  height: auto;
+  padding: 12px 14px 10px;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.sky-guide p {
+  margin: 0;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: left;
+}
+.sky-guide[hidden] { display: none !important; }
+.sky-guide-mouse { display: none; }
+.sky-guide button {
+  align-self: flex-start;
+  width: auto;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--star);
+  color: #070d22;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sky-place {
+  border: 0; background: none; color: var(--star);
+  font: inherit; font-size: 15px; font-weight: 700;
+  text-decoration: underline; text-underline-offset: 3px;
+  min-height: 44px; padding: 6px 2px; cursor: pointer;
+}
+.sky-places {
+  position: absolute; left: 12px; right: 12px; top: auto;
+  bottom: calc(56px + env(safe-area-inset-bottom));
+  z-index: 4;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
+  height: auto;
+}
+.sky-places[hidden] { display: none !important; }
+.sky-places button {
+  min-height: 40px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--panel); color: var(--text);
+  font: inherit; font-size: 15px; font-weight: 700;
+}
+.sky-places button[aria-pressed="true"] { border-color: var(--star); color: var(--star); }
 .sky-find {
   top: 64px;
   color: var(--star);
@@ -135,6 +195,8 @@
 }
 @media (min-width: 768px) {
   .sky-tools { left: max(16px, calc((100% - 960px) / 2 + 16px)); }
+  .sky-guide-phone, .sky-guide-touch { display: none; }
+  .sky-guide-mouse { display: inline; }
 }
 @media (min-width: 900px) {
   .sky-stage { height: calc(100dvh - 60px - env(safe-area-inset-top)); }
