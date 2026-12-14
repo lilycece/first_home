@@ -97,22 +97,22 @@ function draw(now = 0) {
       // 빛 번짐
       const glow = st.r * 5;
       const g = ctx.createRadialGradient(st.x, st.y, 0, st.x, st.y, glow);
-      g.addColorStop(0, "rgba(255, 233, 168, .55)");
-      g.addColorStop(1, "rgba(255, 233, 168, 0)");
+      g.addColorStop(0, "rgba(255, 217, 160, .55)");
+      g.addColorStop(1, "rgba(255, 217, 160, 0)");
       ctx.fillStyle = g;
       ctx.beginPath(); ctx.arc(st.x, st.y, glow, 0, Math.PI * 2); ctx.fill();
       // 십자 빛줄기 (밝을 때만)
       if (wave > 0.6) {
         const len = st.r * 6 * wave;
         ctx.globalAlpha = a * 0.7;
-        ctx.strokeStyle = "#ffe9a8"; ctx.lineWidth = 0.6;
+        ctx.strokeStyle = "#ffd9a0"; ctx.lineWidth = 0.6;
         ctx.beginPath();
         ctx.moveTo(st.x - len, st.y); ctx.lineTo(st.x + len, st.y);
         ctx.moveTo(st.x, st.y - len); ctx.lineTo(st.x, st.y + len);
         ctx.stroke();
         ctx.globalAlpha = a;
       }
-      ctx.fillStyle = "#fff6d8";
+      ctx.fillStyle = "#ffe6c2";
     } else {
       ctx.fillStyle = "#ffffff";
     }

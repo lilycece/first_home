@@ -114,8 +114,8 @@
     if (star.color === "red") return "#ff9a6b";
     if (star.color === "orange") return "#ffb86b";
     if (star.color === "blue") return "#a8c8ff";
-    if (star.color === "white") return "#fff6d8";
-    return "#ffe9a8";
+    if (star.color === "white") return "#ffe6c2";
+    return "#ffd9a0";
   }
 
   function nearestConstellation(sky, w, h) {
@@ -180,17 +180,17 @@
       ctx.closePath();
       const top = Math.min(...pts.map((p) => p.y));
       const gnd = ctx.createLinearGradient(0, top, 0, h);
-      gnd.addColorStop(0, "rgba(74, 56, 48, .42)");
-      gnd.addColorStop(1, "rgba(32, 22, 20, .78)");
+      gnd.addColorStop(0, "rgba(53, 45, 99, .42)");
+      gnd.addColorStop(1, "rgba(22, 18, 44, .78)");
       ctx.fillStyle = gnd;
       ctx.fill();
       ctx.beginPath();
       pts.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
-      ctx.strokeStyle = "rgba(255, 233, 168, .95)";
+      ctx.strokeStyle = "rgba(255, 217, 160, .95)";
       ctx.lineWidth = 2.5;
       ctx.stroke();
     } else if (view.alt < 5) {
-      ctx.fillStyle = "rgba(32, 22, 20, .78)";
+      ctx.fillStyle = "rgba(22, 18, 44, .78)";
       ctx.fillRect(0, 0, w, h);
     }
     ctx.font = "700 16px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
@@ -201,7 +201,7 @@
       ctx.lineWidth = 4;
       ctx.strokeStyle = "rgba(12, 8, 10, .8)";
       ctx.strokeText(label, p.x, p.y - 8);
-      ctx.fillStyle = "#ffe9a8";
+      ctx.fillStyle = "#ffd9a0";
       ctx.fillText(label, p.x, p.y - 8);
     });
     const under = project(view.az, -8);
@@ -221,7 +221,7 @@
     ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
     ctx.fill();
     ctx.font = "700 13px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
-    ctx.fillStyle = "#ffe9a8";
+    ctx.fillStyle = "#ffd9a0";
     ctx.textAlign = "left";
     ctx.fillText(label, p.x + radius + 4, p.y + 4);
     ctx.globalAlpha = 1;
@@ -239,8 +239,8 @@
 
     if (!camOn) {
       const g = ctx.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, "#1a1428");
-      g.addColorStop(1, "#120e10");
+      g.addColorStop(0, "#2a2350");
+      g.addColorStop(1, "#16122c");
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, w, h);
     } else {
@@ -258,7 +258,7 @@
         if (!pa || !pb) return;
         const under = sa.alt < 0 || sb.alt < 0;
         ctx.globalAlpha = under ? 0.32 : 1;
-        ctx.strokeStyle = hi ? "#ffe9a8" : "#e4d6ff";
+        ctx.strokeStyle = hi ? "#ffd9a0" : "#f4c6d8";
         ctx.lineWidth = hi ? 3.4 : 2.4;
         ctx.beginPath();
         ctx.moveTo(pa.x, pa.y);
@@ -282,7 +282,7 @@
           ctx.lineWidth = 4;
           ctx.strokeStyle = "rgba(12, 8, 10, .82)";
           ctx.strokeText(s.name, p.x + rad + 4, p.y - 2);
-          ctx.fillStyle = "#fff6d8";
+          ctx.fillStyle = "#ffe6c2";
           ctx.fillText(s.name, p.x + rad + 4, p.y - 2);
         }
       });
@@ -298,14 +298,14 @@
           ctx.lineWidth = 5;
           ctx.strokeStyle = "rgba(12, 8, 10, .88)";
           ctx.strokeText(c.name, p.x, p.y + 34);
-          ctx.fillStyle = "#ffe9a8";
+          ctx.fillStyle = "#ffd9a0";
           ctx.fillText(c.name, p.x, p.y + 34);
         }
       }
       ctx.globalAlpha = 1;
     });
 
-    drawBody(sky.sun, "해", "#ffe9a8", 11);
+    drawBody(sky.sun, "해", "#ffd9a0", 11);
     drawBody(sky.moon, "달", "#f4f1ff", 8);
 
     const day = sky.sun.alt > -6;
@@ -354,7 +354,7 @@
     ctx.save();
     ctx.translate(stage.clientWidth / 2, stage.clientHeight / 2);
     ctx.rotate(ang);
-    ctx.fillStyle = "#ffe9a8";
+    ctx.fillStyle = "#ffd9a0";
     ctx.beginPath();
     ctx.moveTo(54, 0);
     ctx.lineTo(34, 12);

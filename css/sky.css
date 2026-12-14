@@ -3,7 +3,7 @@
   position: relative;
   height: calc(100dvh - 74px);
   min-height: 480px;
-  background: #120e10;
+  background: #16122c;
   overflow: hidden;
   touch-action: none;
 }
@@ -20,7 +20,7 @@
   margin: 62px 12px 0;
   padding: 10px 12px;
   border-radius: 14px;
-  background: rgba(36, 28, 28, .88);
+  background: rgba(42, 35, 80, .88);
   border: 1px solid var(--line);
   color: var(--star);
   font-size: 1rem;
@@ -39,7 +39,7 @@
 .sky-tools button {
   pointer-events: auto;
   border: 1px solid var(--line);
-  background: rgba(36, 28, 28, .88);
+  background: rgba(42, 35, 80, .88);
   color: var(--text);
   font: inherit;
   font-size: .95rem;
@@ -79,7 +79,7 @@
   padding: 16px 16px 14px;
   border-radius: 16px;
   border: 1px solid var(--line);
-  background: rgba(36, 28, 28, .94);
+  background: rgba(42, 35, 80, .94);
   pointer-events: auto;
 }
 .sky-stage .sky-banner[hidden],

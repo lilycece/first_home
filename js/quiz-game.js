@@ -54,7 +54,7 @@
     happy: [[5, 4, "E"], [6, 3, "E"], [6, 5, "E"], [5, 8, "E"], [6, 7, "E"], [6, 9, "E"], [7, 5, "E"], [7, 7, "E"], [8, 6, "E"], [7, 3, "P"], [7, 9, "P"]],
     dizzy: [[4, 3, "E"], [4, 5, "E"], [5, 4, "E"], [6, 3, "E"], [6, 5, "E"], [4, 7, "E"], [4, 9, "E"], [5, 8, "E"], [6, 7, "E"], [6, 9, "E"], [8, 6, "E"]]
   };
-  const HERO_COLORS = { Y: "#ffe9a8", S: "#e0a63a", E: "#3a2a2a", P: "#ff9eb0" };
+  const HERO_COLORS = { Y: "#ffd9a0", S: "#e8b56a", E: "#1e1838", P: "#ff9eb0" };
   const heroSvg = () => {
     const svg = svgEl("svg", { viewBox: "0 0 13 13", "shape-rendering": "crispEdges", "aria-hidden": "true" });
     pixels(HERO_BODY, HERO_COLORS, svg);
