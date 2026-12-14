@@ -508,6 +508,12 @@ body.book-open > :not(#storybook) { visibility: hidden !important; }
 }
 .space-row button:hover, .space-list button:hover { color: var(--text); border-color: rgba(255, 255, 255, .35); }
 .space-row button[aria-pressed="true"] { background: var(--star); color: #1e1838; border-color: var(--star); font-weight: 700; }
+.space-more {
+  min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .15);
+  background: transparent; color: var(--muted); font: inherit; font-size: .95rem; font-weight: 700; cursor: pointer;
+}
+.space-more[aria-expanded="true"] { border-color: var(--star); color: var(--star); }
+.space-more-panel[hidden] { display: none !important; }
 
 .space-card {
   position: absolute; top: 16px; right: 16px; width: min(340px, calc(100% - 32px)); max-height: calc(100% - 140px); overflow: auto;
@@ -541,8 +547,13 @@ body.book-open > :not(#storybook) { visibility: hidden !important; }
 
 @media (max-width: 700px) {
   .space3d { height: calc(100svh - 60px); }
-  .space-ui { padding: 10px; }
-  .space-card { top: auto; bottom: 90px; right: 16px; max-height: 45%; }
+  .space-ui { width: max-content; max-width: calc(100% - 20px); padding: 8px 10px; gap: 6px; }
+  .space-row[aria-label="계절"] { flex-wrap: nowrap; overflow: visible; }
+  .space-row[aria-label="계절"] button { flex: 0 0 auto; white-space: nowrap; min-height: 44px; padding: 0 10px; font-size: 15px; }
+  .space-more { width: 100%; }
+  .space-more-panel .space-row { flex-wrap: wrap; overflow: visible; }
+  .space-more-panel .space-row button { min-height: 44px; }
+  .space-card { top: auto; bottom: 16px; right: 16px; max-height: 45%; }
   .space-hint { display: none; }
 }
 /* ---------- 별자리 이야기 (stories.html, 유아·초등) ---------- */

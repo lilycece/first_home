@@ -328,6 +328,17 @@
     });
   });
 
+  const moreBtn = ui.querySelector(".space-more");
+  const morePanel = ui.querySelector(".space-more-panel");
+  if (moreBtn && morePanel) {
+    moreBtn.addEventListener("click", () => {
+      const open = morePanel.hidden;
+      morePanel.hidden = !open;
+      moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      sfx()?.click();
+    });
+  }
+
   const soundBtn = ui.querySelector(".space-sound");
   const paintSound = () => { const s = sfx(); soundBtn.setAttribute("aria-pressed", !!(s && s.on)); };
   soundBtn.addEventListener("click", () => { const s = sfx(); if (!s) return; s.on = !s.on; paintSound(); s.click(); });
@@ -388,16 +399,18 @@
 
   // 별자리 목록 (화면 아래 빠른 이동)
   const list = host.querySelector(".space-list");
-  Object.keys(SEASONS).forEach((s) => {
-    groups.filter((g) => g.season === s).forEach((g) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.textContent = g.label.textContent;
-      b.style.setProperty("--season", `#${SEASONS[s].color.getHexString()}`);
-      b.addEventListener("click", () => select(g.id));
-      list.appendChild(b);
+  if (list) {
+    Object.keys(SEASONS).forEach((s) => {
+      groups.filter((g) => g.season === s).forEach((g) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = g.label.textContent;
+        b.style.setProperty("--season", `#${SEASONS[s].color.getHexString()}`);
+        b.addEventListener("click", () => select(g.id));
+        list.appendChild(b);
+      });
     });
-  });
+  }
 
   // ---------- 크기 맞춤 ----------
   const resize = () => {
