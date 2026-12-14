@@ -703,7 +703,7 @@ img, svg, canvas { max-width: 100%; }
 
 /* ---------- 첫 페이지 대표 별자리 모양: 눌러서 별 잇기 ---------- */
 #shapes, #quiz, #guide { scroll-margin-top: 96px; }
-.draw-card { cursor: pointer; user-select: none; scroll-margin-top: 96px; touch-action: none; }
+.draw-card { cursor: pointer; user-select: none; scroll-margin-top: 96px; touch-action: pan-y; }
 #route-polaris { scroll-margin-top: 96px; }
 .draw-card:focus-visible { outline: 2px solid var(--star); outline-offset: 3px; }
 .draw-card svg { position: relative; }
