@@ -17,7 +17,7 @@
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://lilycece.github.io/first_home/images/og-share.jpg">
-  <meta name="theme-color" content="#1e1838">
+  <meta name="theme-color" content="#0b1430">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="images/logo-banjjak.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
@@ -25,8 +25,8 @@
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preload" href="fonts/pretendard-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261214s">
-  <link rel="stylesheet" href="css/sky.css?v=20261214s">
+  <link rel="stylesheet" href="css/style.css?v=20261214t">
+  <link rel="stylesheet" href="css/sky.css?v=20261214t">
 </head>
 <body>
   <header>
@@ -48,13 +48,11 @@
 
   <main>
     <section class="sky-stage" id="skyStage" aria-label="지금 이 방향의 하늘">
-      <video class="sky-cam" id="skyCam" playsinline muted hidden></video>
       <canvas id="skyCanvas" aria-hidden="true"></canvas>
       <div class="sky-ui">
         <div class="sky-tools">
           <button type="button" id="sensorBtn" title="센서 켜기"><span class="sky-long">센서 켜기</span><span class="sky-short">센서</span></button>
           <button type="button" id="geoBtn" title="내 위치 하늘로 보기"><span class="sky-long">내 위치 하늘로 보기</span><span class="sky-short">내 위치</span></button>
-          <button type="button" id="camBtn" aria-pressed="false" title="카메라 켜기"><span class="sky-long">카메라 켜기</span><span class="sky-short">카메라</span></button>
         </div>
         <p class="sky-note" id="sensorNote" hidden></p>
         <p class="sky-banner" id="skyBanner" hidden></p>
@@ -83,8 +81,8 @@
     </div>
   </footer>
 
-  <script src="js/sky-data.js?v=20261214s"></script>
-  <script src="js/sky-math.js?v=20261214s"></script>
-  <script src="js/sky-view.js?v=20261214s"></script>
+  <script src="js/sky-data.js?v=20261214t"></script>
+  <script src="js/sky-math.js?v=20261214t"></script>
+  <script src="js/sky-view.js?v=20261214t"></script>
 </body>
 </html>

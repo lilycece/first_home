@@ -12,8 +12,6 @@
   const sensorBtn = document.getElementById("sensorBtn");
   const sensorNote = document.getElementById("sensorNote");
   const geoBtn = document.getElementById("geoBtn");
-  const camBtn = document.getElementById("camBtn");
-  const video = document.getElementById("skyCam");
   const stage = document.getElementById("skyStage");
   if (!canvas || !stage) return;
 
@@ -29,8 +27,6 @@
   let sensorOn = false;
   let sensorTimer = null;
   let sensorListening = false;
-  let camOn = false;
-  let stream = null;
   let smoothAz = null;
   let smoothAlt = null;
   const view = {
@@ -77,12 +73,28 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  const FOV_X = 96;
+  function fovX() {
+    const w = stage.clientWidth || 1;
+    const h = stage.clientHeight || 1;
+    return h > w * 1.15 ? 70 : 96;
+  }
 
   function project(az, alt) {
     const w = stage.clientWidth;
     const h = stage.clientHeight;
-    return M.project(az, alt, view, w, h, FOV_X);
+    return M.project(az, alt, view, w, h, fovX());
+  }
+
+  // 세로 화면은 세로 시야가 넓어 땅 아래가 반을 차지한다. 지평선이 아래쪽에 오도록 고도를 올린다.
+  function fitAlt() {
+    const w = stage.clientWidth || 1;
+    const h = stage.clientHeight || 1;
+    if (h < w) return 40;
+    const fov = fovX() * Math.PI / 180;
+    const f = (w / 2) / Math.tan(fov / 2);
+    const dy = h * 0.30;
+    const alt = (dy / f) * (180 / Math.PI);
+    return Math.max(40, Math.min(56, alt));
   }
 
   // 센서 전·데스크톱: 지평선 위 별이 가장 많은 방위를 화면 중앙(고도 약 40°)에 둔다.
@@ -111,7 +123,7 @@
       if (score > best) { best = score; bestAz = az; }
     }
     view.az = bestAz;
-    view.alt = Number.isFinite(altQ) ? altQ : 40;
+    view.alt = Number.isFinite(altQ) ? altQ : fitAlt();
   }
 
   function starColor(star) {
@@ -184,8 +196,8 @@
       ctx.closePath();
       const top = Math.min(...pts.map((p) => p.y));
       const gnd = ctx.createLinearGradient(0, top, 0, h);
-      gnd.addColorStop(0, "rgba(53, 45, 99, .42)");
-      gnd.addColorStop(1, "rgba(22, 18, 44, .78)");
+      gnd.addColorStop(0, "rgba(19, 31, 69, .42)");
+      gnd.addColorStop(1, "rgba(7, 14, 34, .78)");
       ctx.fillStyle = gnd;
       ctx.fill();
       ctx.beginPath();
@@ -194,7 +206,7 @@
       ctx.lineWidth = 2.5;
       ctx.stroke();
     } else if (view.alt < 5) {
-      ctx.fillStyle = "rgba(22, 18, 44, .78)";
+      ctx.fillStyle = "rgba(7, 14, 34, .78)";
       ctx.fillRect(0, 0, w, h);
     }
     [["북", 0], ["동", 90], ["남", 180], ["서", 270]].forEach(([label, az]) => {
@@ -306,15 +318,11 @@
     aimIfNeeded(sky);
     const target = sky.constellations.find((c) => c.id === findId) || null;
 
-    if (!camOn) {
-      const g = ctx.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, "#2a2350");
-      g.addColorStop(1, "#16122c");
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, w, h);
-    } else {
-      ctx.clearRect(0, 0, w, h);
-    }
+    const g = ctx.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, "#131f45");
+    g.addColorStop(1, "#070e22");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
 
     const labelQueue = [];
     frameLabels = labelQueue;
@@ -542,42 +550,6 @@
   if (!needsGesture && window.DeviceOrientationEvent) enableSensors();
 
   sensorBtn.addEventListener("click", () => enableSensors(true));
-  camBtn.addEventListener("click", async () => {
-    if (camOn && stream) {
-      stream.getTracks().forEach((t) => t.stop());
-      stream = null;
-      video.srcObject = null;
-      video.hidden = true;
-      camOn = false;
-      camBtn.setAttribute("aria-pressed", "false");
-      const onLong = camBtn.querySelector(".sky-long");
-      const onShort = camBtn.querySelector(".sky-short");
-      if (onLong && onShort) { onLong.textContent = "카메라 켜기"; onShort.textContent = "카메라"; }
-      else camBtn.textContent = "카메라 켜기";
-      return;
-    }
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      statusEl.textContent = "이 폰에서는 카메라를 쓸 수 없어요. Chrome이나 Safari에서 열면 될 수도 있어요.";
-      return;
-    }
-    try {
-      stream = await navigator.mediaDevices.getUserMedia({
-        audio: false,
-        video: { facingMode: { ideal: "environment" } }
-      });
-      video.srcObject = stream;
-      video.hidden = false;
-      await video.play();
-      camOn = true;
-      camBtn.setAttribute("aria-pressed", "true");
-      const camLong = camBtn.querySelector(".sky-long");
-      const camShort = camBtn.querySelector(".sky-short");
-      if (camLong && camShort) { camLong.textContent = "카메라 끄기"; camShort.textContent = "끄기"; }
-      else camBtn.textContent = "카메라 끄기";
-    } catch (err) {
-      statusEl.textContent = "카메라를 켜지 못했어요. 별만 봐도 괜찮아요. Chrome이나 Safari에서 열면 될 수도 있어요.";
-    }
-  });
 
   canvas.addEventListener("pointerdown", (e) => {
     canvas.setPointerCapture(e.pointerId);
@@ -589,7 +561,7 @@
     const dx = e.clientX - drag.x;
     const dy = e.clientY - drag.y;
     if (dx * dx + dy * dy > 36) { moved = true; userMoved = true; }
-    const deg = FOV_X / stage.clientWidth;
+    const deg = fovX() / stage.clientWidth;
     view.az = M.norm360(drag.az - dx * deg);
     view.alt = Math.max(-5, Math.min(85, drag.alt + dy * deg));
   });
