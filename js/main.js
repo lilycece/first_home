@@ -10,63 +10,86 @@ const seasonNames = { spring: "봄", summer: "여름", autumn: "가을", winter:
 const heroStory = document.getElementById("heroStory");
 if (heroStory) heroStory.href = `stories.html?read=${nowSeason}`;
 
-// 첫 화면 그림 위 별: 누르면 그 무리의 선이 이어지고 이야기 링크가 나온다.
+// 첫 화면: 이번 계절 별자리를 실제 적경·적위로 하늘 빈자리에 얹는다.
+// 그림에 그려진 점선은 그대로 두고, 누르는 별은 이 그림만 해당한다.
 (() => {
-  const frame = document.getElementById("heroFrame");
-  if (!frame) return;
-  const svg = document.getElementById("heroLines");
+  const btn = document.getElementById("heroConst");
+  const data = window.SKY_DATA && window.SKY_DATA.constellations;
+  if (!btn || !data) return;
   const note = document.getElementById("heroNote");
   const noteName = document.getElementById("heroNoteName");
   const noteLink = document.getElementById("heroNoteLink");
   const NS = "http://www.w3.org/2000/svg";
-  const groups = {
-    orion: {
-      name: "오리온자리",
-      href: "stories.html?read=winter",
-      stars: [[67.2, 10], [78.2, 6.2], [74.8, 13.7], [89.6, 7.9]]
-    },
-    lyra: {
-      name: "거문고자리",
-      href: "stories.html?read=summer",
-      stars: [[67.7, 45.7], [77.9, 49.3]]
-    }
+  const seasons = {
+    winter: { ids: ["orion"], name: "오리온자리", href: "stories.html?read=winter" },
+    spring: { ids: ["ursa-major"], name: "큰곰자리", href: "stories.html?read=spring" },
+    summer: { ids: ["lyra", "aquila"], name: "거문고자리 · 독수리자리", href: "stories.html?read=summer" },
+    autumn: { ids: ["andromeda"], name: "안드로메다자리", href: "stories.html?read=autumn" }
   };
-  let open = null;
-  const buttons = [...frame.querySelectorAll(".hero-star")];
-  const draw = (id) => {
-    svg.replaceChildren();
-    const g = groups[id];
-    if (!g) return;
-    for (let i = 0; i < g.stars.length - 1; i++) {
-      const [x1, y1] = g.stars[i];
-      const [x2, y2] = g.stars[i + 1];
-      const ln = document.createElementNS(NS, "line");
-      ln.setAttribute("x1", x1); ln.setAttribute("y1", y1);
-      ln.setAttribute("x2", x2); ln.setAttribute("y2", y2);
-      svg.appendChild(ln);
-    }
-    noteName.textContent = g.name;
-    noteLink.href = g.href;
-    note.hidden = false;
-  };
-  const close = () => {
-    open = null;
-    svg.replaceChildren();
-    note.hidden = true;
-    buttons.forEach((b) => { b.classList.remove("is-on"); b.setAttribute("aria-pressed", "false"); });
-  };
-  buttons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const id = btn.dataset.group;
-      if (open === id) { close(); return; }
-      open = id;
-      buttons.forEach((b) => {
-        const on = b.dataset.group === id;
-        b.classList.toggle("is-on", on);
-        b.setAttribute("aria-pressed", on ? "true" : "false");
-      });
-      draw(id);
-    });
+  const spec = seasons[nowSeason];
+  if (!spec || spec.ids.some((id) => !data[id])) return;
+
+  const rows = [];
+  const lines = [];
+  spec.ids.forEach((id) => {
+    const base = rows.length;
+    data[id].stars.forEach((s) => rows.push(s));
+    data[id].lines.forEach(([a, b]) => lines.push([base + a, base + b]));
+  });
+  const rad = (d) => d * Math.PI / 180;
+  const ra0 = rad(rows.reduce((sum, s) => sum + s[1], 0) / rows.length * 15);
+  const dec0 = rad(rows.reduce((sum, s) => sum + s[2], 0) / rows.length);
+  const pts = rows.map((s) => {
+    const ra = rad(s[1] * 15);
+    const dec = rad(s[2]);
+    const dRa = ra - ra0;
+    const cosDec = Math.cos(dec);
+    const z = Math.sin(dec) * Math.sin(dec0) + cosDec * Math.cos(dec0) * Math.cos(dRa);
+    return {
+      x: -(cosDec * Math.sin(dRa) / z),
+      y: -(Math.sin(dec) * Math.cos(dec0) - cosDec * Math.sin(dec0) * Math.cos(dRa)) / z,
+      mag: s[3],
+      color: s[4] || ""
+    };
+  });
+  const xs = pts.map((p) => p.x);
+  const ys = pts.map((p) => p.y);
+  const minX = Math.min(...xs);
+  const maxX = Math.max(...xs);
+  const minY = Math.min(...ys);
+  const maxY = Math.max(...ys);
+  const span = Math.max(maxX - minX, maxY - minY, 0.001);
+  const pad = span * 0.16;
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", `${minX - pad} ${minY - pad} ${maxX - minX + pad * 2} ${maxY - minY + pad * 2}`);
+  svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+  svg.setAttribute("aria-hidden", "true");
+  const fills = { red: "#ffb089", orange: "#ffd09a", blue: "#d7e6ff", white: "#fff6dc" };
+  lines.forEach(([a, b]) => {
+    const ln = document.createElementNS(NS, "line");
+    ln.setAttribute("x1", pts[a].x); ln.setAttribute("y1", pts[a].y);
+    ln.setAttribute("x2", pts[b].x); ln.setAttribute("y2", pts[b].y);
+    svg.appendChild(ln);
+  });
+  pts.forEach((p, i) => {
+    const bright = Math.max(0, Math.min(1, (4.2 - p.mag) / 4.5));
+    const c = document.createElementNS(NS, "circle");
+    c.setAttribute("cx", p.x); c.setAttribute("cy", p.y);
+    c.setAttribute("r", span * (0.02 + bright * 0.034));
+    c.setAttribute("fill", fills[p.color] || "#fff6dc");
+    c.style.animationDelay = `${(i % 6) * 0.35}s`;
+    svg.appendChild(c);
+  });
+  btn.appendChild(svg);
+  btn.setAttribute("aria-label", spec.name);
+  btn.hidden = false;
+  noteName.textContent = spec.name;
+  noteLink.href = spec.href;
+  btn.addEventListener("click", () => {
+    const on = !btn.classList.contains("is-on");
+    btn.classList.toggle("is-on", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    note.hidden = !on;
   });
 })();
 document.querySelectorAll(`[data-season="${nowSeason}"]`).forEach((el) => {

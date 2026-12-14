@@ -24,7 +24,7 @@
   <link rel="icon" type="image/png" sizes="512x512" href="images/icon-512.png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="css/style.css?v=20261214k">
+  <link rel="stylesheet" href="css/style.css?v=20261214l">
 </head>
 <body>
   <canvas id="sky" aria-hidden="true"></canvas>
@@ -58,13 +58,7 @@
           <p class="hero-note-name" id="heroNoteName"></p>
           <a class="hero-note-link" id="heroNoteLink" href="stories.html?read=winter">이 별자리 이야기 보기</a>
         </div>
-        <svg class="hero-lines" id="heroLines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
-        <button type="button" class="hero-star" data-group="orion" data-x="67.2" data-y="10" style="--x:67.2;--y:10;--delay:0s" aria-pressed="false" aria-label="오리온자리"></button>
-        <button type="button" class="hero-star" data-group="orion" data-x="78.2" data-y="6.2" style="--x:78.2;--y:6.2;--delay:.45s" aria-pressed="false" aria-label="오리온자리"></button>
-        <button type="button" class="hero-star" data-group="orion" data-x="74.8" data-y="13.7" style="--x:74.8;--y:13.7;--delay:.9s" aria-pressed="false" aria-label="오리온자리"></button>
-        <button type="button" class="hero-star" data-group="orion" data-x="89.6" data-y="7.9" style="--x:89.6;--y:7.9;--delay:1.2s" aria-pressed="false" aria-label="오리온자리"></button>
-        <button type="button" class="hero-star" data-group="lyra" data-x="67.7" data-y="45.7" style="--x:67.7;--y:45.7;--delay:.2s" aria-pressed="false" aria-label="거문고자리"></button>
-        <button type="button" class="hero-star" data-group="lyra" data-x="77.9" data-y="49.3" style="--x:77.9;--y:49.3;--delay:.7s" aria-pressed="false" aria-label="거문고자리"></button>
+        <button type="button" class="hero-const" id="heroConst" hidden aria-pressed="false"></button>
       </div>
     </section>
 
@@ -173,8 +167,8 @@
     </div>
   </footer>
 
-  <script src="js/sky-data.js?v=20261214k"></script>
-  <script src="js/sky-math.js?v=20261214k"></script>
-  <script src="js/main.js?v=20261214k"></script>
+  <script src="js/sky-data.js?v=20261214l"></script>
+  <script src="js/sky-math.js?v=20261214l"></script>
+  <script src="js/main.js?v=20261214l"></script>
 </body>
 </html>

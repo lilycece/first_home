@@ -375,7 +375,7 @@ nav a.active { color: var(--star); }
 }
 .hero-frame > img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .hero-sky {
-  position: absolute; z-index: 2; left: 14px; right: 18%; top: 16%;
+  position: absolute; z-index: 2; left: 14px; right: 46%; top: 16%;
   display: flex; flex-direction: column; align-items: flex-start; text-align: left;
   pointer-events: none;
   padding: 8px 10px 12px;
@@ -396,23 +396,25 @@ nav a.active { color: var(--star); }
   pointer-events: auto; min-height: 48px; display: inline-flex; align-items: center;
   padding: 10px 16px; font-size: 15px; margin: 0;
 }
-.hero-lines { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
-.hero-lines line { stroke: #ffe08a; stroke-width: 1.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.hero-star {
-  position: absolute; z-index: 3; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%);
-  width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0;
-  background: transparent; cursor: pointer; touch-action: manipulation;
+.hero-const {
+  position: absolute; z-index: 3; left: 50%; top: 14%; width: 46%; height: 32%;
+  margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer;
+  touch-action: manipulation;
 }
-.hero-star::before {
-  content: ""; position: absolute; left: 15px; top: 15px; width: 14px; height: 14px; border-radius: 50%;
-  background: #fff8e6; box-shadow: 0 0 8px 3px rgba(255, 224, 138, .9);
-  animation: hero-twinkle 2.8s ease-in-out infinite; animation-delay: var(--delay, 0s);
+.hero-const svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.hero-const line {
+  stroke: #ffe08a; stroke-width: 1.6; stroke-linecap: round;
+  vector-effect: non-scaling-stroke; opacity: 0;
 }
-.hero-star.is-on::before { animation: none; opacity: 1; transform: scale(1.15); }
-.hero-star:focus-visible { outline: 2px solid #ffe08a; outline-offset: 1px; border-radius: 50%; }
+.hero-const.is-on line { opacity: .95; }
+.hero-const circle {
+  transform-box: fill-box; transform-origin: center;
+  animation: hero-twinkle 2.8s ease-in-out infinite;
+}
+.hero-const:focus-visible { outline: 2px solid #ffe08a; outline-offset: 2px; border-radius: 12px; }
 @keyframes hero-twinkle {
-  0%, 100% { opacity: .4; transform: scale(.75); }
-  50% { opacity: 1; transform: scale(1.12); }
+  0%, 100% { opacity: .45; transform: scale(.82); }
+  50% { opacity: 1; transform: scale(1.08); }
 }
 .hero-note:not([hidden]) {
   position: absolute; z-index: 4; left: 10px; right: 10px; bottom: 10px;
@@ -427,7 +429,7 @@ nav a.active { color: var(--star); }
 }
 .hero-note-link:hover { color: #ffe08a; }
 @media (prefers-reduced-motion: reduce) {
-  .hero-star::before { animation: none; opacity: 1; transform: none; }
+  .hero-const circle { animation: none; opacity: 1; transform: none; }
 }
 .home-play h2 { font-size: clamp(1.35rem, 4.2vw, 1.75rem); }
 .hero-play {
