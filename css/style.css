@@ -355,6 +355,52 @@ nav a.active { color: var(--star); }
   backdrop-filter: blur(8px);
 }
 .space-title { font-weight: 800; font-size: 1.1rem; }
+.space-sky-back { display: inline-block; margin-top: 6px; color: var(--star); font-size: .92rem; font-weight: 700; text-decoration: none; }
+.space-sky-back:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.home-hero-story[hidden] { display: none !important; }
+.home-lead { color: var(--text); font-size: 1.2rem; line-height: 1.75; margin: 0 auto 18px; max-width: 22em; word-break: keep-all; }
+.home-art { max-width: 280px; margin: 0 auto 8px; }
+.cover-row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 2px 12px; }
+.cover { flex: 0 0 74%; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: flex-end; min-height: 190px; padding: 20px 18px; border-radius: 18px; text-decoration: none; color: inherit; background: var(--panel); border: 1px solid var(--line); }
+.cover.is-now { border-color: var(--star); }
+.cover h3 { font-size: 1.45rem; margin: 8px 0 4px; }
+.cover p:last-child { color: var(--muted); }
+.tonight-list, .play-tease { display: grid; gap: 12px; }
+.tonight-card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+.tonight-card h3 { margin-bottom: 4px; }
+.tonight-card p { color: var(--muted); margin-bottom: 12px; }
+.tonight-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tonight-actions .btn.ghost { margin: 0; }
+.tease-draw, .tease-quiz { display: block; color: inherit; text-decoration: none; }
+.tease-draw svg line { stroke: rgba(242, 167, 195, .85); }
+.season-sky { margin-top: 16px; padding: 16px; border-radius: 14px; background: var(--panel-2); }
+.season-sky .sub { margin-bottom: 10px; }
+.star-list { list-style: none; display: grid; gap: 8px; margin: 8px 0 12px; }
+.star-list li { display: flex; gap: 8px; align-items: center; }
+.star-list li::before { content: "✦"; color: var(--star); font-size: .75rem; }
+
+.book-open { overflow: hidden; }
+#storybook { position: fixed; inset: 0; z-index: 80; background: var(--bg); display: flex; flex-direction: column; padding: 8px 0 calc(12px + env(safe-area-inset-bottom)); }
+#storybook[hidden] { display: none !important; }
+.book-close { position: absolute; top: 10px; right: 12px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--text); font-size: 1.4rem; }
+.book-stage { position: relative; flex: 1; display: flex; min-height: 0; }
+.book-page { flex: 1; display: flex; flex-direction: column; padding: 52px 22px 8px; min-width: 0; }
+.book-art { flex: 1; min-height: 38vh; display: grid; place-items: center; }
+.book-art svg, .book-photo { width: min(100%, 440px); height: auto; }
+.book-fallback { width: min(100%, 440px); }
+.book-copy { text-align: center; }
+.book-copy p { color: var(--text); font-size: 1.35rem; line-height: 1.7; margin: 0 0 8px; word-break: keep-all; }
+.book-end { display: grid; gap: 8px; margin-top: 12px; }
+.book-end[hidden] { display: none !important; }
+.book-end .btn.ghost { margin: 0; }
+.book-edge { position: absolute; top: 0; bottom: 0; width: 22%; border: 0; background: transparent; }
+.book-edge.next { right: 0; }
+.book-bar { display: grid; justify-items: center; gap: 10px; padding: 8px 16px 0; }
+.book-dots { display: flex; gap: 8px; }
+.book-dots button { width: 11px; height: 11px; border-radius: 50%; border: 0; background: var(--line); padding: 0; }
+.book-dots button.on { background: var(--star); }
+#bookSpeak { min-height: 44px; }
 .space-title em { font-style: normal; color: var(--star); }
 .space-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .space-row button, .space-list button {
@@ -490,7 +536,7 @@ body.stories-page { font-size: 17px; }
   nav { height: auto; flex-wrap: wrap; padding: 8px 0 6px; row-gap: 4px; }
   nav ul { width: 100%; justify-content: space-between; gap: 6px; overflow-x: auto; scrollbar-width: none; }
   nav ul::-webkit-scrollbar { display: none; }
-  nav ul a { font-size: .74rem; letter-spacing: -.03em; }
+  nav ul a { font-size: 1.02rem; letter-spacing: -.02em; padding: 6px 2px; }
 }
 
 /* ---------- 모바일 최적화 (터치 기기·좁은 화면) ---------- */
