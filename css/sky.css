@@ -1,0 +1,107 @@
+/* 폰으로 하늘 보기. 색은 사이트 변수(--star, --accent, --text)를 그대로 쓴다. */
+.sky-stage {
+  position: relative;
+  height: calc(100dvh - 74px);
+  min-height: 480px;
+  background: #16122c;
+  overflow: hidden;
+  touch-action: none;
+}
+#skyCanvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+.sky-cam { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; background: #000; }
+.sky-ui { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.sky-ui button, .sky-ui a { pointer-events: auto; }
+.sky-banner, .sky-status, .sky-hint, .sky-find {
+  margin: 0;
+  text-align: center;
+  word-break: keep-all;
+}
+.sky-banner {
+  margin: 62px 12px 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(42, 35, 80, .88);
+  border: 1px solid var(--line);
+  color: var(--star);
+  font-size: 1rem;
+  line-height: 1.55;
+  font-weight: 700;
+}
+.sky-tools {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sky-tools button {
+  pointer-events: auto;
+  border: 1px solid var(--line);
+  background: rgba(42, 35, 80, .88);
+  color: var(--text);
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 10px 14px;
+  min-height: 44px;
+}
+.sky-tools button[aria-pressed="true"] { border-color: var(--star); color: var(--star); }
+.sky-status, .sky-hint, .sky-find {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  color: var(--muted);
+  font-size: .92rem;
+  line-height: 1.45;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .6);
+}
+.sky-status { bottom: 58px; }
+.sky-hint { bottom: 14px; font-size: .86rem; }
+.sky-find {
+  top: 64px;
+  color: var(--star);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+.sky-banner:not([hidden]) ~ .sky-find { top: 156px; }
+.sky-stage aside.sky-card {
+  position: absolute;
+  top: auto;
+  left: 12px;
+  right: 12px;
+  bottom: 86px;
+  z-index: 3;
+  display: block;
+  height: auto;
+  padding: 16px 16px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(42, 35, 80, .94);
+  pointer-events: auto;
+}
+.sky-stage .sky-banner[hidden],
+.sky-stage .sky-find[hidden],
+.sky-stage .sky-card[hidden],
+.sky-stage .sky-cam[hidden] { display: none !important; }
+.sky-card h2 { font-size: 1.35rem; margin-bottom: 6px; }
+.sky-card p { color: var(--text); font-size: 1.05rem; line-height: 1.7; margin-bottom: 12px; word-break: keep-all; }
+.sky-card .btn { display: flex; justify-content: center; width: 100%; height: auto; min-height: 46px; align-items: center; }
+.sky-card-x {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+@media (min-width: 900px) {
+  .sky-stage { height: calc(100dvh - 60px); }
+}

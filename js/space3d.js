@@ -27,11 +27,11 @@
     spring: { label: "봄", color: new THREE.Color(0x9be7a0) },
     summer: { label: "여름", color: new THREE.Color(0x7cc8ff) },
     autumn: { label: "가을", color: new THREE.Color(0xffb86b) },
-    winter: { label: "겨울", color: new THREE.Color(0xc9b6ff) }
+    winter: { label: "겨울", color: new THREE.Color(0xf2a7c3) }
   };
   const STAR_COLORS = {
     red: new THREE.Color(0xff8a5c), orange: new THREE.Color(0xffc27a),
-    blue: new THREE.Color(0xa9c8ff), white: new THREE.Color(0xffffff), "": new THREE.Color(0xfff4e0)
+    blue: new THREE.Color(0xa9c8ff), white: new THREE.Color(0xffffff), "": new THREE.Color(0xffd9a0)
   };
 
   // ---------- 좌표 변환 ----------
@@ -63,7 +63,7 @@
     return;
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setClearColor(0x050409, 1);
+  renderer.setClearColor(0x16122c, 1);
   host.querySelector(".space-canvas").appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
@@ -215,7 +215,7 @@
     ecl.push(eqVec(Math.cos(lam), Math.sin(lam) * Math.cos(eps), Math.sin(lam) * Math.sin(eps), R * 0.99));
   }
   const eclGeo = new THREE.BufferGeometry().setFromPoints(ecl);
-  const ecliptic = new THREE.Line(eclGeo, new THREE.LineDashedMaterial({ color: 0xffe9a8, dashSize: 1.2, gapSize: 1.6, transparent: true, opacity: 0.35 }));
+  const ecliptic = new THREE.Line(eclGeo, new THREE.LineDashedMaterial({ color: 0xffd9a0, dashSize: 1.2, gapSize: 1.6, transparent: true, opacity: 0.35 }));
   ecliptic.computeLineDistances();
   scene.add(ecliptic);
   const eclLabel = addStarLabel("황도", eqVec(Math.cos(1.2), Math.sin(1.2) * Math.cos(eps), Math.sin(1.2) * Math.sin(eps)), "guide");

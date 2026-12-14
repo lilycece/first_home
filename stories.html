@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>별자리 이야기 | 별자리 스페이스</title>
+  <meta name="description" content="유아·초등 아이와 부모가 함께 읽는 계절 별자리 이야기. 큰곰과 작은곰, 견우와 직녀, 안드로메다 공주, 사냥꾼 오리온.">
+  <meta property="og:title" content="별자리 이야기 | 별자리 스페이스">
+  <meta property="og:description" content="아이와 함께 읽는 네 편의 계절 별자리 이야기. 오늘 밤 하늘을 같이 찾아요.">
+  <meta property="og:image" content="https://lilycece.github.io/first_home/images/og-share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="별자리 스페이스 로고, 노란 별 캐릭터 반짝이">
+  <meta name="theme-color" content="#1e1838">
+  <link rel="icon" type="image/svg+xml" href="images/logo-banjjak.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="stories-page">
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a class="logo" href="index.html">
+          <img class="logo-badge" src="images/logo-banjjak.svg" alt="" width="34" height="34">
+          <span class="logo-text">별자리 스페이스</span>
+        </a>
+        <ul>
+          <li><a href="seasons.html">계절 별자리</a></li>
+          <li><a href="stories.html" class="active" aria-current="page">별자리 이야기</a></li>
+          <li><a href="index.html#shapes">따라 그리기·퀴즈</a></li>
+          <li><a href="constellation-3d.html">별자리 3D</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero page-hero">
+      <div class="container">
+        <p class="tag">STORIES · 유아·초등</p>
+        <h1>엄마 아빠와 읽는<br><em>별자리 이야기</em></h1>
+        <p>한 계절에 하나. 짧은 이야기를 읽고, 오늘 밤 하늘을 같이 찾아요.</p>
+        <p class="story-now" id="storyNow" hidden></p>
+        <div class="chips">
+          <a href="#spring" data-season="spring">봄</a>
+          <a href="#summer" data-season="summer">여름</a>
+          <a href="#autumn" data-season="autumn">가을</a>
+          <a href="#winter" data-season="winter">겨울</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container layout no-side">
+      <div class="content">
+        <div class="story-list">
+
+          <article class="story-card" id="spring" data-season="spring">
+            <p class="story-kicker">SPRING · 봄</p>
+            <h2>큰곰과 작은곰</h2>
+            <figure class="story-art">
+              <svg viewBox="0 0 100 70" role="img" aria-label="국자 모양 북두칠성과, 점선을 따라가면 만나는 북극성">
+                <line x1="8" y1="40" x2="18" y2="38"/><line x1="18" y1="38" x2="28" y2="42"/>
+                <line x1="28" y1="42" x2="36" y2="48"/><line x1="36" y1="48" x2="40" y2="58"/>
+                <line x1="40" y1="58" x2="54" y2="60"/><line x1="54" y1="60" x2="58" y2="48"/>
+                <line x1="58" y1="48" x2="36" y2="48"/>
+                <line class="guide" x1="54" y1="60" x2="84" y2="14"/>
+                <line x1="84" y1="14" x2="76" y2="24"/><line x1="76" y1="24" x2="68" y2="30"/>
+                <line x1="68" y1="30" x2="74" y2="40"/><line x1="74" y1="40" x2="84" y2="36"/>
+                <line x1="84" y1="36" x2="76" y2="24"/>
+                <circle cx="8" cy="40" r="1.3"/><circle cx="18" cy="38" r="1.4"/><circle cx="28" cy="42" r="1.3"/>
+                <circle cx="36" cy="48" r="1.2"/><circle cx="40" cy="58" r="1.3"/>
+                <circle cx="54" cy="60" r="1.8"/><circle cx="58" cy="48" r="1.8"/>
+                <circle cx="76" cy="24" r="1.1"/><circle cx="68" cy="30" r="1"/>
+                <circle cx="74" cy="40" r="1.2"/><circle cx="84" cy="36" r="1.5"/>
+                <circle class="polaris" cx="84" cy="14" r="2.4"/>
+                <text x="60" y="12">북극성</text>
+              </svg>
+            </figure>
+            <div class="story-body">
+              <p>봄밤 북쪽 하늘에는 엄마 곰과 아기 곰이 함께 살아요.</p>
+              <p>큰곰의 꼬리와 엉덩이는 국자처럼 생긴 북두칠성이에요.</p>
+              <p>아기 곰은 별이 흐려 잘 안 보여요. 꼬리 끝의 북극성부터 찾아요.</p>
+              <p>북두칠성 국자 끝 두 별을 따라가면, 아기 곰을 만날 수 있어요.</p>
+              <p>북극성은 거의 그 자리에 머물러서, 길을 잃지 않게 도와줘요.</p>
+            </div>
+            <div class="story-find">
+              <h3>하늘에서 찾아보기</h3>
+              <p>봄(3~5월) 저녁 9시쯤, 북쪽 하늘 높이 국자 모양을 찾아요. 국자 끝의 밝은 별 <strong>메라크</strong>와 <strong>두베</strong>를 이은 쪽으로, 그 거리의 약 다섯 배를 가면 <strong>북극성</strong>이에요. 북극성은 작은곰자리의 꼬리 끝 별이에요.</p>
+              <a class="btn ghost" href="sky.html?find=ursa-major">폰으로 찾기</a>
+            </div>
+            <div class="story-actions">
+              <a class="btn" href="index.html#shape-ursa">북두칠성 따라 그리기</a>
+              <a class="btn ghost" href="index.html#route-polaris">북극성 찾아보기</a>
+            </div>
+          </article>
+
+          <article class="story-card" id="summer" data-season="summer">
+            <p class="story-kicker">SUMMER · 여름</p>
+            <h2>견우와 직녀</h2>
+            <figure class="story-art">
+              <svg viewBox="0 0 100 70" role="img" aria-label="직녀성 베가와 견우성 알타이르, 그 사이의 은하수">
+                <path class="milky" d="M42 6 C48 22 54 40 60 64"/>
+                <line x1="30" y1="16" x2="40" y2="28"/><line x1="40" y1="28" x2="50" y2="26"/>
+                <line x1="50" y1="26" x2="48" y2="38"/><line x1="48" y1="38" x2="38" y2="40"/>
+                <line x1="38" y1="40" x2="40" y2="28"/>
+                <line class="guide" x1="30" y1="16" x2="74" y2="12"/>
+                <line class="guide" x1="74" y1="12" x2="68" y2="50"/>
+                <line class="guide" x1="30" y1="16" x2="68" y2="50"/>
+                <line x1="60" y1="46" x2="68" y2="50"/><line x1="68" y1="50" x2="76" y2="54"/>
+                <circle cx="40" cy="28" r="1.1"/><circle cx="50" cy="26" r="1.1"/>
+                <circle cx="48" cy="38" r="1.1"/><circle cx="38" cy="40" r="1.1"/>
+                <circle cx="74" cy="12" r="1.7"/>
+                <circle cx="60" cy="46" r="1.2"/><circle cx="76" cy="54" r="1.2"/>
+                <circle cx="30" cy="16" r="2.5"/><circle cx="68" cy="50" r="2.4"/>
+                <text x="6" y="14">베가</text>
+                <text x="78" y="52">알타이르</text>
+              </svg>
+            </figure>
+            <div class="story-body">
+              <p>옛날, 하늘에서 천을 짜던 직녀와 소를 치던 견우가 서로 좋아하게 되었어요.</p>
+              <p>둘은 은하수를 사이에 두고 떨어져, 일 년에 한 번만 만나요.</p>
+              <p>음력 칠월 칠석이 되면 까치와 까마귀가 다리를 놓아 준대요.</p>
+              <p>직녀의 별은 베가, 견우의 별은 알타이르예요.</p>
+              <p>여름 밤 하늘을 보면, 두 별이 은하수를 두고 마주 보고 있어요.</p>
+            </div>
+            <div class="story-find">
+              <h3>하늘에서 찾아보기</h3>
+              <p>여름(6~8월) 저녁 9시쯤, 머리 위 가까이에서 가장 밝게 빛나는 별이 직녀성 <strong>베가</strong>예요. 은하수 남쪽에는 양옆에 작은 별이 하나씩 달린 견우성 <strong>알타이르</strong>가 있어요. 베가, 알타이르, 그리고 백조자리의 <strong>데네브</strong>를 이으면 여름의 대삼각형이에요.</p>
+              <a class="btn ghost" href="sky.html?find=lyra">폰으로 찾기</a>
+            </div>
+            <div class="story-actions">
+              <a class="btn" href="seasons.html#summer">여름 별자리에서 찾아보기</a>
+            </div>
+          </article>
+
+          <article class="story-card" id="autumn" data-season="autumn">
+            <p class="story-kicker">AUTUMN · 가을</p>
+            <h2>안드로메다 공주</h2>
+            <figure class="story-art">
+              <svg viewBox="0 0 100 70" role="img" aria-label="W 모양 카시오페이아, 가을의 큰 네모, 그리고 이어지는 안드로메다자리">
+                <line x1="4" y1="22" x2="12" y2="34"/><line x1="12" y1="34" x2="20" y2="20"/>
+                <line x1="20" y1="20" x2="28" y2="32"/><line x1="28" y1="32" x2="36" y2="16"/>
+                <line x1="48" y1="28" x2="68" y2="26"/><line x1="68" y1="26" x2="70" y2="48"/>
+                <line x1="70" y1="48" x2="50" y2="50"/><line x1="50" y1="50" x2="48" y2="28"/>
+                <line x1="68" y1="26" x2="80" y2="18"/><line x1="80" y1="18" x2="92" y2="12"/>
+                <circle cx="4" cy="22" r="1.2"/><circle cx="12" cy="34" r="1.4"/><circle cx="20" cy="20" r="1.5"/>
+                <circle cx="28" cy="32" r="1.3"/><circle cx="36" cy="16" r="1.2"/>
+                <circle cx="48" cy="28" r="1.5"/><circle cx="70" cy="48" r="1.5"/><circle cx="50" cy="50" r="1.5"/>
+                <circle cx="80" cy="18" r="1.4"/><circle cx="92" cy="12" r="1.5"/>
+                <circle cx="68" cy="26" r="1.8"/>
+                <circle class="galaxy" cx="86" cy="22" r="3.2"/>
+                <text x="55" y="62">안드로메다</text>
+                <text x="80" y="34">은하</text>
+              </svg>
+            </figure>
+            <div class="story-body">
+              <p>가을 하늘에는 공주 안드로메다와 엄마 카시오페이아가 있어요.</p>
+              <p>엄마는 별 다섯 개로 된 W 모양 의자에 앉아 있어요.</p>
+              <p>공주는 긴 별 줄로 이어지고, 곁에는 날개 달린 말의 큰 네모가 있어요.</p>
+              <p>공주 별 옆에는 아주 멀리 있는 안드로메다은하가 숨어 있어요.</p>
+              <p>어두운 밤이면 그 은하는 작은 솜뭉치처럼 희미하게 빛난대요.</p>
+            </div>
+            <div class="story-find">
+              <h3>하늘에서 찾아보기</h3>
+              <p>가을(9~11월) 저녁 9시쯤, 남쪽 하늘 높이 큰 네모(가을의 대사각형)를 찾아요. 네모의 한 꼭짓점 <strong>알페라츠</strong>에서 <strong>미라크</strong>, <strong>알마크</strong>가 줄지어 이어지면 안드로메다자리예요. 북쪽에는 W 모양 카시오페이아가 있고, 불빛이 없는 곳에서는 안드로메다은하도 맨눈으로 보여요. 그 빛은 약 250만 년 동안 날아온 빛이에요.</p>
+              <a class="btn ghost" href="sky.html?find=andromeda">폰으로 찾기</a>
+            </div>
+            <div class="story-actions">
+              <a class="btn" href="index.html#shape-cassiopeia">카시오페이아 따라 그리기</a>
+              <a class="btn ghost" href="seasons.html?star=andromeda#autumn">안드로메다 그림 보기</a>
+            </div>
+          </article>
+
+          <article class="story-card" id="winter" data-season="winter">
+            <p class="story-kicker">WINTER · 겨울</p>
+            <h2>사냥꾼 오리온</h2>
+            <figure class="story-art">
+              <svg viewBox="0 0 100 70" role="img" aria-label="붉은 베텔게우스, 허리띠 세 별, 푸른 리겔이 있는 오리온자리">
+                <line x1="30" y1="12" x2="68" y2="16"/><line x1="30" y1="12" x2="42" y2="34"/>
+                <line x1="68" y1="16" x2="56" y2="34"/><line x1="42" y1="34" x2="49" y2="35"/>
+                <line x1="49" y1="35" x2="56" y2="34"/><line x1="42" y1="34" x2="32" y2="58"/>
+                <line x1="56" y1="34" x2="70" y2="56"/>
+                <circle class="red" cx="30" cy="12" r="2.4"/><circle cx="68" cy="16" r="1.5"/>
+                <circle cx="42" cy="34" r="1.5"/><circle cx="49" cy="35" r="1.5"/><circle cx="56" cy="34" r="1.5"/>
+                <circle cx="32" cy="58" r="1.4"/><circle class="blue" cx="70" cy="56" r="2.4"/>
+                <text x="2" y="9">베텔게우스</text>
+                <text x="76" y="66">리겔</text>
+              </svg>
+            </figure>
+            <div class="story-body">
+              <p>겨울 밤, 용감한 사냥꾼 오리온이 남쪽 하늘에 서 있어요.</p>
+              <p>허리에 나란한 별 세 개가 있어, 누구보다 찾기 쉬워요.</p>
+              <p>한쪽 어깨는 붉은 별 베텔게우스, 발끝은 파란 별 리겔이에요.</p>
+              <p>허리띠를 왼쪽 아래로 따라가면 밤하늘에서 가장 밝은 별, 시리우스가 나와요.</p>
+              <p>추운 겨울에도 오리온은 환하게 밤을 비춰 줘요.</p>
+            </div>
+            <div class="story-find">
+              <h3>하늘에서 찾아보기</h3>
+              <p>겨울(12~2월) 저녁 9시쯤, 남쪽 하늘에서 나란히 선 허리띠 세 별을 먼저 찾아요. 왼쪽 위 붉은 별이 <strong>베텔게우스</strong>, 오른쪽 아래 푸른 별이 <strong>리겔</strong>이에요. 허리띠를 왼쪽 아래로 이으면 큰개자리의 <strong>시리우스</strong>, 베텔게우스와 작은개자리의 <strong>프로키온</strong>을 이으면 겨울의 대삼각형이에요.</p>
+              <a class="btn ghost" href="sky.html?find=orion">폰으로 찾기</a>
+            </div>
+            <div class="story-actions">
+              <a class="btn" href="index.html#shape-orion">오리온 따라 그리기</a>
+              <a class="btn ghost" href="seasons.html#winter">겨울의 대삼각형 보기</a>
+            </div>
+          </article>
+
+        </div>
+        <p class="story-note">그림은 실제 별 위치를 아이와 찾기 쉽게 단순하게 그린 것이에요. 저녁 9시 무렵, 우리나라 밤하늘 기준이에요.</p>
+        <p class="back"><a href="index.html">← 처음으로</a></p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="footer-logo">✦ 별자리 스페이스</p>
+        <p>계절마다 바뀌는 밤하늘을 별자리로 읽는 법을 배우는 곳.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="바로가기">
+        <h3>바로가기</h3>
+        <a href="seasons.html">계절 별자리</a>
+        <a href="stories.html">별자리 이야기</a>
+        <a href="index.html#shapes">따라 그리기·퀴즈</a>
+        <a href="constellation-3d.html">별자리 3D</a>
+        <a href="index.html#quiz">별자리 퀴즈</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 별자리 스페이스. 이 사이트는 방문자의 개인정보를 수집하지 않습니다.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

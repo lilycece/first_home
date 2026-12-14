@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>폰으로 하늘 보기 | 별자리 스페이스</title>
+  <meta name="description" content="폰을 하늘로 향하면 그 방향의 별자리가 그려져요. 낮에도, 밤에도 볼 수 있어요.">
+  <meta name="theme-color" content="#1e1838">
+  <link rel="icon" type="image/svg+xml" href="images/logo-banjjak.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/sky.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a class="logo" href="index.html">
+          <img class="logo-badge" src="images/logo-banjjak.svg" alt="" width="34" height="34">
+          <span class="logo-text">별자리 스페이스</span>
+        </a>
+        <ul>
+          <li><a href="seasons.html">계절 별자리</a></li>
+          <li><a href="stories.html">별자리 이야기</a></li>
+          <li><a href="index.html#shapes">따라 그리기·퀴즈</a></li>
+          <li><a href="constellation-3d.html">별자리 3D</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="sky-stage" id="skyStage" aria-label="지금 이 방향의 하늘">
+      <video class="sky-cam" id="skyCam" playsinline muted hidden></video>
+      <canvas id="skyCanvas" aria-hidden="true"></canvas>
+      <div class="sky-ui">
+        <div class="sky-tools">
+          <button type="button" id="sensorBtn">센서 켜기</button>
+          <button type="button" id="camBtn" aria-pressed="false">카메라 겨지기</button>
+        </div>
+        <p class="sky-banner" id="skyBanner" hidden></p>
+        <p class="sky-find" id="skyFind" hidden></p>
+        <p class="sky-status" id="skyStatus">하늘을 준비하고 있어요…</p>
+        <p class="sky-hint">나침반이 틀리면 폰을 8자로 돌려 주세요. 센서가 없으면 화면을 끌어 둘러보세요.</p>
+        <aside class="sky-card" id="skyCard" hidden>
+          <button type="button" class="sky-card-x" id="skyCardX" aria-label="닫기">×</button>
+          <h2 id="skyCardName"></h2>
+          <p id="skyCardText"></p>
+          <a class="btn" id="skyCardLink" href="stories.html" hidden>이야기 읽기</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="footer-logo">✦ 별자리 스페이스</p>
+        <p>계절마다 바뀌는 밤하늘을 별자리로 읽는 법을 배우는 곳.</p>
+      </div>
+      <nav class="footer-links" aria-label="바로가기">
+        <h3>바로가기</h3>
+        <a href="seasons.html">계절 별자리</a>
+        <a href="stories.html">별자리 이야기</a>
+        <a href="index.html#shapes">따라 그리기·퀴즈</a>
+        <a href="constellation-3d.html">별자리 3D</a>
+        <a href="index.html#quiz">별자리 퀴즈</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 별자리 스페이스. 이 사이트는 방문자의 개인정보를 수집하지 않습니다.</p>
+    </div>
+  </footer>
+
+  <script src="js/sky-data.js"></script>
+  <script src="js/sky-math.js"></script>
+  <script src="js/sky-view.js"></script>
+</body>
+</html>
