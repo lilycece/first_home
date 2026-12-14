@@ -3,7 +3,7 @@
   position: relative;
   height: calc(100dvh - 74px - env(safe-area-inset-top));
   min-height: 480px;
-  background: #070e22;
+  background: #070d22;
   overflow: hidden;
   touch-action: none;
 }
@@ -19,7 +19,7 @@
   margin: 62px 12px 0;
   padding: 10px 12px;
   border-radius: 14px;
-  background: rgba(19, 31, 69, .9);
+  background: rgba(14, 23, 54, .9);
   border: 1px solid var(--line);
   color: var(--star);
   font-size: 1rem;
@@ -38,7 +38,7 @@
   max-width: calc(100% - 20px);
   padding: 4px;
   border-radius: 999px;
-  background: rgba(11, 20, 48, .62);
+  background: rgba(7, 13, 34, .62);
   border: 1px solid rgba(42, 59, 115, .85);
   backdrop-filter: blur(8px);
 }
@@ -90,7 +90,7 @@
   padding: 16px 16px 14px;
   border-radius: 16px;
   border: 1px solid var(--line);
-  background: rgba(19, 31, 69, .94);
+  background: rgba(14, 23, 54, .94);
   pointer-events: auto;
 }
 .sky-note {
@@ -100,7 +100,7 @@
   right: 12px;
   padding: 12px 14px;
   border-radius: 14px;
-  background: rgba(19, 31, 69, .94);
+  background: rgba(14, 23, 54, .94);
   border: 1px solid var(--line);
   color: var(--text);
   font-size: .95rem;

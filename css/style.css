@@ -1,10 +1,10 @@
 /* 별자리 스페이스 공통 스타일 - 규칙은 스타일.md 참고 */
 
 :root {
-  --bg: #0b1430;
-  --panel: #131f45;
-  --panel-2: #1b2a5a;
-  --line: #2a3b73;
+  --bg: #070d22;
+  --panel: #0e1736;
+  --panel-2: #15214a;
+  --line: #22305f;
   --text: #f6f3ff;
   --muted: #b9c3e0;
   --star: #ffd9a0;
@@ -61,7 +61,7 @@ nav a:hover { color: var(--star); }
   position: relative; overflow: hidden;
   display: inline-flex; align-items: center; justify-content: center;
   min-height: var(--tap); padding: 10px 18px; border-radius: var(--radius);
-  border: 1px solid transparent; background-color: var(--star); color: #0b1430;
+  border: 1px solid transparent; background-color: var(--star); color: #070d22;
   font: inherit; font-size: 15px; font-weight: 700; line-height: 1.2;
   text-decoration: none; cursor: pointer;
   transition: transform 180ms ease, border-color 200ms ease, background-color 200ms ease;
@@ -106,7 +106,7 @@ h2 { font-size: clamp(1.45rem, 3.2vw, 1.9rem); letter-spacing: -.02em; line-heig
   background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px;
   transition: border-color .2s, transform .2s;
 }
-.card:hover { border-color: #3d528f; transform: translateY(-2px); }
+.card:hover { border-color: #3a4d82; transform: translateY(-2px); }
 .card h3 { font-size: 1.1rem; margin-bottom: 4px; }
 .card .season { font-size: .78rem; color: var(--star); letter-spacing: .15em; }
 .card p { color: var(--muted); font-size: .93rem; }
@@ -136,7 +136,7 @@ h2 { font-size: clamp(1.45rem, 3.2vw, 1.9rem); letter-spacing: -.02em; line-heig
   text-align: left; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line);
   background: var(--panel-2); color: var(--text); font-size: .94rem; cursor: pointer; font-family: inherit;
 }
-.opts button:hover { border-color: #3d528f; }
+.opts button:hover { border-color: #3a4d82; }
 .opts button.ok { border-color: var(--ok); color: var(--ok); font-weight: 700; }
 .opts button.no { border-color: var(--no); color: var(--no); }
 .explain { display: none; margin-top: 10px; font-size: .88rem; color: var(--muted); }
@@ -146,7 +146,7 @@ h2 { font-size: clamp(1.45rem, 3.2vw, 1.9rem); letter-spacing: -.02em; line-heig
 /* 사이드바 */
 aside { position: sticky; top: 84px; display: grid; gap: 16px; }
 .side-card {
-  background: linear-gradient(180deg, #1b2a5a, #0b1430);
+  background: linear-gradient(180deg, #15214a, #070d22);
   border: 1px solid var(--line); border-radius: 18px; padding: 22px;
 }
 .side-card h3 { font-size: 1.05rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
@@ -197,7 +197,7 @@ nav a.active { color: var(--star); }
 /* 지금 계절 배지: 해당 계절에만 보인다 */
 .now-badge {
   display: none; margin-left: 6px; padding: 1px 8px; border-radius: 999px;
-  background: var(--star); color: #0b1430; font-size: .7rem; letter-spacing: 0; font-weight: 700;
+  background: var(--star); color: #070d22; font-size: .7rem; letter-spacing: 0; font-weight: 700;
 }
 .is-now .now-badge { display: inline-block; }
 .toc a.is-now { color: var(--star); }
@@ -232,7 +232,7 @@ nav a.active { color: var(--star); }
   position: sticky; top: 60px; z-index: 5;
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
   padding: 6px; margin-bottom: 20px; scroll-margin-top: 70px;
-  background: rgba(19, 31, 69, .92); backdrop-filter: blur(8px);
+  background: rgba(14, 23, 54, .92); backdrop-filter: blur(8px);
   border: 1px solid var(--line); border-radius: 999px;
 }
 .season-tabs a {
@@ -242,7 +242,7 @@ nav a.active { color: var(--star); }
 }
 .season-tabs a small { font-weight: 400; font-size: .78rem; margin-left: 2px; }
 .season-tabs a:hover { color: var(--text); }
-.season-tabs a.active { background: var(--star); color: #0b1430; }
+.season-tabs a.active { background: var(--star); color: #070d22; }
 .season-tabs a.is-now:not(.active) { color: var(--star); }
 
 /* 탭 모드: 선택한 계절 하나만, 안쪽 카드는 2열 */
@@ -271,7 +271,7 @@ nav a.active { color: var(--star); }
 .star-dialog {
   margin: auto; width: min(520px, calc(100% - 32px)); max-height: calc(100% - 32px);
   padding: 28px; border: 1px solid var(--line); border-radius: 20px;
-  background: linear-gradient(180deg, #1b2a5a, #0b1430); color: var(--text);
+  background: linear-gradient(180deg, #15214a, #070d22); color: var(--text);
   box-shadow: 0 20px 60px rgba(0, 0, 0, .7), 0 0 40px rgba(255, 217, 160, .08);
 }
 .star-dialog[open] { animation: dialog-in .25s ease; }
@@ -376,7 +376,7 @@ nav a.active { color: var(--star); }
 /* ---------- 별자리 3D 우주 공간 ---------- */
 .space3d {
   position: relative; height: calc(100vh - 60px); min-height: 480px; overflow: hidden;
-  background: #070e22; outline: none; cursor: grab; touch-action: none; user-select: none;
+  background: #070d22; outline: none; cursor: grab; touch-action: none; user-select: none;
   border-bottom: 1px solid var(--line);
 }
 .space3d.is-dragging { cursor: grabbing; }
@@ -390,7 +390,7 @@ nav a.active { color: var(--star); }
   background: rgba(5, 4, 9, .55); border: 1px solid color-mix(in srgb, var(--season, #fff) 45%, transparent);
   transition: background .2s, color .2s;
 }
-.sky-label:hover, .sky-label.is-selected { background: var(--season, #fff); color: #0b1430; }
+.sky-label:hover, .sky-label.is-selected { background: var(--season, #fff); color: #070d22; }
 .star-name { font-size: .72rem; color: rgba(255, 217, 160, .75); text-shadow: 0 0 6px #000; }
 .star-name.deep { color: rgba(242, 167, 195, .8); font-style: italic; }
 .star-name.guide { color: rgba(255, 217, 160, .55); letter-spacing: .2em; }
@@ -416,7 +416,7 @@ nav a.active { color: var(--star); }
 .hero-frame::before {
   content: "";
   position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  background: radial-gradient(ellipse 210% 105% at -8% -6%, rgba(6, 12, 32, .72) 0%, rgba(6, 12, 32, .34) 22%, rgba(6, 12, 32, .12) 42%, rgba(6, 12, 32, .04) 60%, transparent 78%);
+  background: radial-gradient(ellipse 210% 105% at -8% -6%, rgba(7, 13, 34, .72) 0%, rgba(7, 13, 34, .34) 22%, rgba(7, 13, 34, .12) 42%, rgba(7, 13, 34, .04) 60%, transparent 78%);
 }
 .hero-sky {
   position: absolute; z-index: 4; left: 12px; right: 12px; top: 8%;
@@ -469,7 +469,7 @@ nav a.active { color: var(--star); }
 .home-3d-copy span { color: var(--muted); font-size: 15px; word-break: keep-all; }
 .home-3d-orb {
   width: 76px; height: 76px; border-radius: 50%; position: relative; overflow: hidden;
-  background: radial-gradient(circle at 35% 30%, #2a3b73, #070e22 70%);
+  background: radial-gradient(circle at 35% 30%, #22305f, #070d22 70%);
   border: 1px solid var(--line);
 }
 .home-3d-orb::before, .home-3d-orb::after {
@@ -491,7 +491,7 @@ nav a.active { color: var(--star); }
 @keyframes home-orb { to { transform: rotate(360deg); } }
 @keyframes home-orb-tilt { from { transform: rotate(68deg); } to { transform: rotate(428deg); } }
 .hero-const {
-  position: absolute; z-index: 3; left: 46%; top: 32%; width: 34%; height: 22%;
+  position: absolute; z-index: 3; left: 48%; top: 34%; width: 32%; height: 20%;
   margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer;
   touch-action: manipulation;
 }
@@ -663,7 +663,7 @@ nav a.active { color: var(--star); }
 
 .book-open { overflow: hidden; }
 body.book-open > :not(#storybook) { visibility: hidden !important; }
-#storybook { background: #0b1430; z-index: 200; }
+#storybook { background: #070d22; z-index: 200; }
 #storybook {
   position: fixed; inset: 0; z-index: 80; background: var(--bg);
   display: flex; flex-direction: column; align-items: center;
@@ -746,7 +746,7 @@ body.book-open > :not(#storybook) { visibility: hidden !important; }
   background: transparent; color: var(--muted); font: inherit; font-size: .82rem; cursor: pointer;
 }
 .space-row button:hover, .space-list button:hover { color: var(--text); border-color: rgba(255, 255, 255, .35); }
-.space-row button[aria-pressed="true"] { background: var(--star); color: #0b1430; border-color: var(--star); font-weight: 700; }
+.space-row button[aria-pressed="true"] { background: var(--star); color: #070d22; border-color: var(--star); font-weight: 700; }
 .space-more {
   min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .15);
   background: transparent; color: var(--muted); font: inherit; font-size: .95rem; font-weight: 700; cursor: pointer;
@@ -976,7 +976,7 @@ img, svg, canvas { max-width: 100%; }
 .route-card p { color: var(--muted); font-size: .93rem; }
 .route-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
 .route-meta span { font-size: .74rem; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--accent); background: rgba(0, 0, 0, .18); }
-.route-list > li.passed .route-dot { background: var(--star); border-color: var(--star); color: #0b1430; box-shadow: 0 0 0 5px rgba(255, 217, 160, .14), 0 0 18px rgba(255, 217, 160, .45); }
+.route-list > li.passed .route-dot { background: var(--star); border-color: var(--star); color: #070d22; box-shadow: 0 0 0 5px rgba(255, 217, 160, .14), 0 0 18px rgba(255, 217, 160, .45); }
 .route-list > li.passed .route-card { border-color: color-mix(in srgb, var(--star) 35%, var(--line)); }
 .route-list > li.passed .route-label { color: var(--text); }
 .route-step:not(.passed) .route-card { opacity: .72; }
@@ -987,7 +987,7 @@ img, svg, canvas { max-width: 100%; }
 .route-card.goal a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ③ 북극성 찾기 화살표: 두 별 강조 → 5칸 화살표 → 북극성 */
-.polaris-map { position: relative; margin: 12px 0 0; border-radius: 12px; background: radial-gradient(ellipse at 75% 20%, #1b2a5a, #070e22 70%); border: 1px solid rgba(255, 255, 255, .06); overflow: hidden; }
+.polaris-map { position: relative; margin: 12px 0 0; border-radius: 12px; background: radial-gradient(ellipse at 75% 20%, #15214a, #070d22 70%); border: 1px solid rgba(255, 255, 255, .06); overflow: hidden; }
 .polaris-map svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
 .polaris-map .dipper line { stroke: rgba(242, 167, 195, .45); stroke-width: .8; }
 .polaris-map .dipper circle { fill: #ffe6c2; }
@@ -1067,17 +1067,17 @@ img, svg, canvas { max-width: 100%; }
   .hero-frame > picture { position: absolute; inset: 0; }
   .hero-frame picture img {
     position: absolute; inset: 0; width: 100%; height: 100%; max-width: none;
-    object-fit: cover; object-position: 58% 70%;
-    transform: scale(1.18); transform-origin: 22% 62%;
+    object-fit: cover; object-position: 63% 82%;
+    transform: none;
   }
   .hero-frame::before {
-    background: linear-gradient(90deg, rgba(6, 12, 32, .72) 0%, rgba(6, 12, 32, .38) 28%, rgba(6, 12, 32, .08) 48%, transparent 64%);
+    background: linear-gradient(90deg, rgba(7, 13, 34, .72) 0%, rgba(7, 13, 34, .38) 28%, rgba(7, 13, 34, .08) 48%, transparent 64%);
   }
   .hero-sky { top: 14%; left: 36px; right: auto; max-width: 440px; }
   .hero-sky h1 { font-size: 2.15rem; }
   .hero-const {
-    left: auto; right: 5%; top: 4%;
-    width: 250px; height: 300px;
+    left: 54%; right: auto; top: 2%;
+    width: 168px; height: 196px;
   }
   .hero-const circle {
     filter: none;
@@ -1085,7 +1085,7 @@ img, svg, canvas { max-width: 100%; }
     opacity: .95;
   }
   .hero-const line { opacity: .55; }
-  .hero-tap { right: 22%; top: 8%; }
+  .hero-tap { right: auto; left: 46%; top: 4%; }
   #tonight .night-panel { height: 100%; display: flex; flex-direction: column; justify-content: center; }
   #tonight {
     display: grid;
