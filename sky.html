@@ -5,10 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>폰으로 하늘 보기 | 별자리 스페이스</title>
   <meta name="description" content="폰을 하늘로 향하면 그 방향의 별자리가 그려져요. 낮에도, 밤에도 볼 수 있어요.">
+  <meta property="og:title" content="폰으로 하늘 보기 | 별자리 스페이스">
+  <meta property="og:description" content="폰을 하늘로 향하면 그 방향의 별자리가 그려져요. 낮에도, 밤에도 볼 수 있어요.">
+  <meta property="og:image" content="https://lilycece.github.io/first_home/images/og-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="별자리 스페이스, 겨울 밤 오리온을 그리는 그림">
+  <meta property="og:url" content="https://lilycece.github.io/first_home/sky.html">
+  <meta property="og:site_name" content="별자리 스페이스">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://lilycece.github.io/first_home/images/og-share.jpg">
   <meta name="theme-color" content="#1e1838">
+  <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="images/logo-banjjak.svg">
-  <link rel="stylesheet" href="css/style.css?v=20261214b">
-  <link rel="stylesheet" href="css/sky.css?v=20261214b">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="images/icon-512.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css?v=20261214c">
+  <link rel="stylesheet" href="css/sky.css?v=20261214c">
 </head>
 <body>
   <header>
@@ -35,9 +52,11 @@
       <div class="sky-ui">
         <div class="sky-tools">
           <button type="button" id="sensorBtn">센서 켜기</button>
+          <button type="button" id="geoBtn">내 위치 하늘로 보기</button>
           <button type="button" id="camBtn" aria-pressed="false">카메라 켜기</button>
           <a class="sky-3d" href="constellation-3d.html">3D로 둘러보기</a>
         </div>
+        <p class="sky-note" id="sensorNote" hidden></p>
         <p class="sky-banner" id="skyBanner" hidden></p>
         <p class="sky-find" id="skyFind" hidden></p>
         <p class="sky-status" id="skyStatus">하늘을 준비하고 있어요…</p>
@@ -71,8 +90,8 @@
     </div>
   </footer>
 
-  <script src="js/sky-data.js?v=20261214b"></script>
-  <script src="js/sky-math.js?v=20261214b"></script>
-  <script src="js/sky-view.js?v=20261214b"></script>
+  <script src="js/sky-data.js?v=20261214c"></script>
+  <script src="js/sky-math.js?v=20261214c"></script>
+  <script src="js/sky-view.js?v=20261214c"></script>
 </body>
 </html>
