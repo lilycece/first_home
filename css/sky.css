@@ -38,7 +38,7 @@
   gap: 8px;
 }
 .sky-short { display: none; }
-.sky-tools button, .sky-tools a.sky-3d {
+.sky-tools button {
   pointer-events: auto;
   border: 1px solid var(--line);
   background: rgba(42, 35, 80, .88);
@@ -46,11 +46,12 @@
   font: inherit;
   font-size: .95rem;
   font-weight: 700;
-  border-radius: 999px;
+  border-radius: 12px;
   padding: 10px 14px;
   min-height: 44px;
+  transition: transform 180ms ease, border-color 200ms ease, background-color 220ms ease;
 }
-.sky-tools a.sky-3d { text-decoration: none; display: inline-flex; align-items: center; }
+.sky-tools button:active { transform: scale(0.97); }
 .sky-tools button[aria-pressed="true"] { border-color: var(--star); color: var(--star); }
 .sky-status, .sky-hint, .sky-find {
   position: absolute;
@@ -125,7 +126,7 @@
   .sky-long { display: none; }
   .sky-short { display: inline; }
   .sky-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  .sky-tools button, .sky-tools a.sky-3d {
+  .sky-tools button {
     min-height: 44px; font-size: 15px; padding: 6px 8px; justify-content: center; text-align: center;
   }
   .sky-find { top: 112px; }

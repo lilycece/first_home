@@ -120,14 +120,6 @@ function skySvg(ids, kind) {
     hint.hidden = false;
     setTimeout(() => { hint.hidden = true; }, 7000);
   }
-  const shareBtn = document.getElementById("heroShare");
-  if (shareBtn) {
-    shareBtn.addEventListener("click", () => {
-      if (typeof sharePlace !== "function") return;
-      const url = new URL(spec.href, location.href).href;
-      sharePlace({ title: "오늘밤 별", text: `${spec.name} 이야기`, url });
-    });
-  }
   btn.addEventListener("click", () => {
     const on = !btn.classList.contains("is-on");
     btn.classList.toggle("is-on", on);
@@ -142,15 +134,7 @@ function skySvg(ids, kind) {
   const slot = document.getElementById("nightNews");
   if (!slot || !window.NightNews) return;
   const item = window.NightNews.news(new Date());
-  slot.replaceChildren();
-  if (item.href) {
-    const a = document.createElement("a");
-    a.href = item.href;
-    a.textContent = item.text;
-    slot.append(a);
-  } else {
-    slot.textContent = item.text;
-  }
+  slot.textContent = item.text;
 })();
 
 (() => {
@@ -522,10 +506,10 @@ if (location.hash) {
   replay?.addEventListener("click", playPolaris);
 })();
 
-// 첫 화면 '오늘 밤 하늘': 서울, 오늘 21시(KST)에 지평선 위로 잘 보이는 별자리 3개.
+// 오늘 밤 소식: 서울, 오늘 21시(KST)에 지평선 위로 잘 보이는 별자리 이름.
 (() => {
-  const list = document.getElementById("tonightList");
-  if (!list || !window.SkyMath || !window.SKY_DATA) return;
+  const line = document.getElementById("nightNames");
+  if (!line || !window.SkyMath || !window.SKY_DATA) return;
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit"
   }).formatToParts(new Date());
@@ -538,30 +522,6 @@ if (location.hash) {
     return { c, score };
   }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 3);
   if (!top.length) return;
-  list.replaceChildren(...top.map(({ c }) => {
-    const card = document.createElement("article");
-    card.className = "tonight-card";
-    const copy = document.createElement("div");
-    copy.className = "tonight-copy";
-    const h = document.createElement("h3");
-    h.textContent = c.name;
-    const p = document.createElement("p");
-    p.textContent = c.blurb;
-    copy.append(h, p);
-    const fig = skySvg([c.id], "mini");
-    if (fig) fig.classList.add("tonight-fig");
-    const actions = document.createElement("div");
-    actions.className = "tonight-actions";
-    const skyLink = document.createElement("a");
-    skyLink.className = "btn";
-    skyLink.href = `sky.html?find=${encodeURIComponent(c.id)}`;
-    skyLink.textContent = "하늘 보기";
-    const d3 = document.createElement("a");
-    d3.className = "btn ghost";
-    d3.href = `constellation-3d.html?focus=${encodeURIComponent(c.id)}`;
-    d3.textContent = "3D로 보기";
-    actions.append(skyLink, d3);
-    card.append(copy, ...(fig ? [fig] : []), actions);
-    return card;
-  }));
+  const names = top.map(({ c }) => c.short || c.name.replace(/자리$/, ""));
+  line.textContent = `오늘 밤 보이는 별자리: ${names.join(" · ")}`;
 })();

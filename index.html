@@ -25,7 +25,7 @@
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preload" href="fonts/pretendard-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261214r">
+  <link rel="stylesheet" href="css/style.css?v=20261214s">
 </head>
 <body>
   <canvas id="sky" aria-hidden="true"></canvas>
@@ -57,10 +57,7 @@
         </div>
         <div class="hero-note" id="heroNote" hidden>
           <p class="hero-note-name" id="heroNoteName"></p>
-          <span class="hero-note-actions">
-            <a class="hero-note-link" id="heroNoteLink" href="stories.html?read=winter">이 별자리 이야기 보기</a>
-            <button type="button" class="share-btn" id="heroShare">공유하기</button>
-          </span>
+          <a class="hero-note-link" id="heroNoteLink" href="stories.html?read=winter">이 별자리 이야기 보기</a>
         </div>
         <button type="button" class="hero-const" id="heroConst" hidden aria-pressed="false"></button>
         <p class="hero-tap" id="heroTap" hidden><span class="hero-tap-ring" aria-hidden="true"></span>눌러 보세요</p>
@@ -68,37 +65,14 @@
     </section>
 
     <div class="container layout no-side">
-      <div class="content">
+      <div class="content home-stack">
         <section id="tonight">
-          <p class="night-news" id="nightNews"></p>
-          <h2>오늘 밤 하늘</h2>
-          <p class="sub">서울, 오늘 저녁 9시쯤 지평선 위로 잘 보이는 별이에요.</p>
-          <div class="tonight-list" id="tonightList">
-            <article class="tonight-card">
-              <h3>오리온자리</h3>
-              <p>허리에 나란한 별 세 개가 있는 사냥꾼이에요.</p>
-              <div class="tonight-actions">
-                <a class="btn" href="sky.html?find=orion">하늘 보기</a>
-                <a class="btn ghost" href="constellation-3d.html?focus=orion">3D로 보기</a>
-              </div>
-            </article>
-            <article class="tonight-card">
-              <h3>황소자리</h3>
-              <p>붉은 알데바란과 조그만 별 뭉치 플레이아데스가 있어요.</p>
-              <div class="tonight-actions">
-                <a class="btn" href="sky.html?find=taurus">하늘 보기</a>
-                <a class="btn ghost" href="constellation-3d.html?focus=taurus">3D로 보기</a>
-              </div>
-            </article>
-            <article class="tonight-card">
-              <h3>페가수스자리</h3>
-              <p>가을 하늘 높이 뜨는 큰 네모예요.</p>
-              <div class="tonight-actions">
-                <a class="btn" href="sky.html?find=pegasus">하늘 보기</a>
-                <a class="btn ghost" href="constellation-3d.html?focus=pegasus">3D로 보기</a>
-              </div>
-            </article>
-          </div>
+          <article class="night-panel">
+            <h2>오늘 밤 소식</h2>
+            <p class="night-line" id="nightNews"></p>
+            <p class="night-names" id="nightNames">오늘 밤 보이는 별자리: 오리온 · 황소 · 페가수스</p>
+            <a class="btn ghost" href="sky.html">하늘 보기</a>
+          </article>
           <a class="home-3d" href="constellation-3d.html">
             <span class="home-3d-orb" aria-hidden="true"></span>
             <span class="home-3d-copy">
@@ -143,13 +117,6 @@
           </div>
         </section>
 
-        <aside class="install-hint" id="installHint" hidden>
-          <p>홈 화면에 추가하면 앱처럼 열려요</p>
-          <p class="install-ios" id="installIos" hidden>사파리의 공유 버튼에서 홈 화면에 추가를 눌러 주세요.</p>
-          <button type="button" class="btn" id="installBtn" hidden>추가하기</button>
-          <button type="button" class="install-x" id="installDismiss" aria-label="닫기">×</button>
-        </aside>
-
         <section class="home-play" id="play-home" aria-label="따라 그리기와 퀴즈">
           <h2>별을 따라 그리고<br>퀴즈로 익혀요</h2>
           <p class="sub">모양을 눌러 별을 잇고, 문제를 풀어 별자리를 기억해 보세요.</p>
@@ -165,6 +132,13 @@
           </div>
         </section>
 
+        <aside class="install-hint" id="installHint" hidden>
+          <p>홈 화면에 추가하면 앱처럼 열려요</p>
+          <p class="install-ios" id="installIos" hidden>사파리의 공유 버튼에서 홈 화면에 추가를 눌러 주세요.</p>
+          <button type="button" class="btn" id="installBtn" hidden>추가하기</button>
+          <button type="button" class="install-x" id="installDismiss" aria-label="닫기">×</button>
+        </aside>
+
       </div>
     </div>
   </main>
@@ -175,23 +149,15 @@
         <p class="footer-logo">✦ 오늘밤 별</p>
         <p>계절마다 바뀌는 밤하늘을 별자리로 읽는 법을 배우는 곳.</p>
       </div>
-      <nav class="footer-links" aria-label="바로가기">
-        <h3>바로가기</h3>
-        <a href="stories.html">이야기</a>
-        <a href="play.html">따라 그리기·퀴즈</a>
-        <a href="sky.html">하늘 보기</a>
-        <a href="constellation-3d.html">3D 보기</a>
-      </nav>
     </div>
     <div class="container footer-bottom">
       <p>&copy; 2026 오늘밤 별. 이 사이트는 방문자의 개인정보를 수집하지 않습니다.</p>
     </div>
   </footer>
 
-  <script src="js/night-news.js?v=20261214r"></script>
-  <script src="js/share.js?v=20261214r"></script>
-  <script src="js/sky-data.js?v=20261214r"></script>
-  <script src="js/sky-math.js?v=20261214r"></script>
-  <script src="js/main.js?v=20261214r"></script>
+  <script src="js/night-news.js?v=20261214s"></script>
+  <script src="js/sky-data.js?v=20261214s"></script>
+  <script src="js/sky-math.js?v=20261214s"></script>
+  <script src="js/main.js?v=20261214s"></script>
 </body>
 </html>

@@ -20,7 +20,7 @@
         </div>
         <div class="book-end" hidden>
           <a class="btn" id="bookFind">오늘 밤 하늘에서 찾아봐요</a>
-          <button type="button" class="btn ghost" id="bookShare">공유하기</button>
+          <button type="button" class="book-share" id="bookShare">공유하기</button>
         </div>
       </article>
     </div>`;

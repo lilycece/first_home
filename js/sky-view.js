@@ -469,14 +469,6 @@
       link.href = `stories.html#${c.story}`;
     } else link.hidden = true;
     card.hidden = false;
-    const shareBtn = document.getElementById("skyShare");
-    if (shareBtn) {
-      shareBtn.onclick = () => {
-        if (typeof sharePlace !== "function") return;
-        const url = new URL(`sky.html?find=${encodeURIComponent(c.id)}`, location.href).href;
-        sharePlace({ title: "오늘밤 별", text: `${c.name}를 오늘 밤 하늘에서 찾아 보세요.`, url });
-      };
-    }
   }
 
   function onOrient(e) {
