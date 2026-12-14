@@ -127,6 +127,7 @@
   .sky-tools button, .sky-tools a.sky-3d {
     min-height: 44px; font-size: 15px; padding: 6px 8px; justify-content: center; text-align: center;
   }
+  .sky-find { top: 112px; }
 }
 @media (min-width: 900px) {
   .sky-stage { height: calc(100dvh - 60px - env(safe-area-inset-top)); }
