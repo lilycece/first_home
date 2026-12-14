@@ -6,14 +6,25 @@
   <title>별자리 이야기 | 별자리 스페이스</title>
   <meta name="description" content="유아·초등 아이와 부모가 함께 읽는 계절 별자리 이야기. 큰곰과 작은곰, 견우와 직녀, 안드로메다 공주, 사냥꾼 오리온.">
   <meta property="og:title" content="별자리 이야기 | 별자리 스페이스">
-  <meta property="og:description" content="아이와 함께 읽는 네 편의 계절 별자리 이야기. 오늘 밤 하늘을 같이 찾아요.">
-  <meta property="og:image" content="https://lilycece.github.io/first_home/images/og-share.png">
+  <meta property="og:description" content="유아·초등 아이와 부모가 함께 읽는 계절 별자리 이야기. 큰곰과 작은곰, 견우와 직녀, 안드로메다 공주, 사냥꾼 오리온.">
+  <meta property="og:image" content="https://lilycece.github.io/first_home/images/og-share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="별자리 스페이스 로고, 노란 별 캐릭터 반짝이">
+  <meta property="og:image:alt" content="별자리 스페이스, 겨울 밤 오리온을 그리는 그림">
+  <meta property="og:url" content="https://lilycece.github.io/first_home/stories.html">
+  <meta property="og:site_name" content="별자리 스페이스">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://lilycece.github.io/first_home/images/og-share.jpg">
   <meta name="theme-color" content="#1e1838">
+  <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="images/logo-banjjak.svg">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="images/icon-512.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css?v=20261214d">
 </head>
 <body class="stories-page">
   <canvas id="sky" aria-hidden="true"></canvas>
@@ -38,7 +49,7 @@
   <main>
     <section class="hero page-hero">
       <div class="container">
-        <p class="tag">STORIES · 유아·초등</p>
+        <p class="tag">유아·초등</p>
         <h1>엄마 아빠와 읽는<br><em>별자리 이야기</em></h1>
         <p>한 계절에 하나. 짧은 이야기를 읽고, 오늘 밤 하늘을 같이 찾아요.</p>
         <p class="story-now" id="storyNow" hidden></p>
@@ -56,7 +67,7 @@
         <div class="story-list">
 
           <article class="story-card" id="spring" data-season="spring">
-            <p class="story-kicker">SPRING · 봄</p>
+            <p class="story-kicker">봄</p>
             <h2>큰곰과 작은곰</h2>
             <figure class="story-art">
               <svg viewBox="0 0 100 70" role="img" aria-label="국자 모양 북두칠성과, 점선을 따라가면 만나는 북극성">
@@ -102,7 +113,7 @@
           </article>
 
           <article class="story-card" id="summer" data-season="summer">
-            <p class="story-kicker">SUMMER · 여름</p>
+            <p class="story-kicker">여름</p>
             <h2>견우와 직녀</h2>
             <figure class="story-art">
               <svg viewBox="0 0 100 70" role="img" aria-label="직녀성 베가와 견우성 알타이르, 그 사이의 은하수">
@@ -147,7 +158,7 @@
           </article>
 
           <article class="story-card" id="autumn" data-season="autumn">
-            <p class="story-kicker">AUTUMN · 가을</p>
+            <p class="story-kicker">가을</p>
             <h2>안드로메다 공주</h2>
             <figure class="story-art">
               <svg viewBox="0 0 100 70" role="img" aria-label="W 모양 카시오페이아, 가을의 큰 네모, 그리고 이어지는 안드로메다자리">
@@ -191,7 +202,7 @@
           </article>
 
           <article class="story-card" id="winter" data-season="winter">
-            <p class="story-kicker">WINTER · 겨울</p>
+            <p class="story-kicker">겨울</p>
             <h2>사냥꾼 오리온</h2>
             <figure class="story-art">
               <svg viewBox="0 0 100 70" role="img" aria-label="붉은 베텔게우스, 허리띠 세 별, 푸른 리겔이 있는 오리온자리">
@@ -268,9 +279,9 @@
     <ul id="star-dialog-facts"></ul>
     <p class="dialog-note">그림은 실제 별 위치를 단순하게 바꾼 것이에요.</p>
   </dialog>
-  <script src="js/constellations.js"></script>
-  <script src="js/storybook-data.js"></script>
-  <script src="js/storybook.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/constellations.js?v=20261214d"></script>
+  <script src="js/storybook-data.js?v=20261214d"></script>
+  <script src="js/storybook.js?v=20261214d"></script>
+  <script src="js/main.js?v=20261214d"></script>
 </body>
 </html>

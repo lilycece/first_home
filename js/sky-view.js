@@ -10,21 +10,25 @@
   const findEl = document.getElementById("skyFind");
   const card = document.getElementById("skyCard");
   const sensorBtn = document.getElementById("sensorBtn");
+  const sensorNote = document.getElementById("sensorNote");
+  const geoBtn = document.getElementById("geoBtn");
   const camBtn = document.getElementById("camBtn");
   const video = document.getElementById("skyCam");
   const stage = document.getElementById("skyStage");
   if (!canvas || !stage) return;
 
   const SEOUL = { lat: 37.5665, lon: 126.9780 };
+  const SENSOR_NOTE = "여기서는 폰 방향 센서를 쓸 수 없어요. 오른쪽 위 ⋯ 를 눌러 Chrome(아이폰은 Safari)에서 열어 주세요. 화면을 손가락으로 끌어서 봐도 돼요.";
   const findId = (params.get("find") || "").toLowerCase();
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const azQ = parseFloat(params.get("az"));
   const altQ = parseFloat(params.get("alt"));
 
-  let place = null;
-  let fallback = false;
-  let geoSettled = false;
+  let place = { lat: 37.5665, lon: 126.9780 };
+  let geoMode = "seoul";
   let sensorOn = false;
+  let sensorTimer = null;
+  let sensorListening = false;
   let camOn = false;
   let stream = null;
   let smoothAz = null;
@@ -193,22 +197,22 @@
       ctx.fillStyle = "rgba(22, 18, 44, .78)";
       ctx.fillRect(0, 0, w, h);
     }
-    ctx.font = "700 16px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
-    ctx.textAlign = "center";
     [["북", 0], ["동", 90], ["남", 180], ["서", 270]].forEach(([label, az]) => {
       const p = project(az, 2);
-      if (!p || p.x < 14 || p.x > w - 14 || p.y < 16 || p.y > h - 16) return;
-      ctx.lineWidth = 4;
-      ctx.strokeStyle = "rgba(12, 8, 10, .8)";
-      ctx.strokeText(label, p.x, p.y - 8);
-      ctx.fillStyle = "#ffd9a0";
-      ctx.fillText(label, p.x, p.y - 8);
+      if (!p || !frameLabels) return;
+      frameLabels.push({
+        text: label, x: p.x, y: p.y - 8, priority: 0.2, align: "center",
+        font: "700 16px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif",
+        fill: "#ffd9a0"
+      });
     });
     const under = project(view.az, -8);
-    if (under && under.y > 36 && under.y < h - 90) {
-      ctx.fillStyle = "rgba(242, 242, 245, .75)";
-      ctx.font = "600 15px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
-      ctx.fillText("땅 아래", under.x, under.y);
+    if (under && frameLabels) {
+      frameLabels.push({
+        text: "땅 아래", x: under.x, y: under.y, priority: 0.1, align: "center",
+        font: "600 15px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif",
+        fill: "rgba(242, 242, 245, .75)"
+      });
     }
   }
 
@@ -223,8 +227,73 @@
     ctx.font = "700 13px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
     ctx.fillStyle = "#ffd9a0";
     ctx.textAlign = "left";
-    ctx.fillText(label, p.x + radius + 4, p.y + 4);
+    if (frameLabels) {
+      frameLabels.push({
+        text: label, x: p.x + radius + 4, y: p.y + 4, priority: 0.3, align: "left",
+        font: "700 13px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif",
+        fill: "#ffd9a0"
+      });
+    }
     ctx.globalAlpha = 1;
+  }
+
+  let frameLabels = null;
+  let labelZones = [];
+
+  function uiZones() {
+    const base = stage.getBoundingClientRect();
+    return [...stage.querySelectorAll(".sky-tools, .sky-status, .sky-hint, .sky-note, .sky-banner, .sky-find, .sky-card")]
+      .filter((el) => !el.hidden && el.getClientRects().length)
+      .map((el) => {
+        const r = el.getBoundingClientRect();
+        return {
+          l: r.left - base.left - 8,
+          t: r.top - base.top - 6,
+          r: r.right - base.left + 8,
+          b: r.bottom - base.top + 6
+        };
+      })
+      .filter((z) => z.r - z.l > 4 && z.b - z.t > 4);
+  }
+
+  function paintLabels(items, w, h) {
+    const placed = [];
+    const inZone = (bx) => labelZones.some((z) => bx.l < z.r && bx.r > z.l && bx.t < z.b && bx.b > z.t);
+    items.slice().sort((a, b) => b.priority - a.priority).forEach((item) => {
+      ctx.font = item.font;
+      ctx.textAlign = item.align || "left";
+      const tw = Math.ceil(ctx.measureText(item.text).width);
+      const th = 18;
+      let x = item.x;
+      let y = item.y;
+      const clamp = () => {
+        if (item.align === "center") x = Math.max(tw / 2 + 8, Math.min(w - tw / 2 - 8, x));
+        else x = Math.max(8, Math.min(w - tw - 8, x));
+        y = Math.max(th, Math.min(h - 8, y));
+      };
+      const boxOf = () => {
+        const left = item.align === "center" ? x - tw / 2 : x;
+        return { l: left, t: y - th, r: left + tw, b: y + 4 };
+      };
+      const blocked = (bx) => inZone(bx) || placed.some((p) => bx.l < p.r + 4 && bx.r > p.l - 4 && bx.t < p.b + 4 && bx.b > p.t - 4);
+      const shifts = [0, 22, 44, -22, -44, 66, -66];
+      let box = null;
+      let placedOk = false;
+      for (const shift of shifts) {
+        x = item.x;
+        y = item.y + shift;
+        clamp();
+        box = boxOf();
+        if (!blocked(box)) { placedOk = true; break; }
+      }
+      if (!placedOk) return;
+      placed.push(box);
+      ctx.lineWidth = item.lineWidth || 4;
+      ctx.strokeStyle = "rgba(12, 8, 10, .82)";
+      ctx.strokeText(item.text, x, y);
+      ctx.fillStyle = item.fill;
+      ctx.fillText(item.text, x, y);
+    });
   }
 
   function render() {
@@ -247,8 +316,10 @@
       ctx.clearRect(0, 0, w, h);
     }
 
+    const labelQueue = [];
+    frameLabels = labelQueue;
+    labelZones = uiZones();
     drawHorizon(w, h);
-
     sky.constellations.forEach((c) => {
       const hi = target && c.id === target.id && findCentered(target);
       c.lines.forEach(([a, b]) => {
@@ -277,13 +348,15 @@
         ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
         ctx.fill();
         if (s.name && s.mag < 2.2 && !under) {
-          ctx.font = "700 15px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
-          ctx.textAlign = "left";
-          ctx.lineWidth = 4;
-          ctx.strokeStyle = "rgba(12, 8, 10, .82)";
-          ctx.strokeText(s.name, p.x + rad + 4, p.y - 2);
-          ctx.fillStyle = "#ffe6c2";
-          ctx.fillText(s.name, p.x + rad + 4, p.y - 2);
+          labelQueue.push({
+            text: s.name,
+            x: p.x + rad + 4,
+            y: p.y - 2,
+            priority: 5 - s.mag,
+            align: "left",
+            font: "700 15px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif",
+            fill: "#ffe6c2"
+          });
         }
       });
       const mid = centroid(c);
@@ -292,19 +365,23 @@
         const onScreen = p && p.x > 28 && p.x < w - 28 && p.y > 36 && p.y < h - 36;
         const visibleStars = c.stars.filter((s) => s.alt > 0 && project(s.az, s.alt)).length;
         if (onScreen && visibleStars >= 2) {
-          ctx.globalAlpha = 1;
-          ctx.font = "700 17px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
-          ctx.textAlign = "center";
-          ctx.lineWidth = 5;
-          ctx.strokeStyle = "rgba(12, 8, 10, .88)";
-          ctx.strokeText(c.name, p.x, p.y + 34);
-          ctx.fillStyle = "#ffd9a0";
-          ctx.fillText(c.name, p.x, p.y + 34);
+          labelQueue.push({
+            text: c.name,
+            x: p.x,
+            y: p.y + 34,
+            priority: 0.4,
+            align: "center",
+            font: "700 17px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif",
+            fill: "#ffd9a0",
+            lineWidth: 5
+          });
         }
       }
       ctx.globalAlpha = 1;
     });
 
+    paintLabels(labelQueue, w, h);
+    frameLabels = null;
     drawBody(sky.sun, "해", "#ffd9a0", 11);
     drawBody(sky.moon, "달", "#f4f1ff", 8);
 
@@ -320,11 +397,12 @@
     if (target) paintFind(target);
     else findEl.hidden = true;
 
-    const where = fallback || !place
-      ? "위치를 못 찾아 서울 하늘로 보여 줘요"
-      : "지금 서 있는 곳의 하늘이에요";
-    const pending = !geoSettled ? "위치를 찾고 있어요…" : where;
-    statusEl.textContent = `${clockFmt.format(date)} · ${pending}`;
+    const where = geoMode === "here"
+      ? "지금 서 있는 곳의 하늘이에요"
+      : geoMode === "failed"
+        ? "위치를 못 찾아 서울 하늘로 보여 줘요"
+        : "서울 하늘로 보여 줘요";
+    statusEl.textContent = `${clockFmt.format(date)} · ${where}`;
   }
 
   function findCentered(c) {
@@ -412,19 +490,48 @@
     view.alt = smoothAlt;
     sensorOn = true;
     sensorBtn.hidden = true;
+    if (sensorNote) sensorNote.hidden = true;
+    if (sensorTimer) { clearTimeout(sensorTimer); sensorTimer = null; }
   }
 
-  async function enableSensors() {
-    try {
-      if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
-        const state = await DeviceOrientationEvent.requestPermission();
-        if (state !== "granted") return;
-      }
-    } catch (err) {
+  function showSensorNote() {
+    if (!sensorNote) return;
+    sensorNote.textContent = SENSOR_NOTE;
+    sensorNote.hidden = false;
+    sensorBtn.hidden = false;
+  }
+
+  function armSensorWatch() {
+    if (sensorTimer) clearTimeout(sensorTimer);
+    sensorTimer = setTimeout(() => {
+      if (!sensorOn) showSensorNote();
+    }, 3000);
+  }
+
+  async function enableSensors(fromTap) {
+    if (sensorNote) sensorNote.hidden = true;
+    if (typeof DeviceOrientationEvent === "undefined") {
+      showSensorNote();
       return;
     }
-    window.addEventListener("deviceorientationabsolute", onOrient, true);
-    window.addEventListener("deviceorientation", onOrient, true);
+    try {
+      if (typeof DeviceOrientationEvent.requestPermission === "function") {
+        const state = await DeviceOrientationEvent.requestPermission();
+        if (state !== "granted") {
+          showSensorNote();
+          return;
+        }
+      }
+    } catch (err) {
+      showSensorNote();
+      return;
+    }
+    if (!sensorListening) {
+      window.addEventListener("deviceorientationabsolute", onOrient, true);
+      window.addEventListener("deviceorientation", onOrient, true);
+      sensorListening = true;
+    }
+    if (fromTap) armSensorWatch();
   }
 
   const needsGesture = typeof DeviceOrientationEvent !== "undefined"
@@ -434,7 +541,7 @@
   sensorBtn.hidden = !phone && !needsGesture;
   if (!needsGesture && window.DeviceOrientationEvent) enableSensors();
 
-  sensorBtn.addEventListener("click", enableSensors);
+  sensorBtn.addEventListener("click", () => enableSensors(true));
   camBtn.addEventListener("click", async () => {
     if (camOn && stream) {
       stream.getTracks().forEach((t) => t.stop());
@@ -443,11 +550,14 @@
       video.hidden = true;
       camOn = false;
       camBtn.setAttribute("aria-pressed", "false");
-      camBtn.textContent = "카메라 켜기";
+      const onLong = camBtn.querySelector(".sky-long");
+      const onShort = camBtn.querySelector(".sky-short");
+      if (onLong && onShort) { onLong.textContent = "카메라 켜기"; onShort.textContent = "카메라"; }
+      else camBtn.textContent = "카메라 켜기";
       return;
     }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      statusEl.textContent = "이 폰에서는 카메라를 쓸 수 없어요";
+      statusEl.textContent = "이 폰에서는 카메라를 쓸 수 없어요. Chrome이나 Safari에서 열면 될 수도 있어요.";
       return;
     }
     try {
@@ -460,9 +570,12 @@
       await video.play();
       camOn = true;
       camBtn.setAttribute("aria-pressed", "true");
-      camBtn.textContent = "카메라 끄기";
+      const camLong = camBtn.querySelector(".sky-long");
+      const camShort = camBtn.querySelector(".sky-short");
+      if (camLong && camShort) { camLong.textContent = "카메라 끄기"; camShort.textContent = "끄기"; }
+      else camBtn.textContent = "카메라 끄기";
     } catch (err) {
-      statusEl.textContent = "카메라를 켜지 못했어요. 별만 봐도 괜찮아요";
+      statusEl.textContent = "카메라를 켜지 못했어요. 별만 봐도 괜찮아요. Chrome이나 Safari에서 열면 될 수도 있어요.";
     }
   });
 
@@ -491,20 +604,32 @@
   });
   document.getElementById("skyCardX").addEventListener("click", () => { card.hidden = true; });
 
-  if (navigator.geolocation) {
-    navigator.geolocation.getCurrentPosition((pos) => {
-      place = { lat: pos.coords.latitude, lon: pos.coords.longitude };
-      fallback = false;
-      geoSettled = true;
-    }, () => {
-      place = { ...SEOUL };
-      fallback = true;
-      geoSettled = true;
-    }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 });
-  } else {
-    place = { ...SEOUL };
-    fallback = true;
-    geoSettled = true;
+  if (geoBtn) {
+    geoBtn.addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        geoMode = "failed";
+        place = { ...SEOUL };
+        return;
+      }
+      geoBtn.disabled = true;
+      const geoLong = geoBtn.querySelector(".sky-long");
+      const geoShort = geoBtn.querySelector(".sky-short");
+      if (geoLong && geoShort) { geoLong.textContent = "위치를 찾고 있어요…"; geoShort.textContent = "찾는 중"; }
+      else geoBtn.textContent = "위치를 찾고 있어요…";
+      navigator.geolocation.getCurrentPosition((pos) => {
+        place = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+        geoMode = "here";
+        geoBtn.hidden = true;
+      }, () => {
+        place = { ...SEOUL };
+        geoMode = "failed";
+        geoBtn.disabled = false;
+        const backLong = geoBtn.querySelector(".sky-long");
+        const backShort = geoBtn.querySelector(".sky-short");
+        if (backLong && backShort) { backLong.textContent = "내 위치 하늘로 보기"; backShort.textContent = "내 위치"; }
+        else geoBtn.textContent = "내 위치 하늘로 보기";
+      }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 });
+    });
   }
 
   addEventListener("resize", resize);

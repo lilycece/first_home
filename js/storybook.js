@@ -9,19 +9,20 @@
   root.innerHTML = `
     <button type="button" class="book-close" aria-label="닫기">×</button>
     <div class="book-stage">
-      <button type="button" class="book-edge prev" aria-label="이전 장"></button>
       <article class="book-page">
+        <button type="button" class="book-nav prev" aria-label="이전 쪽"><span aria-hidden="true">‹</span></button>
         <div class="book-art"></div>
+        <button type="button" class="book-nav next" aria-label="다음 쪽"><span aria-hidden="true">›</span></button>
         <div class="book-copy"></div>
+        <div class="book-bar">
+          <div class="book-dots" role="tablist" aria-label="페이지"></div>
+          <p class="book-count" aria-live="polite"></p>
+        </div>
         <div class="book-end" hidden>
           <a class="btn" id="bookFind">오늘 밤 하늘에서 찾아보기</a>
           <a class="btn ghost" id="bookTrace">따라 그려 보기</a>
         </div>
       </article>
-      <button type="button" class="book-edge next" aria-label="다음 장"></button>
-    </div>
-    <div class="book-bar">
-      <div class="book-dots" role="tablist" aria-label="페이지"></div>
     </div>`;
   document.body.appendChild(root);
 
@@ -29,6 +30,9 @@
   const copy = root.querySelector(".book-copy");
   const end = root.querySelector(".book-end");
   const dots = root.querySelector(".book-dots");
+  const count = root.querySelector(".book-count");
+  const prev = root.querySelector(".book-nav.prev");
+  const next = root.querySelector(".book-nav.next");
 
   let story = null;
   let index = 0;
@@ -67,6 +71,9 @@
     }));
     const last = index === story.pages.length - 1;
     end.hidden = !last;
+    prev.hidden = index === 0;
+    next.hidden = last;
+    count.textContent = `${index + 1} / ${story.pages.length}`;
     root.querySelector("#bookFind").href = `sky.html?find=${encodeURIComponent(story.find)}`;
     root.querySelector("#bookTrace").href = story.trace;
     dots.querySelectorAll("button").forEach((b, n) => {
@@ -100,8 +107,21 @@
   };
 
   root.querySelector(".book-close").addEventListener("click", () => close(false));
-  root.querySelector(".prev").addEventListener("click", () => show(index - 1));
-  root.querySelector(".next").addEventListener("click", () => show(index + 1));
+  prev.addEventListener("click", () => show(index - 1));
+  next.addEventListener("click", () => show(index + 1));
+  document.addEventListener("keydown", (e) => {
+    if (root.hidden || !story) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      close(false);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      show(index - 1);
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      show(index + 1);
+    }
+  });
 
   const stage = root.querySelector(".book-stage");
   stage.addEventListener("pointerdown", (e) => {
