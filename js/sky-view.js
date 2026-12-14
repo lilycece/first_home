@@ -352,10 +352,14 @@
   }
 
   const FIGURES = [
-    { id: "orion", src: "images/figures/orion.webp", anchors: [[0, 430, 355], [1, 245, 905], [2, 295, 385]] },
-    { id: "taurus", src: "images/figures/taurus.webp", anchors: [[0, 165, 400], [1, 305, 290], [8, 430, 400]] },
-    { id: "pegasus", src: "images/figures/pegasus.webp", anchors: [[4, 675, 395], [1, 380, 500], [2, 230, 620]] },
-    { id: "gemini", src: "images/figures/gemini.webp", anchors: [[0, 275, 205], [1, 495, 205], [5, 555, 900]] }
+    // 올린 팔 어깨=베텔게우스, 방패 어깨=벨라트릭스, 왼쪽 발=리겔
+    { id: "orion", src: "images/figures/orion.webp", anchors: [[0, 495, 345], [1, 245, 915], [2, 300, 380]] },
+    // 눈=알데바란, 오른쪽 뿔 끝=엘나스, 왼쪽 뿔 끝=제타
+    { id: "taurus", src: "images/figures/taurus.webp", anchors: [[0, 175, 400], [1, 325, 275], [2, 120, 275]] },
+    // 코=에니프, 날개 뿌리=셰아트, 몸=마르카브
+    { id: "pegasus", src: "images/figures/pegasus.webp", anchors: [[4, 690, 400], [1, 420, 430], [0, 480, 560]] },
+    // 오른쪽 머리=카스토르, 왼쪽 머리=폴룩스, 왼쪽 발=알헤나
+    { id: "gemini", src: "images/figures/gemini.webp", anchors: [[0, 500, 185], [5, 250, 900], [1, 280, 180]] }
   ];
   const figureImgs = new Map();
   let figuresOn = true;
@@ -395,11 +399,11 @@
     if (c) {
       const err = Math.hypot(A * c.ix + C * c.iy + e - c.sx, B * c.ix + D * c.iy + f - c.sy);
       const reach = Math.hypot(c.sx - a.sx, c.sy - a.sy);
-      if (reach > 8 && err / reach > 0.28) return;
+      if (reach > 8 && err / reach > 1.15) return;
     }
-    if ((sl / il) * img.naturalHeight > (stage.clientHeight || 1) * 0.7) return;
+    if ((sl / il) * img.naturalHeight > (stage.clientHeight || 1) * 2.2) return;
     ctx.save();
-    ctx.globalAlpha = 0.1;
+    ctx.globalAlpha = 0.3;
     ctx.globalCompositeOperation = "source-over";
     ctx.transform(A, B, C, D, e, f);
     ctx.drawImage(img, 0, 0);
