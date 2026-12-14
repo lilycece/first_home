@@ -36,6 +36,8 @@
   let story = null;
   let index = 0;
   let pointer = null;
+  let turn = 0;
+  const preloaded = new Map();
 
   const fallbackSvg = (id) => {
     const card = document.querySelector(`.story-card[data-season="${id}"]`);
@@ -43,26 +45,67 @@
     return svg ? svg.cloneNode(true) : null;
   };
 
-  const show = (i) => {
-    if (!story) return;
-    index = Math.max(0, Math.min(story.pages.length - 1, i));
-    const page = story.pages[index];
+  const preload = (src) => {
+    if (!src) return null;
+    if (preloaded.has(src)) return preloaded.get(src);
+    const img = new Image();
+    let resolveReady;
+    const ready = new Promise((resolve) => { resolveReady = resolve; });
+    img.onload = () => resolveReady(img);
+    img.onerror = () => resolveReady(null);
+    img.src = src;
+    const entry = { img, ready };
+    preloaded.set(src, entry);
+    return entry;
+  };
+
+  const showFallback = () => {
     art.replaceChildren();
-    const img = document.createElement("img");
-    img.className = "book-photo";
-    img.alt = "";
-    img.hidden = true;
     const hold = document.createElement("div");
     hold.className = "book-fallback story-art";
     const svg = fallbackSvg(story.id);
     if (svg) hold.appendChild(svg);
-    art.append(img, hold);
-    if (page.image) {
-      img.addEventListener("load", () => {
-        if (img.naturalWidth > 32) { img.hidden = false; hold.hidden = true; }
-      });
-      img.addEventListener("error", () => { img.remove(); });
-      img.src = page.image;
+    art.append(hold);
+  };
+
+  const showPhoto = (src) => {
+    let img = art.querySelector(".book-photo");
+    art.querySelector(".book-fallback")?.remove();
+    if (!img || img.dataset.story !== story.id) {
+      art.replaceChildren();
+      img = document.createElement("img");
+      img.className = "book-photo";
+      img.alt = "";
+      img.dataset.story = story.id;
+      art.append(img);
+    }
+    if (img.dataset.src === src) return;
+    img.dataset.src = src;
+    img.hidden = false;
+    img.src = src;
+  };
+
+  const show = (i) => {
+    if (!story) return;
+    index = Math.max(0, Math.min(story.pages.length - 1, i));
+    const page = story.pages[index];
+    const ticket = ++turn;
+    const sameStoryPhoto = art.querySelector(".book-photo")?.dataset.story === story.id;
+    if (!page.image) {
+      showFallback();
+    } else {
+      const entry = preload(page.image);
+      const apply = (loaded) => {
+        if (ticket !== turn || !story) return;
+        if (loaded && loaded.naturalWidth > 32) showPhoto(page.image);
+        else showFallback();
+      };
+      if (entry.img.complete) apply(entry.img.naturalWidth > 32 ? entry.img : null);
+      else if (!sameStoryPhoto) {
+        // 다른 이야기의 그림이 남지 않게 비우고, 선 그림은 아직 넣지 않는다.
+        art.querySelector(".book-photo")?.remove();
+        entry.ready.then(apply);
+      } else entry.ready.then(apply);
     }
     copy.replaceChildren(...page.lines.map((line) => {
       const p = document.createElement("p");
@@ -92,6 +135,7 @@
       b.addEventListener("click", () => show(n));
       return b;
     }));
+    src.pages.forEach((p) => { if (p.image) preload(p.image); });
     root.hidden = false;
     document.body.classList.add("book-open");
     show(0);
