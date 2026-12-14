@@ -6,6 +6,18 @@
   if (!card || !canvas || !data) return;
   const ids = ["orion", "taurus", "ursa-major", "cassiopeia", "leo", "scorpius"];
   const groups = ids.map((id) => data[id]).filter(Boolean);
+  const FIELD = (() => {
+    let seed = 20261214;
+    const rnd = () => {
+      seed = (seed + 0x6d2b79f5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    const stars = [];
+    for (let i = 0; i < 70; i++) stars.push({ ra: rnd() * 24, dec: rnd() * 110 - 40, mag: rnd() });
+    return stars;
+  })();
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const ctx = canvas.getContext("2d");
   let yaw = -1.45;
@@ -35,13 +47,23 @@
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
     ctx.clearRect(0, 0, w, h);
-    const cx = w * 0.68;
-    const cy = h * 0.4;
-    const scale = Math.min(w, h) * 2.15;
+    const cx = Math.min(w * 0.74, w - h * 0.42);
+    const cy = h * 0.52;
+    const scale = h * 0.72;
+    ctx.fillStyle = "rgba(223, 228, 238, .35)";
+    FIELD.forEach((star) => {
+      const p = place(star.ra, star.dec);
+      if (p.z < 0.05) return;
+      ctx.globalAlpha = 0.22 + (1 - star.mag) * 0.15;
+      ctx.beginPath();
+      ctx.arc(cx + p.x * scale, cy - p.y * scale, 0.7, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
     groups.forEach((group) => {
       const pts = group.stars.map((star) => place(star[1], star[2]));
-      ctx.lineWidth = 1.4;
-      ctx.strokeStyle = "rgba(242, 167, 195, .9)";
+      ctx.lineWidth = 1.25;
+      ctx.strokeStyle = "rgba(159, 176, 204, .6)";
       ctx.beginPath();
       group.lines.forEach(([i, j]) => {
         const a = pts[i];
@@ -54,7 +76,7 @@
       pts.forEach((p, i) => {
         if (!p || p.z < 0.02) return;
         const mag = group.stars[i][3];
-        ctx.fillStyle = "#ffd9a0";
+        ctx.fillStyle = "#f4f7fb";
         ctx.beginPath();
         ctx.arc(cx + p.x * scale, cy - p.y * scale, Math.max(1.3, 3.1 - mag * 0.4), 0, Math.PI * 2);
         ctx.fill();
