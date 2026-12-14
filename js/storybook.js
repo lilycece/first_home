@@ -20,6 +20,7 @@
         </div>
         <div class="book-end" hidden>
           <a class="btn" id="bookFind">오늘 밤 하늘에서 찾아봐요</a>
+          <button type="button" class="book-share" id="bookShare">공유하기</button>
         </div>
       </article>
     </div>`;
@@ -118,6 +119,12 @@
     next.hidden = last;
     count.textContent = `${index + 1} / ${story.pages.length}`;
     root.querySelector("#bookFind").href = `sky.html?find=${encodeURIComponent(story.find)}`;
+  const shareBtn = root.querySelector("#bookShare");
+  shareBtn.onclick = () => {
+    if (typeof sharePlace !== "function") return;
+    const url = new URL(`stories.html?read=${encodeURIComponent(story.id)}`, location.href).href;
+    sharePlace({ title: "오늘밤 별", text: `${story.title} 그림책`, url });
+  };
     dots.querySelectorAll("button").forEach((b, n) => {
       b.classList.toggle("on", n === index);
       b.setAttribute("aria-selected", n === index ? "true" : "false");

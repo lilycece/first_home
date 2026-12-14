@@ -112,12 +112,63 @@ function skySvg(ids, kind) {
   btn.hidden = false;
   noteName.textContent = spec.name;
   noteLink.href = spec.href;
+  const hint = document.getElementById("heroTap");
+  const seenKey = "hero-const-tapped";
+  let seen = false;
+  try { seen = localStorage.getItem(seenKey) === "1"; } catch (err) { seen = false; }
+  if (hint && !seen) {
+    hint.hidden = false;
+    setTimeout(() => { hint.hidden = true; }, 7000);
+  }
   btn.addEventListener("click", () => {
     const on = !btn.classList.contains("is-on");
     btn.classList.toggle("is-on", on);
     btn.setAttribute("aria-pressed", on ? "true" : "false");
     note.hidden = !on;
+    if (hint) hint.hidden = true;
+    try { localStorage.setItem(seenKey, "1"); } catch (err) { /* 저장 못 해도 힌트만 숨긴다 */ }
   });
+})();
+
+(() => {
+  const slot = document.getElementById("nightNews");
+  if (!slot || !window.NightNews) return;
+  const item = window.NightNews.news(new Date());
+  slot.textContent = item.text;
+})();
+
+(() => {
+  const card = document.getElementById("installHint");
+  if (!card) return;
+  const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  let dismissed = false;
+  try { dismissed = localStorage.getItem("install-dismissed") === "1"; } catch (err) { dismissed = false; }
+  if (standalone || dismissed) return;
+  const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const iosNote = document.getElementById("installIos");
+  const addBtn = document.getElementById("installBtn");
+  if (ios && iosNote) iosNote.hidden = false;
+  card.hidden = false;
+  document.getElementById("installDismiss")?.addEventListener("click", () => {
+    card.hidden = true;
+    try { localStorage.setItem("install-dismissed", "1"); } catch (err) { /* 다음에 다시 보여 준다 */ }
+  });
+  let promptEvent = null;
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    promptEvent = event;
+    if (addBtn) addBtn.hidden = false;
+  });
+  addBtn?.addEventListener("click", async () => {
+    if (!promptEvent) return;
+    promptEvent.prompt();
+    await promptEvent.userChoice;
+    promptEvent = null;
+    addBtn.hidden = true;
+  });
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
 })();
 document.querySelectorAll(`[data-season="${nowSeason}"]`).forEach((el) => {
   el.classList.add("is-now");
@@ -455,10 +506,10 @@ if (location.hash) {
   replay?.addEventListener("click", playPolaris);
 })();
 
-// 첫 화면 '오늘 밤 하늘': 서울, 오늘 21시(KST)에 지평선 위로 잘 보이는 별자리 3개.
+// 오늘 밤 소식: 서울, 오늘 21시(KST)에 지평선 위로 잘 보이는 별자리 이름.
 (() => {
-  const list = document.getElementById("tonightList");
-  if (!list || !window.SkyMath || !window.SKY_DATA) return;
+  const line = document.getElementById("nightNames");
+  if (!line || !window.SkyMath || !window.SKY_DATA) return;
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit"
   }).formatToParts(new Date());
@@ -471,30 +522,6 @@ if (location.hash) {
     return { c, score };
   }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 3);
   if (!top.length) return;
-  list.replaceChildren(...top.map(({ c }) => {
-    const card = document.createElement("article");
-    card.className = "tonight-card";
-    const copy = document.createElement("div");
-    copy.className = "tonight-copy";
-    const h = document.createElement("h3");
-    h.textContent = c.name;
-    const p = document.createElement("p");
-    p.textContent = c.blurb;
-    copy.append(h, p);
-    const fig = skySvg([c.id], "mini");
-    if (fig) fig.classList.add("tonight-fig");
-    const actions = document.createElement("div");
-    actions.className = "tonight-actions";
-    const skyLink = document.createElement("a");
-    skyLink.className = "btn";
-    skyLink.href = `sky.html?find=${encodeURIComponent(c.id)}`;
-    skyLink.textContent = "하늘 보기";
-    const d3 = document.createElement("a");
-    d3.className = "btn ghost";
-    d3.href = `constellation-3d.html?focus=${encodeURIComponent(c.id)}`;
-    d3.textContent = "3D로 보기";
-    actions.append(skyLink, d3);
-    card.append(copy, ...(fig ? [fig] : []), actions);
-    return card;
-  }));
+  const names = top.map(({ c }) => c.short || c.name.replace(/자리$/, ""));
+  line.textContent = `오늘 밤 보이는 별자리: ${names.join(" · ")}`;
 })();

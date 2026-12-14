@@ -38,7 +38,7 @@
   gap: 8px;
 }
 .sky-short { display: none; }
-.sky-tools button, .sky-tools a.sky-3d {
+.sky-tools button {
   pointer-events: auto;
   border: 1px solid var(--line);
   background: rgba(42, 35, 80, .88);
@@ -46,11 +46,12 @@
   font: inherit;
   font-size: .95rem;
   font-weight: 700;
-  border-radius: 999px;
+  border-radius: 12px;
   padding: 10px 14px;
   min-height: 44px;
+  transition: transform 180ms ease, border-color 200ms ease, background-color 220ms ease;
 }
-.sky-tools a.sky-3d { text-decoration: none; display: inline-flex; align-items: center; }
+.sky-tools button:active { transform: scale(0.97); }
 .sky-tools button[aria-pressed="true"] { border-color: var(--star); color: var(--star); }
 .sky-status, .sky-hint, .sky-find {
   position: absolute;
@@ -106,7 +107,8 @@
 .sky-stage .sky-cam[hidden] { display: none !important; }
 .sky-card h2 { font-size: 1.35rem; margin-bottom: 6px; }
 .sky-card p { color: var(--text); font-size: 1.05rem; line-height: 1.7; margin-bottom: 12px; word-break: keep-all; }
-.sky-card .btn { display: flex; justify-content: center; width: 100%; height: auto; min-height: 46px; align-items: center; }
+.sky-card .btn { display: flex; justify-content: center; width: 100%; height: auto; min-height: 46px; align-items: center; margin: 0; }
+.sky-card .btn + .btn { margin-top: 8px; }
 .sky-card-x {
   position: absolute;
   top: 8px;
@@ -124,7 +126,7 @@
   .sky-long { display: none; }
   .sky-short { display: inline; }
   .sky-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  .sky-tools button, .sky-tools a.sky-3d {
+  .sky-tools button {
     min-height: 44px; font-size: 15px; padding: 6px 8px; justify-content: center; text-align: center;
   }
   .sky-find { top: 112px; }
