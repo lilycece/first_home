@@ -22,7 +22,6 @@
     </div>
     <div class="book-bar">
       <div class="book-dots" role="tablist" aria-label="페이지"></div>
-      <button type="button" class="btn ghost" id="bookSpeak">읽어 주기</button>
     </div>`;
   document.body.appendChild(root);
 
@@ -30,15 +29,10 @@
   const copy = root.querySelector(".book-copy");
   const end = root.querySelector(".book-end");
   const dots = root.querySelector(".book-dots");
-  const speakBtn = root.querySelector("#bookSpeak");
-  const canSpeak = "speechSynthesis" in window && typeof SpeechSynthesisUtterance === "function";
-  if (!canSpeak) speakBtn.hidden = true;
 
   let story = null;
   let index = 0;
   let pointer = null;
-
-  const stopSpeak = () => { if (canSpeak) speechSynthesis.cancel(); };
 
   const fallbackSvg = (id) => {
     const svg = document.querySelector(`.story-card[data-season="${id}"] .story-art svg`);
@@ -49,7 +43,6 @@
     if (!story) return;
     index = Math.max(0, Math.min(story.pages.length - 1, i));
     const page = story.pages[index];
-    stopSpeak();
     art.replaceChildren();
     const img = document.createElement("img");
     img.className = "book-photo";
@@ -100,7 +93,6 @@
   };
 
   const close = (fromPop) => {
-    stopSpeak();
     root.hidden = true;
     story = null;
     document.body.classList.remove("book-open");
@@ -110,13 +102,6 @@
   root.querySelector(".book-close").addEventListener("click", () => close(false));
   root.querySelector(".prev").addEventListener("click", () => show(index - 1));
   root.querySelector(".next").addEventListener("click", () => show(index + 1));
-  speakBtn.addEventListener("click", () => {
-    if (!story) return;
-    stopSpeak();
-    const u = new SpeechSynthesisUtterance(story.pages[index].lines.join(" "));
-    u.lang = "ko-KR";
-    speechSynthesis.speak(u);
-  });
 
   const stage = root.querySelector(".book-stage");
   stage.addEventListener("pointerdown", (e) => {

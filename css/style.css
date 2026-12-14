@@ -396,11 +396,10 @@ nav a.active { color: var(--star); }
 .book-end .btn.ghost { margin: 0; }
 .book-edge { position: absolute; top: 0; bottom: 0; width: 22%; border: 0; background: transparent; }
 .book-edge.next { right: 0; }
-.book-bar { display: grid; justify-items: center; gap: 10px; padding: 8px 16px 0; }
+.book-bar { display: flex; justify-content: center; padding: 8px 16px 0; }
 .book-dots { display: flex; gap: 8px; }
 .book-dots button { width: 11px; height: 11px; border-radius: 50%; border: 0; background: var(--line); padding: 0; }
 .book-dots button.on { background: var(--star); }
-#bookSpeak { min-height: 44px; }
 .space-title em { font-style: normal; color: var(--star); }
 .space-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .space-row button, .space-list button {
