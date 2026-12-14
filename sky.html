@@ -26,7 +26,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preload" href="fonts/pretendard-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css?v=20261214aa">
-  <link rel="stylesheet" href="css/sky.css?v=20261214y">
+  <link rel="stylesheet" href="css/sky.css?v=20261214ac">
 </head>
 <body>
   <header>
@@ -53,6 +53,7 @@
         <div class="sky-tools">
           <button type="button" id="sensorBtn" title="센서 켜기"><span class="sky-long">센서 켜기</span><span class="sky-short">센서</span></button>
           <button type="button" id="geoBtn" title="내 위치 하늘로 보기"><span class="sky-long">내 위치 하늘로 보기</span><span class="sky-short">내 위치</span></button>
+          <button type="button" id="figBtn" aria-pressed="true" title="별자리 그림">그림</button>
           <button type="button" id="skyHelp" class="sky-help" title="도움말" aria-label="도움말">?</button>
         </div>
         <p class="sky-note" id="sensorNote" hidden></p>
@@ -73,6 +74,7 @@
           <button type="button" data-city="제주">제주</button>
         </div>
         <p class="sky-status" id="skyStatus"><span id="skyClock">하늘을 준비하고 있어요…</span> · <button type="button" id="skyPlace" class="sky-place">서울 하늘</button></p>
+        <p class="sky-hint">나침반이 틀리면 폰을 8자로 돌려 주세요.</p>
         <aside class="sky-card" id="skyCard" hidden>
           <button type="button" class="sky-card-x" id="skyCardX" aria-label="닫기">×</button>
           <h2 id="skyCardName"></h2>
@@ -95,8 +97,8 @@
     </div>
   </footer>
 
-  <script src="js/sky-data.js?v=20261214w"></script>
-  <script src="js/sky-math.js?v=20261214w"></script>
-  <script src="js/sky-view.js?v=20261214y"></script>
+  <script src="js/sky-data.js?v=20261214ac"></script>
+  <script src="js/sky-math.js?v=20261214ac"></script>
+  <script src="js/sky-view.js?v=20261214ac"></script>
 </body>
 </html>
