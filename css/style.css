@@ -419,7 +419,7 @@ nav a.active {
 }
 .hero-frame > picture, .hero-frame > img { display: block; width: 100%; height: 100%; }
 .hero-frame picture img, .hero-frame > img {
-  width: 100%; height: 100%; object-fit: cover; object-position: 47% center; display: block;
+  width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block;
 }
 .hero-frame::before {
   content: "";
@@ -502,8 +502,8 @@ nav a.active {
 @keyframes home-orb { to { transform: rotate(360deg); } }
 @keyframes home-orb-tilt { from { transform: rotate(68deg); } to { transform: rotate(428deg); } }
 .hero-const {
-  position: absolute; z-index: 8; right: 8px; top: 7%;
-  width: 124px; height: 168px; min-width: 120px; min-height: 150px;
+  position: absolute; z-index: 8; right: 18px; top: 16%;
+  width: 120px; height: 168px; min-width: 120px; min-height: 150px;
   margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer;
   pointer-events: auto; touch-action: manipulation;
 }
@@ -1084,7 +1084,7 @@ img, svg, canvas { max-width: 100%; }
   .hero-frame > picture { position: absolute; inset: 0; }
   .hero-frame picture img {
     position: absolute; inset: 0; width: 100%; height: 100%; max-width: none;
-    object-fit: cover; object-position: center center;
+    object-fit: cover; object-position: 63% 82%;
     transform: none;
   }
   .hero-frame::before {
@@ -1093,7 +1093,7 @@ img, svg, canvas { max-width: 100%; }
   .hero-sky { top: 14%; left: 36px; right: auto; max-width: 440px; }
   .hero-sky h1 { font-size: 2.15rem; white-space: nowrap; }
   .hero-const {
-    left: 58%; right: auto; top: 4%;
+    left: 54%; right: auto; top: 2%;
     width: 168px; height: 196px;
     min-width: 120px; min-height: 150px;
   }
