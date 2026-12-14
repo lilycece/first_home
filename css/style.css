@@ -379,7 +379,7 @@ nav a.active { color: var(--star); }
   display: flex; flex-direction: column; align-items: flex-start; text-align: left;
   pointer-events: none;
   padding: 4px 2px 8px;
-  background: linear-gradient(180deg, rgba(14, 16, 42, .42), rgba(14, 16, 42, .12) 70%, transparent);
+  background: linear-gradient(180deg, rgba(8, 6, 24, .62), rgba(8, 6, 24, .22) 58%, transparent);
 }
 .hero-sky h1 {
   font-weight: 800; font-size: clamp(1.45rem, 6.2vw, 2.05rem); line-height: 1.3;
@@ -434,7 +434,7 @@ nav a.active { color: var(--star); }
 @keyframes home-orb { to { transform: rotate(360deg); } }
 @keyframes home-orb-tilt { from { transform: rotate(68deg); } to { transform: rotate(428deg); } }
 .hero-const {
-  position: absolute; z-index: 3; left: 48%; top: 24%; width: 50%; height: 30%;
+  position: absolute; z-index: 3; left: 54%; top: 26%; width: 42%; height: 28%;
   margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer;
   touch-action: manipulation;
 }

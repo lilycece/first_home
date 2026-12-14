@@ -51,7 +51,7 @@ function skySvg(ids, kind) {
   const pad = fig.span * (kind === "hero" ? 0.22 : 0.14);
   const svg = document.createElementNS(NS, "svg");
   svg.setAttribute("viewBox", `${fig.minX - pad} ${fig.minY - pad} ${fig.maxX - fig.minX + pad * 2} ${fig.maxY - fig.minY + pad * 2}`);
-  svg.setAttribute("preserveAspectRatio", kind === "hero" ? "xMaxYMax meet" : "xMidYMid meet");
+  svg.setAttribute("preserveAspectRatio", kind === "hero" ? "xMaxYMid meet" : "xMidYMid meet");
   svg.setAttribute("aria-hidden", "true");
   fig.lines.forEach(([a, b]) => {
     const ln = document.createElementNS(NS, "line");
