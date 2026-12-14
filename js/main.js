@@ -122,13 +122,23 @@ function skySvg(ids, kind) {
     hint.hidden = false;
     setTimeout(() => { hint.hidden = true; }, 7000);
   }
-  btn.addEventListener("click", () => {
+  const reveal = () => {
     const on = !btn.classList.contains("is-on");
     btn.classList.toggle("is-on", on);
     btn.setAttribute("aria-pressed", on ? "true" : "false");
     note.hidden = !on;
     if (hint) hint.hidden = true;
     try { localStorage.setItem(seenKey, "1"); } catch (err) { /* 저장 못 해도 힌트만 숨긴다 */ }
+  };
+  let touchReveal = false;
+  btn.addEventListener("pointerup", (event) => {
+    if (event.pointerType !== "touch") return;
+    touchReveal = true;
+    reveal();
+  });
+  btn.addEventListener("click", () => {
+    if (touchReveal) { touchReveal = false; return; }
+    reveal();
   });
 })();
 

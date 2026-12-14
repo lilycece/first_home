@@ -15,14 +15,27 @@
   const stage = document.getElementById("skyStage");
   if (!canvas || !stage) return;
 
-  const SEOUL = { lat: 37.5665, lon: 126.9780 };
-  const SENSOR_NOTE = "여기서는 폰 방향 센서를 쓸 수 없어요. 오른쪽 위 ⋯ 를 눌러 Chrome(아이폰은 Safari)에서 열어 주세요. 화면을 손가락으로 끌어서 봐도 돼요.";
+  const CITIES = [
+    ["서울", 37.5665, 126.9780], ["인천", 37.4563, 126.7052], ["수원", 37.2636, 127.0286],
+    ["춘천", 37.8813, 127.7298], ["강릉", 37.7519, 128.8761], ["청주", 36.6424, 127.4890],
+    ["대전", 36.3504, 127.3845], ["전주", 35.8242, 127.1480], ["광주", 35.1595, 126.8526],
+    ["대구", 35.8714, 128.6014], ["울산", 35.5384, 129.3114], ["부산", 35.1796, 129.0756],
+    ["창원", 35.2271, 128.6811], ["포항", 36.0190, 129.3435], ["목포", 34.8118, 126.3922],
+    ["여수", 34.7604, 127.6622], ["제주", 33.4996, 126.5312]
+  ].map(([name, lat, lon]) => ({ name, lat, lon }));
+  const SEOUL = CITIES[0];
+  const PICK_CITIES = ["서울", "부산", "대구", "광주", "대전", "제주"];
+  const PLACE_KEY = "sky-place";
+  const SENSOR_FAIL = "방향 센서를 쓸 수 없어요. 화면을 끌어 둘러보세요.";
+  const SENSOR_DENY = "센서 권한이 없어요. 화면을 끌어 둘러보세요.";
+  const GEO_FAIL = "위치를 가져오지 못했어요. 서울 하늘로 보여 드릴게요.";
   const findId = (params.get("find") || "").toLowerCase();
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const azQ = parseFloat(params.get("az"));
   const altQ = parseFloat(params.get("alt"));
 
-  let place = { lat: 37.5665, lon: 126.9780 };
+  let place = { lat: SEOUL.lat, lon: SEOUL.lon };
+  let placeName = "서울 하늘";
   let geoMode = "seoul";
   let sensorOn = false;
   let sensorTimer = null;
@@ -280,7 +293,7 @@
 
   function uiZones() {
     const base = stage.getBoundingClientRect();
-    return [...stage.querySelectorAll(".sky-tools, .sky-status, .sky-hint, .sky-note, .sky-banner, .sky-find, .sky-card")]
+    return [...stage.querySelectorAll(".sky-tools, .sky-status, .sky-hint, .sky-note, .sky-banner, .sky-find, .sky-card, .sky-guide, .sky-places")]
       .filter((el) => !el.hidden && el.getClientRects().length)
       .map((el) => {
         const r = el.getBoundingClientRect();
@@ -374,7 +387,7 @@
     const B = scale * (iux * suy + ipx * spy);
     const D = scale * (iuy * suy + ipy * spy);
     ctx.save();
-    ctx.globalAlpha = 0.42;
+    ctx.globalAlpha = 0.16;
     ctx.globalCompositeOperation = "source-over";
     ctx.transform(A, B, C, D, a.sx - A * a.ix - C * a.iy, a.sy - B * a.ix - D * a.iy);
     ctx.drawImage(img, 0, 0);
@@ -499,12 +512,14 @@
     if (target) paintFind(target);
     else findEl.hidden = true;
 
-    const where = geoMode === "here"
-      ? "지금 서 있는 곳의 하늘이에요"
-      : geoMode === "failed"
-        ? "위치를 못 찾아 서울 하늘로 보여 줘요"
-        : "서울 하늘로 보여 줘요";
-    statusEl.textContent = `${clockFmt.format(date)} · ${where}`;
+    const clockEl = document.getElementById("skyClock");
+    const placeBtn = document.getElementById("skyPlace");
+    if (clockEl && placeBtn) {
+      clockEl.textContent = clockFmt.format(date);
+      placeBtn.textContent = placeName;
+    } else {
+      statusEl.textContent = `${clockFmt.format(date)} · ${placeName}`;
+    }
   }
 
   function findCentered(c) {
@@ -577,10 +592,10 @@
     let heading = null;
     if (typeof e.webkitCompassHeading === "number" && !Number.isNaN(e.webkitCompassHeading)) {
       heading = e.webkitCompassHeading;
-    } else if (e.absolute === true && typeof e.alpha === "number") {
+    } else if (typeof e.alpha === "number" && !Number.isNaN(e.alpha)) {
       heading = (360 - e.alpha) % 360;
     }
-    if (heading == null || typeof e.beta !== "number") return;
+    if (heading == null || typeof e.beta !== "number" || Number.isNaN(e.beta)) return;
     const alt = Math.max(-5, Math.min(88, 90 - e.beta));
     const k = reduce ? 1 : 0.18;
     if (smoothAz == null) { smoothAz = heading; smoothAlt = alt; }
@@ -596,10 +611,17 @@
     if (sensorTimer) { clearTimeout(sensorTimer); sensorTimer = null; }
   }
 
-  function showSensorNote() {
-    if (!sensorNote) return;
-    sensorNote.textContent = SENSOR_NOTE;
+  function showNote(text) {
+    if (!sensorNote) {
+      statusEl.textContent = text;
+      return;
+    }
+    sensorNote.textContent = text;
     sensorNote.hidden = false;
+  }
+
+  function showSensorNote() {
+    showNote(SENSOR_FAIL);
     sensorBtn.hidden = false;
   }
 
@@ -611,7 +633,7 @@
   }
 
   async function enableSensors(fromTap) {
-    if (sensorNote) sensorNote.hidden = true;
+    if (fromTap) showNote("센서를 켜고 있어요…");
     if (typeof DeviceOrientationEvent === "undefined") {
       showSensorNote();
       return;
@@ -620,12 +642,14 @@
       if (typeof DeviceOrientationEvent.requestPermission === "function") {
         const state = await DeviceOrientationEvent.requestPermission();
         if (state !== "granted") {
-          showSensorNote();
+          showNote(SENSOR_DENY);
+          sensorBtn.hidden = false;
           return;
         }
       }
     } catch (err) {
-      showSensorNote();
+      showNote(SENSOR_DENY);
+      sensorBtn.hidden = false;
       return;
     }
     if (!sensorListening) {
@@ -654,7 +678,22 @@
     });
   }
 
+  const guide = document.getElementById("skyGuide");
+  const guideKey = "sky-guide";
+  const hideGuide = () => {
+    if (guide) guide.hidden = true;
+    try { localStorage.setItem(guideKey, "1"); } catch (err) { /* 다음에 다시 보여 준다 */ }
+  };
+  let guideSeen = false;
+  try { guideSeen = localStorage.getItem(guideKey) === "1"; } catch (err) { guideSeen = false; }
+  if (guide && !guideSeen) guide.hidden = false;
+  document.getElementById("skyGuideOk")?.addEventListener("click", hideGuide);
+  document.getElementById("skyHelp")?.addEventListener("click", () => {
+    if (guide) guide.hidden = false;
+  });
+
   canvas.addEventListener("pointerdown", (e) => {
+    if (e.target !== canvas) return;
     canvas.setPointerCapture(e.pointerId);
     drag = { x: e.clientX, y: e.clientY, az: view.az, alt: view.alt };
     moved = false;
@@ -679,11 +718,72 @@
   });
   document.getElementById("skyCardX").addEventListener("click", () => { card.hidden = true; });
 
+  function cityByName(name) {
+    return CITIES.find((city) => city.name === name) || null;
+  }
+
+  function nearestCity(lat, lon) {
+    const inside = lat >= 33 && lat <= 38.8 && lon >= 124.5 && lon <= 132;
+    if (!inside) return null;
+    let best = null;
+    let bestKm = 120;
+    CITIES.forEach((city) => {
+      const dLat = (city.lat - lat) * Math.PI / 180;
+      const dLon = (city.lon - lon) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) ** 2
+        + Math.cos(lat * Math.PI / 180) * Math.cos(city.lat * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+      const km = 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(a)));
+      if (km < bestKm) { bestKm = km; best = city; }
+    });
+    return best;
+  }
+
+  function rememberPlace(data) {
+    try { localStorage.setItem(PLACE_KEY, JSON.stringify(data)); } catch (err) { /* 이번 화면만 유지 */ }
+  }
+
+  function applyCity(name, remember) {
+    const city = cityByName(name) || SEOUL;
+    place = { lat: city.lat, lon: city.lon };
+    placeName = `${city.name} 하늘`;
+    geoMode = "city";
+    if (remember) rememberPlace({ name: city.name });
+    const places = document.getElementById("skyPlaces");
+    if (places) {
+      places.hidden = true;
+      places.querySelectorAll("button").forEach((btn) => {
+        btn.setAttribute("aria-pressed", btn.dataset.city === city.name ? "true" : "false");
+      });
+    }
+  }
+
+  function showPlaces() {
+    const places = document.getElementById("skyPlaces");
+    if (places) places.hidden = false;
+  }
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(PLACE_KEY) || "null");
+    if (saved && cityByName(saved.name)) applyCity(saved.name, false);
+    else if (saved && saved.kind === "here" && Number.isFinite(saved.lat)) {
+      place = { lat: saved.lat, lon: saved.lon };
+      placeName = saved.label || "내 위치 하늘";
+      geoMode = "here";
+    }
+  } catch (err) { /* 서울로 시작 */ }
+
+  document.getElementById("skyPlace")?.addEventListener("click", showPlaces);
+  document.getElementById("skyPlaces")?.addEventListener("click", (event) => {
+    const name = event.target.closest("button")?.dataset.city;
+    if (name) applyCity(name, true);
+  });
+
   if (geoBtn) {
     geoBtn.addEventListener("click", () => {
       if (!navigator.geolocation) {
         geoMode = "failed";
-        place = { ...SEOUL };
+        showNote(GEO_FAIL);
+        showPlaces();
         return;
       }
       geoBtn.disabled = true;
@@ -692,13 +792,17 @@
       if (geoLong && geoShort) { geoLong.textContent = "위치를 찾고 있어요…"; geoShort.textContent = "찾는 중"; }
       else geoBtn.textContent = "위치를 찾고 있어요…";
       navigator.geolocation.getCurrentPosition((pos) => {
+        const near = nearestCity(pos.coords.latitude, pos.coords.longitude);
         place = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+        placeName = near ? `${near.name} 하늘` : "내 위치 하늘";
         geoMode = "here";
+        rememberPlace({ kind: "here", lat: place.lat, lon: place.lon, label: placeName });
         geoBtn.hidden = true;
       }, () => {
-        place = { ...SEOUL };
         geoMode = "failed";
         geoBtn.disabled = false;
+        showNote(GEO_FAIL);
+        showPlaces();
         const backLong = geoBtn.querySelector(".sky-long");
         const backShort = geoBtn.querySelector(".sky-short");
         if (backLong && backShort) { backLong.textContent = "내 위치 하늘로 보기"; backShort.textContent = "내 위치"; }
