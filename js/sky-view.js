@@ -16,7 +16,9 @@
   if (!canvas || !stage) return;
 
   const SEOUL = { lat: 37.5665, lon: 126.9780 };
-  const SENSOR_NOTE = "여기서는 폰 방향 센서를 쓸 수 없어요. 오른쪽 위 ⋯ 를 눌러 Chrome(아이폰은 Safari)에서 열어 주세요. 화면을 손가락으로 끌어서 봐도 돼요.";
+  const SENSOR_FAIL = "방향 센서를 쓸 수 없어요. 화면을 끌어 둘러보세요.";
+  const SENSOR_DENY = "센서 권한이 없어요. 화면을 끌어 둘러보세요.";
+  const GEO_FAIL = "위치를 가져오지 못했어요. 서울 하늘로 보여 드릴게요.";
   const findId = (params.get("find") || "").toLowerCase();
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const azQ = parseFloat(params.get("az"));
@@ -483,10 +485,10 @@
     let heading = null;
     if (typeof e.webkitCompassHeading === "number" && !Number.isNaN(e.webkitCompassHeading)) {
       heading = e.webkitCompassHeading;
-    } else if (e.absolute === true && typeof e.alpha === "number") {
+    } else if (typeof e.alpha === "number" && !Number.isNaN(e.alpha)) {
       heading = (360 - e.alpha) % 360;
     }
-    if (heading == null || typeof e.beta !== "number") return;
+    if (heading == null || typeof e.beta !== "number" || Number.isNaN(e.beta)) return;
     const alt = Math.max(-5, Math.min(88, 90 - e.beta));
     const k = reduce ? 1 : 0.18;
     if (smoothAz == null) { smoothAz = heading; smoothAlt = alt; }
@@ -502,10 +504,17 @@
     if (sensorTimer) { clearTimeout(sensorTimer); sensorTimer = null; }
   }
 
-  function showSensorNote() {
-    if (!sensorNote) return;
-    sensorNote.textContent = SENSOR_NOTE;
+  function showNote(text) {
+    if (!sensorNote) {
+      statusEl.textContent = text;
+      return;
+    }
+    sensorNote.textContent = text;
     sensorNote.hidden = false;
+  }
+
+  function showSensorNote() {
+    showNote(SENSOR_FAIL);
     sensorBtn.hidden = false;
   }
 
@@ -517,7 +526,7 @@
   }
 
   async function enableSensors(fromTap) {
-    if (sensorNote) sensorNote.hidden = true;
+    if (fromTap) showNote("센서를 켜고 있어요…");
     if (typeof DeviceOrientationEvent === "undefined") {
       showSensorNote();
       return;
@@ -526,12 +535,14 @@
       if (typeof DeviceOrientationEvent.requestPermission === "function") {
         const state = await DeviceOrientationEvent.requestPermission();
         if (state !== "granted") {
-          showSensorNote();
+          showNote(SENSOR_DENY);
+          sensorBtn.hidden = false;
           return;
         }
       }
     } catch (err) {
-      showSensorNote();
+      showNote(SENSOR_DENY);
+      sensorBtn.hidden = false;
       return;
     }
     if (!sensorListening) {
@@ -552,6 +563,7 @@
   sensorBtn.addEventListener("click", () => enableSensors(true));
 
   canvas.addEventListener("pointerdown", (e) => {
+    if (e.target !== canvas) return;
     canvas.setPointerCapture(e.pointerId);
     drag = { x: e.clientX, y: e.clientY, az: view.az, alt: view.alt };
     moved = false;
@@ -581,6 +593,7 @@
       if (!navigator.geolocation) {
         geoMode = "failed";
         place = { ...SEOUL };
+        showNote(GEO_FAIL);
         return;
       }
       geoBtn.disabled = true;
@@ -596,6 +609,7 @@
         place = { ...SEOUL };
         geoMode = "failed";
         geoBtn.disabled = false;
+        showNote(GEO_FAIL);
         const backLong = geoBtn.querySelector(".sky-long");
         const backShort = geoBtn.querySelector(".sky-short");
         if (backLong && backShort) { backLong.textContent = "내 위치 하늘로 보기"; backShort.textContent = "내 위치"; }
