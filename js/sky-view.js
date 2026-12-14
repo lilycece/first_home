@@ -30,11 +30,13 @@
   let smoothAz = null;
   let smoothAlt = null;
   const view = {
-    az: Number.isFinite(azQ) ? azQ : 140,
-    alt: Number.isFinite(altQ) ? altQ : 32
+    az: Number.isFinite(azQ) ? azQ : 180,
+    alt: Number.isFinite(altQ) ? altQ : 40
   };
   let drag = null;
   let moved = false;
+  let userMoved = false;
+  let aimKey = "";
 
   const withObject = (name) => {
     const code = name.charCodeAt(name.length - 1);
@@ -71,10 +73,41 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
+  const FOV_X = 96;
+
   function project(az, alt) {
     const w = stage.clientWidth;
     const h = stage.clientHeight;
-    return M.project(az, alt, view, w, h, 64);
+    return M.project(az, alt, view, w, h, FOV_X);
+  }
+
+  // 센서 전·데스크톱: 지평선 위 별이 가장 많은 방위를 화면 중앙(고도 약 40°)에 둔다.
+  function aimIfNeeded(sky) {
+    if (sensorOn || userMoved || Number.isFinite(azQ)) return;
+    const key = `${(place ? place.lat : SEOUL.lat).toFixed(1)}:${now().getHours()}`;
+    if (key === aimKey) return;
+    aimKey = key;
+    let bestAz = view.az;
+    let best = -1;
+    for (let az = 0; az < 360; az += 3) {
+      let score = 0;
+      const seen = new Set();
+      sky.constellations.forEach((c) => {
+        let n = 0;
+        c.stars.forEach((s) => {
+          if (s.alt < 10 || s.alt > 75 || s.mag > 3.6) return;
+          const daz = Math.abs(wrap(az, s.az));
+          if (daz > 42) return;
+          score += (4.4 - Math.min(s.mag, 4)) * (1 - daz / 55);
+          n++;
+        });
+        if (n) seen.add(c.id);
+      });
+      score += seen.size * 8;
+      if (score > best) { best = score; bestAz = az; }
+    }
+    view.az = bestAz;
+    view.alt = Number.isFinite(altQ) ? altQ : 40;
   }
 
   function starColor(star) {
@@ -123,27 +156,59 @@
     return { az, alt };
   }
 
-  function drawHorizon(w, h) {
-    ctx.beginPath();
-    let started = false;
-    for (let i = 0; i <= 24; i++) {
-      const az = view.az - 80 + (160 * i) / 24;
-      const p = project((az + 360) % 360, 0);
-      if (!p) { started = false; continue; }
-      if (!started) { ctx.moveTo(p.x, p.y); started = true; }
-      else ctx.lineTo(p.x, p.y);
+  function horizonPoints(w, h) {
+    const pts = [];
+    const span = 150;
+    for (let i = 0; i <= 48; i++) {
+      const az = (view.az - span / 2 + (span * i) / 48 + 360) % 360;
+      const p = project(az, 0);
+      if (!p) continue;
+      if (p.y < -h || p.y > h * 2) continue;
+      pts.push(p);
     }
-    ctx.strokeStyle = "rgba(255, 233, 168, .35)";
-    ctx.lineWidth = 1.5;
-    ctx.setLineDash([5, 6]);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    const below = project(view.az, Math.min(-8, view.alt - 18));
-    if (below && view.alt < 22 && below.y < h - 110) {
-      ctx.fillStyle = "rgba(203, 189, 189, .85)";
-      ctx.font = "600 14px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("땅 아래", below.x, Math.min(h - 28, below.y));
+    return pts;
+  }
+
+  function drawHorizon(w, h) {
+    const pts = horizonPoints(w, h);
+    if (pts.length >= 2) {
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      ctx.lineTo(pts[0].x, pts[0].y);
+      pts.forEach((p) => ctx.lineTo(p.x, p.y));
+      ctx.lineTo(w, h);
+      ctx.closePath();
+      const top = Math.min(...pts.map((p) => p.y));
+      const gnd = ctx.createLinearGradient(0, top, 0, h);
+      gnd.addColorStop(0, "rgba(74, 56, 48, .42)");
+      gnd.addColorStop(1, "rgba(32, 22, 20, .78)");
+      ctx.fillStyle = gnd;
+      ctx.fill();
+      ctx.beginPath();
+      pts.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+      ctx.strokeStyle = "rgba(255, 233, 168, .95)";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+    } else if (view.alt < 5) {
+      ctx.fillStyle = "rgba(32, 22, 20, .78)";
+      ctx.fillRect(0, 0, w, h);
+    }
+    ctx.font = "700 16px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
+    ctx.textAlign = "center";
+    [["북", 0], ["동", 90], ["남", 180], ["서", 270]].forEach(([label, az]) => {
+      const p = project(az, 2);
+      if (!p || p.x < 14 || p.x > w - 14 || p.y < 16 || p.y > h - 16) return;
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "rgba(12, 8, 10, .8)";
+      ctx.strokeText(label, p.x, p.y - 8);
+      ctx.fillStyle = "#ffe9a8";
+      ctx.fillText(label, p.x, p.y - 8);
+    });
+    const under = project(view.az, -8);
+    if (under && under.y > 36 && under.y < h - 90) {
+      ctx.fillStyle = "rgba(242, 242, 245, .75)";
+      ctx.font = "600 15px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
+      ctx.fillText("땅 아래", under.x, under.y);
     }
   }
 
@@ -169,6 +234,7 @@
     const lat = place ? place.lat : SEOUL.lat;
     const lon = place ? place.lon : SEOUL.lon;
     const sky = M.skyNow(date, lat, lon, window.SKY_DATA);
+    aimIfNeeded(sky);
     const target = sky.constellations.find((c) => c.id === findId) || null;
 
     if (!camOn) {
@@ -191,9 +257,9 @@
         const pa = project(sa.az, sa.alt), pb = project(sb.az, sb.alt);
         if (!pa || !pb) return;
         const under = sa.alt < 0 || sb.alt < 0;
-        ctx.globalAlpha = under ? 0.28 : (hi ? 1 : 0.75);
-        ctx.strokeStyle = hi ? "#ffe9a8" : "rgba(201, 182, 255, .9)";
-        ctx.lineWidth = hi ? 2.4 : 1.3;
+        ctx.globalAlpha = under ? 0.32 : 1;
+        ctx.strokeStyle = hi ? "#ffe9a8" : "#e4d6ff";
+        ctx.lineWidth = hi ? 3.4 : 2.4;
         ctx.beginPath();
         ctx.moveTo(pa.x, pa.y);
         ctx.lineTo(pb.x, pb.y);
@@ -204,19 +270,38 @@
         const p = project(s.az, s.alt);
         if (!p) return;
         const under = s.alt < 0;
-        ctx.globalAlpha = under ? 0.3 : 1;
-        const rad = Math.max(1.4, 3.4 - s.mag * 0.55);
+        ctx.globalAlpha = under ? 0.38 : 1;
+        const rad = Math.max(2.8, 6.4 - s.mag * 0.9);
         ctx.fillStyle = starColor(s);
         ctx.beginPath();
         ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
         ctx.fill();
-        if (s.name && s.mag < 1.6 && !under) {
-          ctx.font = "12px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
-          ctx.fillStyle = "rgba(242, 242, 245, .8)";
+        if (s.name && s.mag < 2.2 && !under) {
+          ctx.font = "700 15px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
           ctx.textAlign = "left";
-          ctx.fillText(s.name, p.x + rad + 3, p.y - rad);
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = "rgba(12, 8, 10, .82)";
+          ctx.strokeText(s.name, p.x + rad + 4, p.y - 2);
+          ctx.fillStyle = "#fff6d8";
+          ctx.fillText(s.name, p.x + rad + 4, p.y - 2);
         }
       });
+      const mid = centroid(c);
+      if (mid && mid.alt > 8) {
+        const p = project(mid.az, mid.alt);
+        const onScreen = p && p.x > 28 && p.x < w - 28 && p.y > 36 && p.y < h - 36;
+        const visibleStars = c.stars.filter((s) => s.alt > 0 && project(s.az, s.alt)).length;
+        if (onScreen && visibleStars >= 2) {
+          ctx.globalAlpha = 1;
+          ctx.font = "700 17px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
+          ctx.textAlign = "center";
+          ctx.lineWidth = 5;
+          ctx.strokeStyle = "rgba(12, 8, 10, .88)";
+          ctx.strokeText(c.name, p.x, p.y + 34);
+          ctx.fillStyle = "#ffe9a8";
+          ctx.fillText(c.name, p.x, p.y + 34);
+        }
+      }
       ctx.globalAlpha = 1;
     });
 
@@ -390,8 +475,8 @@
     if (!drag || sensorOn) return;
     const dx = e.clientX - drag.x;
     const dy = e.clientY - drag.y;
-    if (dx * dx + dy * dy > 36) moved = true;
-    const deg = 64 / stage.clientHeight;
+    if (dx * dx + dy * dy > 36) { moved = true; userMoved = true; }
+    const deg = FOV_X / stage.clientWidth;
     view.az = M.norm360(drag.az - dx * deg);
     view.alt = Math.max(-5, Math.min(85, drag.alt + dy * deg));
   });

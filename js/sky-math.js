@@ -183,9 +183,10 @@
     };
   }
 
-  // 화면 중앙이 바라보는 방향이 되도록 투영. 뒤에 있으면 null.
-  function project(az, alt, view, w, h, fovDeg) {
-    const fov = (fovDeg || 62) * DEG;
+  // 화면 중앙이 바라보는 방향. fovXDeg는 가로 시야각(도). 초점거리는 가로에 맞춰
+  // 세로로 긴 폰에서도 별이 화면 밖으로 줌인되지 않게 한다. 뒤에 있으면 null.
+  function project(az, alt, view, w, h, fovXDeg) {
+    const fov = (fovXDeg || 96) * DEG;
     const sx = Math.cos(alt * DEG) * Math.sin(az * DEG);
     const sy = Math.cos(alt * DEG) * Math.cos(az * DEG);
     const sz = Math.sin(alt * DEG);
@@ -201,7 +202,7 @@
     const uz = rx * fy - ry * fx;
     const depth = sx * fx + sy * fy + sz * fz;
     if (depth <= 0.02) return null;
-    const f = (h / 2) / Math.tan(fov / 2);
+    const f = (w / 2) / Math.tan(fov / 2);
     return {
       x: w / 2 + ((sx * rx + sy * ry) / depth) * f,
       y: h / 2 - ((sx * ux + sy * uy + sz * uz) / depth) * f,
