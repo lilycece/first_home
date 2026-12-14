@@ -449,7 +449,7 @@ body.book-open > :not(#storybook) { visibility: hidden !important; }
 .book-art > .book-photo, .book-art > .book-fallback { grid-area: 1 / 1; }
 .book-photo { width: 100%; height: 100%; object-fit: contain; object-position: center; }
 .book-photo:not([hidden]) { display: block; }
-.book-photo[hidden] { display: none !important; }
+.book-photo[hidden], .book-fallback[hidden], #storybook [hidden] { display: none !important; }
 .book-fallback { width: 100%; }
 .book-art svg { width: 100%; height: auto; }
 .book-nav {
