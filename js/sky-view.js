@@ -351,84 +351,6 @@
     });
   }
 
-  const FIGURES = [
-    // 올린 팔 어깨=베텔게우스, 방패 어깨=벨라트릭스, 왼쪽 발=리겔
-    { id: "orion", src: "images/figures/orion.webp", anchors: [[0, 495, 345], [1, 245, 915], [2, 300, 380]] },
-    // 눈=알데바란, 오른쪽 뿔 끝=엘나스, 왼쪽 뿔 끝=제타
-    { id: "taurus", src: "images/figures/taurus.webp", anchors: [[0, 175, 400], [1, 325, 275], [2, 120, 275]] },
-    // 코=에니프, 날개 뿌리=셰아트, 몸=마르카브
-    { id: "pegasus", src: "images/figures/pegasus.webp", anchors: [[4, 690, 400], [1, 420, 430], [0, 480, 560]] },
-    // 오른쪽 머리=카스토르, 왼쪽 머리=폴룩스, 왼쪽 발=알헤나
-    { id: "gemini", src: "images/figures/gemini.webp", anchors: [[0, 500, 185], [5, 250, 900], [1, 280, 180]] }
-  ];
-  const figureImgs = new Map();
-  let figuresOn = true;
-  try { figuresOn = localStorage.getItem("sky-figures") !== "0"; } catch (err) { figuresOn = true; }
-
-  function figureImage(src) {
-    let img = figureImgs.get(src);
-    if (!img) {
-      img = new Image();
-      img.decoding = "async";
-      img.src = src;
-      figureImgs.set(src, img);
-    }
-    return img;
-  }
-
-  function paintFigure(img, pts) {
-    const [a, b, c] = pts;
-    const ix = b.ix - a.ix, iy = b.iy - a.iy, il = Math.hypot(ix, iy);
-    const sx = b.sx - a.sx, sy = b.sy - a.sy, sl = Math.hypot(sx, sy);
-    if (il < 8 || sl < 12) return;
-    const scale = sl / il;
-    const iux = ix / il, iuy = iy / il, ipx = -iy / il, ipy = ix / il;
-    let flip = 1;
-    if (c) {
-      const ic = ix * (c.iy - a.iy) - iy * (c.ix - a.ix);
-      const sc = sx * (c.sy - a.sy) - sy * (c.sx - a.sx);
-      if (ic * sc < 0) flip = -1;
-    }
-    const sux = sx / sl, suy = sy / sl, spx = -suy * flip, spy = sux * flip;
-    const A = scale * (iux * sux + ipx * spx);
-    const C = scale * (iuy * sux + ipy * spx);
-    const B = scale * (iux * suy + ipx * spy);
-    const D = scale * (iuy * suy + ipy * spy);
-    const e = a.sx - A * a.ix - C * a.iy;
-    const f = a.sy - B * a.ix - D * a.iy;
-    if (c) {
-      const err = Math.hypot(A * c.ix + C * c.iy + e - c.sx, B * c.ix + D * c.iy + f - c.sy);
-      const reach = Math.hypot(c.sx - a.sx, c.sy - a.sy);
-      if (reach > 8 && err / reach > 1.15) return;
-    }
-    if ((sl / il) * img.naturalHeight > (stage.clientHeight || 1) * 2.2) return;
-    ctx.save();
-    ctx.globalAlpha = 0.3;
-    ctx.globalCompositeOperation = "source-over";
-    ctx.transform(A, B, C, D, e, f);
-    ctx.drawImage(img, 0, 0);
-    ctx.restore();
-  }
-
-  function drawFigures(sky) {
-    if (!figuresOn) return;
-    FIGURES.forEach((fig) => {
-      const group = sky.constellations.find((item) => item.id === fig.id);
-      if (!group) return;
-      const img = figureImage(fig.src);
-      if (!img.complete || !img.naturalWidth) return;
-      const pts = fig.anchors.map(([index, ix, iy]) => {
-        const star = group.stars[index];
-        if (!star) return null;
-        const p = project(star.az, star.alt);
-        if (!p) return null;
-        return { ix, iy, sx: p.x, sy: p.y, alt: star.alt };
-      });
-      if (pts.some((p) => !p) || pts.filter((p) => p.alt > -4).length < 2) return;
-      paintFigure(img, pts);
-    });
-  }
-
   function render() {
     const w = stage.clientWidth;
     const h = stage.clientHeight;
@@ -450,7 +372,6 @@
     labelZones = uiZones();
     drawField(date, lat, lon);
     drawHorizon(w, h);
-    drawFigures(sky);
     sky.constellations.forEach((c) => {
       const hi = target && c.id === target.id && findCentered(target);
       c.lines.forEach(([a, b]) => {
@@ -684,15 +605,6 @@
   if (!needsGesture && window.DeviceOrientationEvent) enableSensors();
 
   sensorBtn.addEventListener("click", () => enableSensors(true));
-  const figBtn = document.getElementById("figBtn");
-  if (figBtn) {
-    figBtn.setAttribute("aria-pressed", figuresOn ? "true" : "false");
-    figBtn.addEventListener("click", () => {
-      figuresOn = !figuresOn;
-      figBtn.setAttribute("aria-pressed", figuresOn ? "true" : "false");
-      try { localStorage.setItem("sky-figures", figuresOn ? "1" : "0"); } catch (err) { /* 이번 화면만 바꾼다 */ }
-    });
-  }
 
   const guide = document.getElementById("skyGuide");
   const guideKey = "sky-guide";
