@@ -26,7 +26,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preload" href="fonts/pretendard-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css?v=20261215b">
-  <link rel="stylesheet" href="css/sky.css?v=20261215d">
+  <link rel="stylesheet" href="css/sky.css?v=20261215f">
 </head>
 <body class="sky-page">
   <header>
@@ -67,10 +67,9 @@
         <p class="sky-find" id="skyFind" role="status" aria-live="polite" hidden></p>
 
         <aside class="sky-guide" id="skyGuide" aria-label="하늘 보기 안내" hidden>
-          <p>지금 우리나라 밤하늘이에요. 아래쪽이 땅이에요.</p>
-          <p class="sky-guide-phone">폰은 「센서」를 누르고 하늘로 들어 보세요.</p>
-          <p><span class="sky-guide-touch">화면을 끌면</span><span class="sky-guide-mouse">마우스로 끌면</span> 둘러볼 수 있어요.</p>
-          <p class="sky-guide-cal">나침반이 틀리면 폰을 8자로 돌려 주세요.</p>
+          <svg class="sky-guide-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="14" width="14" height="26" rx="3"/><path d="M34 30V10M28 16l6-6 6 6"/></svg>
+          <p class="sky-guide-main"><span class="sky-guide-phone">폰을 눈앞에 세워 들고, 보고 싶은 하늘 쪽으로 천천히 올려 보세요.</span><span class="sky-guide-mouse">마우스로 끌어서 하늘을 둘러보세요.</span></p>
+          <p class="sky-guide-sub">위쪽 글자가 지금 보는 방향이에요.</p>
           <button type="button" id="skyGuideOk">알겠어요</button>
         </aside>
 
@@ -87,7 +86,7 @@
           <span id="skyClock">하늘을 준비하고 있어요…</span>
           <span aria-hidden="true">·</span>
           <button type="button" id="skyPlace" class="sky-place" title="관측 지역 바꾸기">서울 하늘</button>
-          <span class="sky-hint" id="skyCompassHint" hidden>나침반이 틀리면 폰을 8자로 돌려 주세요.</span>
+          <span class="sky-hint" id="skyCompassHint" hidden>방향이 안 맞으면 폰으로 공중에 숫자 8을 그려 주세요.</span>
         </p>
 
         <aside class="sky-card" id="skyCard" aria-live="polite" hidden>
@@ -113,7 +112,8 @@
   </footer>
 
   <script src="js/sky-data.js?v=20261214ac"></script>
-  <script src="js/sky-math.js?v=20261214ac"></script>
-  <script src="js/sky-view.js?v=20261215e"></script>
+  <script src="js/sky-math.js?v=20261215f"></script>
+  <script src="js/sky-stars.js?v=20261215f"></script>
+  <script src="js/sky-view.js?v=20261215f"></script>
 </body>
 </html>

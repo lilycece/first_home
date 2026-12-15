@@ -307,8 +307,10 @@
 
   function centroid(c) {
     let x = 0, y = 0, n = 0;
+    // 밝은 별이 하나도 없는 별자리(물고기자리 등)는 더 어두운 별까지 써서 이름표 자리를 잡는다.
+    const lim = c.stars.some((s) => s.mag <= 3.2) ? 3.2 : 4.8;
     c.stars.forEach((s) => {
-      if (s.mag > 3.2) return;
+      if (s.mag > lim) return;
       x += Math.cos(s.alt * Math.PI / 180) * Math.sin(s.az * Math.PI / 180);
       y += Math.cos(s.alt * Math.PI / 180) * Math.cos(s.az * Math.PI / 180);
       n++;
@@ -339,19 +341,13 @@
     return pts;
   }
 
+  // 배경 별: 실제 밝은 별(js/sky-stars.js, 5등성 이하). "적경(시),적위(도),등급;..." 형식을 한 번만 읽어 둔다.
   const FIELD = (() => {
-    let seed = 20261214;
-    const rnd = () => {
-      seed = (seed + 0x6d2b79f5) | 0;
-      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-    const stars = [];
-    for (let i = 0; i < 240; i++) {
-      stars.push({ ra: rnd() * 24, dec: rnd() * 120 - 45, mag: 4.4 + rnd() * 2 });
-    }
-    return stars;
+    const raw = typeof window.SKY_STARS === "string" ? window.SKY_STARS : "";
+    return raw ? raw.split(";").map((row) => {
+      const [ra, dec, mag] = row.split(",").map(Number);
+      return { ra, dec, mag };
+    }).filter((s) => Number.isFinite(s.ra) && Number.isFinite(s.dec) && Number.isFinite(s.mag)) : [];
   })();
 
   function drawField(date, lat, lon) {
@@ -362,9 +358,10 @@
       if (body.alt < 1) return;
       const p = project(body.az, body.alt);
       if (!p) return;
-      ctx.globalAlpha = Math.max(0.12, 0.55 - star.mag * 0.07);
+      // 밝을수록 크고 또렷하게, 어두울수록 작고 흐리게
+      ctx.globalAlpha = Math.max(0.2, 0.92 - star.mag * 0.15);
       ctx.beginPath();
-      ctx.arc(p.x, p.y, star.mag < 5 ? 0.9 : 0.6, 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, star.mag < 2.5 ? 1.5 : star.mag < 3.5 ? 1.2 : star.mag < 4.5 ? 0.95 : 0.75, 0, Math.PI * 2);
       ctx.fill();
     });
     ctx.globalAlpha = 1;
@@ -883,7 +880,7 @@
     enableSensors(true);
   });
 
-  const guideKey = "sky-guide";
+  const guideKey = "sky-guide-2";
   const hideGuide = () => {
     if (guide) guide.hidden = true;
     try { localStorage.setItem(guideKey, "1"); } catch (err) { /* 다음에 다시 보여 준다 */ }
