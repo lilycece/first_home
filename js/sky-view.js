@@ -516,14 +516,19 @@
     for (let a = first; a <= view.az + BAND_SPAN / 2 + 15; a += 15) {
       const deg = M.norm360(a);
       const x = w / 2 + (a - view.az) * pxPerDeg;
+      // 글자는 띠 안에 통째로 들어올 때만 그린다(반쯤 잘린 글자는 그리지 않는다). 눈금은 가장자리까지 그린다.
+      const fits = (text) => {
+        const half = ctx.measureText(text).width / 2 + 3;
+        return x - half >= x0 && x + half <= x0 + bw;
+      };
       if (CARDINAL[deg]) {
         ctx.font = "800 17px " + BAND_FONT;
         ctx.fillStyle = deg === 0 ? "#BCA16F" : "#FAF7EF";
-        ctx.fillText(CARDINAL[deg], x, top + 18);
+        if (fits(CARDINAL[deg])) ctx.fillText(CARDINAL[deg], x, top + 18);
       } else if (MIDDLE[deg]) {
         ctx.font = "700 12px " + BAND_FONT;
         ctx.fillStyle = "#cfc4d6";
-        ctx.fillText(MIDDLE[deg], x, top + 16);
+        if (fits(MIDDLE[deg])) ctx.fillText(MIDDLE[deg], x, top + 16);
       } else {
         ctx.fillStyle = "rgba(250, 247, 239, .55)";
         ctx.fillRect(Math.round(x) - 0.5, top + BAND_H - 6, 1, 6);
