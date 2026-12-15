@@ -15,7 +15,7 @@
 .qg-score { color: var(--star); }
 
 /* 가운데: 게임 화면 */
-.qg-scene { position: relative; height: 300px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(to bottom, #070d22, #0c1530 60%, #070d22); touch-action: none; }
+.qg-scene { position: relative; height: 300px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(to bottom, #171020, #1d1428 60%, #171020); touch-action: none; }
 .qg-scene[hidden] { display: none; }
 .qg-sky {
   --pan: 0; position: absolute; inset: 0; opacity: .8; transition: background-position .6s ease-in-out;
@@ -45,7 +45,7 @@
   display: block; height: 14px; background: var(--star); box-shadow: inset 0 -4px 0 #e8b56a, 0 0 16px rgba(255, 217, 160, .45);
   clip-path: polygon(4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px), 0 4px, 4px 4px);
 }
-.qg-pad-no { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); min-width: 22px; padding: 1px 6px; text-align: center; font-weight: 800; font-size: .8rem; color: #070d22; background: #f2e7ff; box-shadow: 0 2px 0 rgba(0, 0, 0, .35); }
+.qg-pad-no { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); min-width: 22px; padding: 1px 6px; text-align: center; font-weight: 800; font-size: .8rem; color: #171020; background: #f2e7ff; box-shadow: 0 2px 0 rgba(0, 0, 0, .35); }
 .qg-start { left: 14%; top: 74%; cursor: default; }
 .qg-start .qg-pad-base { background: #f2a7c3; box-shadow: inset 0 -4px 0 #c47896, 0 0 14px rgba(242, 167, 195, .4); }
 .qg-pad:hover .qg-pad-base { filter: brightness(1.12); }
@@ -78,7 +78,7 @@
 .qg-opt:hover:not(:disabled) { border-color: var(--star); }
 .qg-opt:active:not(:disabled) { transform: translateY(2px); }
 .qg-opt:disabled { cursor: default; }
-.qg-opt-no { flex: none; display: grid; place-items: center; width: 26px; height: 26px; font-family: inherit; font-weight: 800; color: #070d22; background: #f2e7ff; box-shadow: 0 2px 0 rgba(0, 0, 0, .35); }
+.qg-opt-no { flex: none; display: grid; place-items: center; width: 26px; height: 26px; font-family: inherit; font-weight: 800; color: #171020; background: #f2e7ff; box-shadow: 0 2px 0 rgba(0, 0, 0, .35); }
 .qg-opt.picked { border-color: var(--accent); }
 .qg-opt.ok { border-color: var(--ok); background: rgba(127, 224, 176, .12); }
 .qg-opt.ok .qg-opt-no { background: var(--ok); }
@@ -97,7 +97,7 @@
 .qg-next:disabled { opacity: .5; cursor: default; }
 
 /* 결과: 완성된 별자리 */
-.qg-result { text-align: center; padding: 22px 16px; border-radius: 16px; border: 1px solid var(--line); background: linear-gradient(to bottom, #070d22, #15214a 70%, #070d22); }
+.qg-result { text-align: center; padding: 22px 16px; border-radius: 16px; border: 1px solid var(--line); background: linear-gradient(to bottom, #171020, #2a1f3d 70%, #171020); }
 .qg-result[hidden] { display: none; }
 .qg-result-hero { width: 64px; height: 64px; margin: 0 auto 6px; animation: qg-bob .8s steps(2) infinite; }
 .qg-result-title { font-size: 1.4rem; font-weight: 800; color: var(--star); }
