@@ -26,14 +26,14 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preload" href="fonts/pretendard-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="images/hero/hero-family.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="css/style.css?v=20261214ag">
+  <link rel="stylesheet" href="css/style.css?v=20261215a">
 </head>
 <body>
   <canvas id="sky" aria-hidden="true"></canvas>
   <header>
     <div class="container">
-      <nav>
-        <a class="logo" href="index.html">
+      <nav aria-label="주요 메뉴">
+        <a class="logo" href="index.html" aria-current="page">
           <img class="logo-badge" src="images/logo-banjjak.svg" alt="" width="34" height="34">
           <span class="logo-text">오늘밤 별</span>
         </a>
@@ -70,11 +70,12 @@
 
     <div class="container layout no-side">
       <div class="content home-stack">
-        <section id="tonight">
+        <section id="tonight" aria-label="오늘 밤 소식">
           <article class="night-panel">
             <h2>오늘 밤 소식</h2>
-            <p class="night-line" id="nightNews"></p>
-            <p class="night-names" id="nightNames">오늘 밤 보이는 별자리: 오리온 · 황소 · 페가수스</p>
+            <p class="night-line" id="nightNews" aria-live="polite"></p>
+            <p class="night-names" id="nightNames" aria-live="polite">오늘 밤 보이는 별자리: 오리온 · 황소 · 페가수스</p>
+            <p class="night-meta">서울 · 밤 9시 기준</p>
           </article>
           <a class="home-3d" href="constellation-3d.html">
             <span class="home-3d-orb" aria-hidden="true"></span>
@@ -135,11 +136,11 @@
           </div>
         </section>
 
-        <aside class="install-hint" id="installHint" hidden>
+        <aside class="install-hint" id="installHint" aria-label="홈 화면 추가 안내" hidden>
           <p>홈 화면에 추가하면 앱처럼 열려요</p>
           <p class="install-ios" id="installIos" hidden>사파리의 공유 버튼에서 홈 화면에 추가를 눌러 주세요.</p>
           <button type="button" class="btn" id="installBtn" hidden>추가하기</button>
-          <button type="button" class="install-x" id="installDismiss" aria-label="닫기">×</button>
+          <button type="button" class="install-x" id="installDismiss" aria-label="홈 화면 추가 안내 닫기">×</button>
         </aside>
 
       </div>
@@ -161,6 +162,6 @@
   <script src="js/night-news.js?v=20261214aa"></script>
   <script src="js/sky-data.js?v=20261214aa"></script>
   <script src="js/sky-math.js?v=20261214aa"></script>
-  <script src="js/main.js?v=20261214ad"></script>
+  <script src="js/main.js?v=20261215a"></script>
 </body>
 </html>
