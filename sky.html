@@ -26,12 +26,12 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preload" href="fonts/pretendard-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css?v=20261214ag">
-  <link rel="stylesheet" href="css/sky.css?v=20261214ai">
+  <link rel="stylesheet" href="css/sky.css?v=20261215a">
 </head>
 <body class="sky-page">
   <header>
     <div class="container">
-      <nav>
+      <nav aria-label="주요 메뉴">
         <a class="logo" href="index.html">
           <img class="logo-badge" src="images/logo-banjjak.svg" alt="" width="34" height="34">
           <span class="logo-text">오늘밤 별</span>
@@ -50,31 +50,46 @@
     <section class="sky-stage" id="skyStage" aria-label="지금 이 방향의 하늘">
       <canvas id="skyCanvas" aria-hidden="true"></canvas>
       <div class="sky-ui">
-        <div class="sky-tools">
-          <button type="button" id="sensorBtn" title="센서 켜기"><span class="sky-long">센서 켜기</span><span class="sky-short">센서</span></button>
-          <button type="button" id="geoBtn" title="내 위치 하늘로 보기"><span class="sky-long">내 위치 하늘로 보기</span><span class="sky-short">내 위치</span></button>
+        <div class="sky-tools" role="group" aria-label="하늘 보기 조작 도구">
+          <button type="button" id="sensorBtn" title="센서 켜기" aria-pressed="false">
+            <span class="sky-long">센서 켜기</span><span class="sky-short">센서</span>
+          </button>
+          <button type="button" id="geoBtn" title="내 위치 하늘로 보기" aria-pressed="false">
+            <span class="sky-long">내 위치 하늘로 보기</span><span class="sky-short">내 위치</span>
+          </button>
           <button type="button" id="skyHelp" class="sky-help" title="도움말" aria-label="도움말">?</button>
         </div>
-        <p class="sky-note" id="sensorNote" hidden></p>
-        <p class="sky-banner" id="skyBanner" hidden></p>
-        <p class="sky-find" id="skyFind" hidden></p>
-        <aside class="sky-guide" id="skyGuide" hidden>
+
+        <p class="sky-note" id="sensorNote" role="status" aria-live="polite" hidden></p>
+        <p class="sky-banner" id="skyBanner" role="status" aria-live="polite" hidden></p>
+        <p class="sky-find" id="skyFind" role="status" aria-live="polite" hidden></p>
+
+        <aside class="sky-guide" id="skyGuide" aria-label="하늘 보기 안내" hidden>
           <p>지금 우리나라 밤하늘이에요. 아래쪽이 땅이에요.</p>
           <p class="sky-guide-phone">폰은 「센서」를 누르고 하늘로 들어 보세요.</p>
           <p><span class="sky-guide-touch">화면을 끌면</span><span class="sky-guide-mouse">마우스로 끌면</span> 둘러볼 수 있어요.</p>
+          <p class="sky-guide-cal">나침반이 틀리면 폰을 8자로 돌려 주세요.</p>
           <button type="button" id="skyGuideOk">알겠어요</button>
         </aside>
-        <div class="sky-places" id="skyPlaces" hidden>
-          <button type="button" data-city="서울">서울</button>
-          <button type="button" data-city="부산">부산</button>
-          <button type="button" data-city="대구">대구</button>
-          <button type="button" data-city="광주">광주</button>
-          <button type="button" data-city="대전">대전</button>
-          <button type="button" data-city="제주">제주</button>
+
+        <div class="sky-places" id="skyPlaces" role="group" aria-label="관측 지역 선택" hidden>
+          <button type="button" data-city="서울" aria-pressed="true">서울</button>
+          <button type="button" data-city="부산" aria-pressed="false">부산</button>
+          <button type="button" data-city="대구" aria-pressed="false">대구</button>
+          <button type="button" data-city="광주" aria-pressed="false">광주</button>
+          <button type="button" data-city="대전" aria-pressed="false">대전</button>
+          <button type="button" data-city="제주" aria-pressed="false">제주</button>
         </div>
-        <p class="sky-status" id="skyStatus"><span id="skyClock">하늘을 준비하고 있어요…</span> · <button type="button" id="skyPlace" class="sky-place">서울 하늘</button><span class="sky-hint">나침반이 틀리면 폰을 8자로 돌려 주세요.</span></p>
-        <aside class="sky-card" id="skyCard" hidden>
-          <button type="button" class="sky-card-x" id="skyCardX" aria-label="닫기">×</button>
+
+        <p class="sky-status" id="skyStatus" aria-live="polite">
+          <span id="skyClock">하늘을 준비하고 있어요…</span>
+          <span aria-hidden="true">·</span>
+          <button type="button" id="skyPlace" class="sky-place" title="관측 지역 바꾸기">서울 하늘</button>
+          <span class="sky-hint" id="skyCompassHint" hidden>나침반이 틀리면 폰을 8자로 돌려 주세요.</span>
+        </p>
+
+        <aside class="sky-card" id="skyCard" aria-live="polite" hidden>
+          <button type="button" class="sky-card-x" id="skyCardX" aria-label="별자리 정보 닫기">×</button>
           <h2 id="skyCardName"></h2>
           <p id="skyCardText"></p>
           <a class="btn" id="skyCardLink" href="stories.html" hidden>이야기 읽기</a>
@@ -97,6 +112,6 @@
 
   <script src="js/sky-data.js?v=20261214ac"></script>
   <script src="js/sky-math.js?v=20261214ac"></script>
-  <script src="js/sky-view.js?v=20261214aj"></script>
+  <script src="js/sky-view.js?v=20261215a"></script>
 </body>
 </html>
