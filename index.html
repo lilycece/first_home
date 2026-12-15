@@ -104,13 +104,15 @@ button{cursor:pointer}
 .book-card:hover h3{text-decoration:underline;text-underline-offset:4px}
 .empty-books{padding:22px 0;color:var(--muted);margin:0}
 .explore{background:var(--paper);padding-block:0 26px}
-.explore-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--rule);padding-block:18px}
-.explore-link{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--ink);padding:12px 15px;min-height:74px;min-width:0}
-.explore-link+.explore-link{border-left:1px solid var(--rule)}
-.explore-link:hover{background:#f2ece4}
+.explore-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--night);border-radius:16px;overflow:hidden;padding:6px 0}
+.explore-link{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--paper);padding:12px 15px;min-height:74px;min-width:0}
+.explore-link+.explore-link{border-left:1px solid rgba(250,247,239,.14)}
+.explore-link:hover{background:#241a30}
+.explore-link:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
+.explore-link .arrow{color:var(--gold)}
 .explore-icon{width:44px;height:44px;flex:none}
 .explore-text{display:flex;flex-direction:column;align-items:inherit;min-width:0}
-.explore-sub{display:block;margin-top:2px;color:var(--muted);font-size:13px;font-weight:500;letter-spacing:-.02em;white-space:nowrap}
+.explore-sub{display:block;margin-top:2px;color:rgba(250,247,239,.7);font-size:13px;font-weight:500;letter-spacing:-.02em;white-space:nowrap}
 .explore-label{font-size:clamp(15px,1.8vw,19px);font-weight:650;white-space:nowrap;letter-spacing:-.025em}
 .site-footer{background:var(--paper);color:var(--muted);font-size:13px;padding:0 0 calc(24px + env(safe-area-inset-bottom))}
 .copyright{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin:0;padding-block:10px}
@@ -167,7 +169,7 @@ button{cursor:pointer}
   .book-season{font-size:13px;margin-top:8px}
   .book-card h3{font-size:17px}
   .explore{padding-bottom:14px}
-  .explore-nav{padding-block:12px}
+  .explore-nav{padding-block:4px}
   .explore-link{flex-direction:column;gap:7px;padding:10px 3px;min-height:94px}
   .explore-icon{width:38px;height:38px}
   .explore-label{font-size:14px}
@@ -284,9 +286,9 @@ button{cursor:pointer}
     </section>
     <section class="explore wrap" aria-label="별자리 체험">
       <nav class="explore-nav" aria-label="별자리 체험 메뉴">
-        <a class="explore-link" href="sky.html"><svg class="explore-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(-30 20 15)"><rect x="9" y="10" width="21" height="9" rx="1.8"/><path d="M30 9h4v11h-4M9 12H5v5h4M26 10v9"/></g><path d="M19.5 21v5M19.5 26 10.5 36M19.5 26 28.5 36M19.5 26v10"/><circle cx="19.5" cy="25" r="1.4" fill="#FAF7EF"/></svg><span class="explore-label">하늘 보기</span><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a>
-        <a class="explore-link" href="play.html"><svg class="explore-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 28 9-17 11 12 8-15M15 11l-8-3"/><g fill="#FAF7EF"><circle cx="6" cy="28" r="2.3"/><circle cx="15" cy="11" r="2.3"/><circle cx="26" cy="23" r="2.3"/><circle cx="34" cy="8" r="2.3"/><circle cx="7" cy="8" r="2.3"/></g></svg><span class="explore-text"><span class="explore-label">별자리 놀이터</span><span class="explore-sub">따라 그리기 · 퀴즈</span></span><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a>
-        <a class="explore-link" href="constellation-3d.html"><svg class="explore-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="20" r="15.5"/><ellipse cx="20" cy="20" rx="7.1" ry="15.5"/><path d="M4.5 20h31M12 7.1c4 3.1 12 3.1 16 0M12 32.9c4-3.1 12-3.1 16 0M12.5 23.5l6-8.5 7.5 4.5 3-7"/><g fill="#FAF7EF"><circle cx="12.5" cy="23.5" r="1.6"/><circle cx="18.5" cy="15" r="1.6"/><circle cx="26" cy="19.5" r="1.6"/><circle cx="29" cy="12.5" r="1.6"/></g></svg><span class="explore-label">3D 별자리</span><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a>
+        <a class="explore-link" href="sky.html"><svg class="explore-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(-30 20 15)"><rect x="9" y="10" width="21" height="9" rx="1.8"/><path d="M30 9h4v11h-4M9 12H5v5h4M26 10v9"/></g><path d="M19.5 21v5M19.5 26 10.5 36M19.5 26 28.5 36M19.5 26v10"/><circle cx="19.5" cy="25" r="1.4" fill="#BCA16F"/></svg><span class="explore-label">하늘 보기</span><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a>
+        <a class="explore-link" href="play.html"><svg class="explore-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 28 9-17 11 12 8-15M15 11l-8-3"/><g fill="#BCA16F"><circle cx="6" cy="28" r="2.3"/><circle cx="15" cy="11" r="2.3"/><circle cx="26" cy="23" r="2.3"/><circle cx="34" cy="8" r="2.3"/><circle cx="7" cy="8" r="2.3"/></g></svg><span class="explore-text"><span class="explore-label">별자리 놀이터</span><span class="explore-sub">따라 그리기 · 퀴즈</span></span><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a>
+        <a class="explore-link" href="constellation-3d.html"><svg class="explore-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="20" r="15.5"/><ellipse cx="20" cy="20" rx="7.1" ry="15.5"/><path d="M4.5 20h31M12 7.1c4 3.1 12 3.1 16 0M12 32.9c4-3.1 12-3.1 16 0M12.5 23.5l6-8.5 7.5 4.5 3-7"/><g fill="#BCA16F"><circle cx="12.5" cy="23.5" r="1.6"/><circle cx="18.5" cy="15" r="1.6"/><circle cx="26" cy="19.5" r="1.6"/><circle cx="29" cy="12.5" r="1.6"/></g></svg><span class="explore-label">3D 별자리</span><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a>
       </nav>
     </section>
   </main>
