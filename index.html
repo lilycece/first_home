@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
+  <!-- 적용 파일: 기존 프로젝트 루트에서 실행합니다. 단독 미리보기는 별도 HTML을 이용하세요. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>오늘밤 별 | 오늘 밤 보이는 별 이야기</title>
   <meta name="description" content="고개만 들면, 별 이야기. 그림책부터 3D 별자리까지.">
@@ -17,7 +18,7 @@
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://lilycece.github.io/first_home/images/og-share.jpg">
-  <meta name="theme-color" content="#070d22">
+  <meta name="theme-color" content="#171020">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="images/logo-banjjak.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
@@ -25,143 +26,443 @@
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preload" href="fonts/pretendard-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="images/hero/hero-family.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="css/style.css?v=20261215a">
+  <link rel="preload" href="images/hero/hero-main-watercolor.webp" as="image" type="image/webp">
+
+
+  <style>
+/* 오늘밤 별 v2 — 메인 전용. 기존 css/style.css 및 다른 페이지를 변경하지 않습니다. */
+:root {
+  color-scheme: light;
+  --night:#171020; --ink:#30243b; --paper:#faf7ef; --gold:#bca16f;
+  --text:#2d2532; --muted:#665e66; --rule:#ded8cf; --light:#f8f3eb;
+  --max:1120px;
+}
+@font-face {font-family:Pretendard;src:url("fonts/pretendard-variable.woff2") format("woff2");font-display:swap;font-weight:100 900;font-style:normal}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:var(--paper);color:var(--text);font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:16px;line-height:1.6}
+button,input,select,textarea{font:inherit}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid #9c7a40;outline-offset:4px}
+.wrap{width:min(var(--max),100% - 64px);margin-inline:auto}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;top:-100px;left:12px;padding:12px 18px;background:var(--paper);color:var(--ink);z-index:100}
+.skip:focus{top:8px}
+.site-header{background:var(--night);color:var(--light);position:relative;z-index:5;padding-top:env(safe-area-inset-top)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:66px}
+.brand{display:inline-flex;align-items:center;gap:9px;flex-shrink:0;font-size:22px;font-weight:650;letter-spacing:-.035em;min-height:44px}
+.brand img{width:32px;height:32px;object-fit:contain;image-rendering:pixelated}
+.header-nav{display:flex;align-items:center;gap:32px}
+.header-nav a{display:inline-flex;align-items:center;min-height:44px;color:#ede5ef;font-size:15px;font-weight:500;white-space:nowrap}
+.header-nav a:hover{color:#e9c98c}
+.hero{position:relative;isolation:isolate;min-height:clamp(400px,39vw,520px);overflow:hidden;background:var(--night);color:var(--light)}
+.hero-art{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.hero-art img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-art img{object-fit:cover;object-position:center 77%}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(23,16,32,.34) 0%,rgba(23,16,32,.17) 40%,transparent 75%),linear-gradient(0deg,rgba(23,16,32,.26),transparent 28%);pointer-events:none}
+.hero-inner{position:relative;z-index:3;min-height:inherit;display:flex;align-items:center;padding-block:58px 76px}
+.hero-copy{position:relative;z-index:2;width:min(560px,60%);padding-block:8px}
+.hero h1{font-size:clamp(34px,4.1vw,51px);line-height:1.25;letter-spacing:-.045em;font-weight:650;margin:0;word-break:keep-all;text-wrap:balance;text-shadow:0 2px 14px rgba(17,10,22,.36)}
+.hero h1 span{display:block}
+.hero-actions{display:flex;align-items:center;gap:24px;margin-top:32px;flex-wrap:wrap}
+.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:45px;padding:10px 18px;font-size:16px;font-weight:650;line-height:1.3;white-space:nowrap;border-radius:5px}
+.primary{background:var(--gold);color:#201723;border:1px solid transparent}
+.primary:hover{background:#d0b784}
+.secondary{color:var(--light);padding-inline:2px;border:1px solid transparent}
+.secondary:hover{text-decoration:underline;text-underline-offset:4px}
+.hero-foot{position:absolute;bottom:24px;left:0;right:0;display:flex;flex-direction:column;gap:2px;pointer-events:none}
+.hero-meta{margin:0;color:#e7dfeb;font-size:14px;line-height:1.45;letter-spacing:0;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.hero-news{margin:0;color:#f6eff7;font-size:15px;font-weight:500;line-height:1.5;word-break:keep-all;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.hero-news[hidden]{display:none}
+/* 별자리 그림은 가족 그림 오른쪽 위 빈 하늘에 둔다(그림 안의 사람과 겹치지 않게). 위치만 조정하며 별 좌표 모양은 그대로. */
+.constellation-art{position:absolute;left:83%;top:24px;width:12%;height:200px;display:grid;place-items:center;z-index:4;color:#f7e6ba;border-radius:8px;opacity:.9}
+.constellation-art svg{width:100%;height:100%;overflow:visible;display:block}
+.constellation-art svg line{stroke:#dec79d;stroke-width:1.1;vector-effect:non-scaling-stroke;stroke-linecap:round;opacity:.78}
+.constellation-art svg circle{fill:#fff5d6}
+.constellation-art:hover{opacity:1}
+.library-section{padding-block:54px 46px;background:var(--paper)}
+.section-head{margin-bottom:24px}
+.section-head h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.035em;font-weight:700;line-height:1.3;margin:0}
+.section-head p{font-size:16px;color:var(--muted);margin:8px 0 0}
+.library-controls{display:flex;justify-content:space-between;gap:18px;align-items:center;border-bottom:1px solid var(--rule);margin-bottom:28px}
+.library-tabs{display:flex;align-items:center;gap:clamp(14px,3vw,36px);flex-wrap:nowrap}
+.library-tabs button{appearance:none;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);min-height:48px;padding:10px 12px 9px;font-size:16px;font-weight:500;letter-spacing:.01em;margin-bottom:-1px;white-space:nowrap}
+.library-tabs button[aria-pressed="true"]{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
+.library-tabs button:hover{color:var(--ink)}
+.library-all{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;min-height:44px;font-size:15px;font-weight:600;color:#755a31}
+.library-all:hover{text-decoration:underline;text-underline-offset:3px}
+.arrow{width:15px;height:15px;flex:none}
+.book-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2.1vw,26px);align-items:start}
+.book-card{display:block;min-width:0;outline-offset:4px}
+.book-art{margin:0;overflow:hidden;border-radius:8px;background:#e8dfd6;aspect-ratio:4/3;display:block}
+/* 기존 그림책 페이지 원본 이미지를 유지: 이미지 전체 구도가 잘리지 않도록 contain. */
+.book-art img{display:block;width:100%;height:100%;object-fit:contain;background:#f6f1e9}
+.book-season{display:block;margin:12px 0 2px;color:var(--muted);font-size:14px;font-weight:500;line-height:1.35}
+.book-card h3{margin:0;font-size:clamp(16px,1.6vw,21px);font-weight:650;line-height:1.4;letter-spacing:-.025em;word-break:keep-all}
+.book-card:hover h3{text-decoration:underline;text-underline-offset:4px}
+.empty-books{padding:22px 0;color:var(--muted);margin:0}
+.explore{background:var(--paper);padding-block:0 26px}
+.explore-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--rule);padding-block:18px}
+.explore-link{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--ink);padding:12px 15px;min-height:74px;min-width:0}
+.explore-link+.explore-link{border-left:1px solid var(--rule)}
+.explore-link:hover{background:#f2ece4}
+.explore-icon{width:44px;height:44px;flex:none}
+.explore-text{display:flex;flex-direction:column;align-items:inherit;min-width:0}
+.explore-sub{display:block;margin-top:2px;color:var(--muted);font-size:13px;font-weight:500;letter-spacing:-.02em;white-space:nowrap}
+.explore-label{font-size:clamp(15px,1.8vw,19px);font-weight:650;white-space:nowrap;letter-spacing:-.025em}
+.site-footer{background:var(--paper);color:var(--muted);font-size:13px;padding:0 0 calc(24px + env(safe-area-inset-bottom))}
+.copyright{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin:0;padding-block:10px}
+.copyright p{margin:0;line-height:1.6}
+.install-hint{position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding:6px 42px 14px 0;margin:0 0 8px;font-size:14px}
+.install-hint p{margin:0}
+.install-hint .install-copy{flex:1 1 240px}
+.install-instructions{color:var(--muted);font-size:13px}
+.install-dismiss{position:absolute;right:0;top:0;min-width:40px;min-height:40px;border:0;background:transparent;font-size:21px;color:var(--muted)}
+.install-add{border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:4px;min-height:40px;padding:6px 12px}
+@media(min-width:641px) and (max-width:800px) {
+  .constellation-art{left:calc(50% + 162px);top:22px;width:110px;height:180px}
+}
+@media(max-width:860px) {
+  .wrap{width:min(var(--max),100% - 40px)}
+  .header-nav{gap:18px}
+  .hero{min-height:400px}
+  .hero-copy{width:min(510px,66%)}
+}
+@media(max-width:640px) {
+  html{scroll-padding-top:60px}
+  .wrap{width:calc(100% - 32px)}
+  .header-inner{min-height:0;flex-direction:column;align-items:flex-start;gap:0;padding-block:7px 3px}
+  .brand{font-size:20px;min-height:41px}
+  .brand img{width:29px;height:29px}
+  .header-nav{width:100%;justify-content:space-between;gap:4px}
+  .header-nav a{font-size:13px;letter-spacing:-.04em;min-height:44px}
+  .hero{min-height:clamp(418px,112vw,540px)}
+  .hero-inner{align-items:flex-start;padding-block:40px 58px}
+  .hero-copy{width:100%;max-width:360px;padding:0}
+  .hero h1{font-size:clamp(28px,7.5vw,39px);max-width:18em;line-height:1.32}
+  .hero-actions{gap:8px 16px;margin-top:20px}
+  .primary,.secondary{font-size:14px;padding:10px 12px;min-height:44px}
+  .secondary{padding-inline:0}
+  /* 휴대폰: 그림 아래에 어두운 띠를 두고 소식·날짜 글자를 거기에 놓아 가족 그림과 겹치지 않게 한다 */
+  .hero{min-height:calc(clamp(418px,112vw,540px) + 62px)}
+  .hero-art{bottom:62px;height:auto}
+  .hero-art::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 80%,#171020 100%);pointer-events:none}
+  .hero-foot{bottom:12px;gap:1px}
+  .hero-news{font-size:13px;line-height:1.45}
+  .hero-meta{font-size:12px}
+  .hero-art img{object-position:73% 65%}
+  .hero::before{background:linear-gradient(180deg,rgba(23,16,32,.38) 0%,rgba(23,16,32,.16) 36%,transparent 65%,rgba(23,16,32,.31) 100%)}
+  .constellation-art{left:auto;right:calc(16px + (100% - 32px)*.05);top:11%;width:104px;height:150px}
+  .library-section{padding-block:34px 32px}
+  .section-head{margin-bottom:16px}
+  .section-head h2{font-size:26px}
+  .section-head p{font-size:14px;margin-top:5px}
+  .library-controls{flex-wrap:wrap;gap:0;margin-bottom:18px}
+  .library-tabs{gap:6px;flex:1 1 100%;justify-content:space-between}
+  .library-tabs button{font-size:15px;padding-inline:8px;min-height:44px;flex:1}
+  .library-all{font-size:13px;margin-left:auto;min-height:42px}
+  .book-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+  .book-season{font-size:13px;margin-top:8px}
+  .book-card h3{font-size:17px}
+  .explore{padding-bottom:14px}
+  .explore-nav{padding-block:12px}
+  .explore-link{flex-direction:column;gap:7px;padding:10px 3px;min-height:94px}
+  .explore-icon{width:38px;height:38px}
+  .explore-label{font-size:14px}
+  .explore-text{align-items:center}
+  .explore-sub{font-size:11px;margin-top:1px}
+  .explore-link .arrow{display:none}
+  .copyright{font-size:12px;padding-block:8px}
+}
+@media(max-width:360px) {
+  .constellation-art{width:84px;height:130px}
+}
+@media(max-width:340px) {
+  .constellation-art{right:12px;top:7%;width:74px;height:112px}
+  .wrap{width:calc(100% - 24px)}
+  .header-nav a{font-size:12px}
+  .hero h1{font-size:26px}
+  .hero-actions{gap:7px 12px}
+  .explore-label{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* 메인 사진 위 은은한 별빛: 외부 라이브러리/캔버스 없이 transform·opacity만 사용. */
+.hero-glimmers{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none;contain:paint}
+.hero-glimmer{position:absolute;left:var(--x);top:var(--y);width:var(--size,2px);height:var(--size,2px);border-radius:50%;background:#fff5de;box-shadow:0 0 5px 1px rgba(245,216,161,.35);opacity:.34;animation:gentle-glimmer var(--duration,6s) ease-in-out var(--delay,0s) infinite}
+.hero-glimmer.is-gold{background:#efd1a5;box-shadow:0 0 7px 1px rgba(237,192,128,.42)}
+@keyframes gentle-glimmer{0%,100%{opacity:.18;transform:scale(.83)}48%{opacity:.82;transform:scale(1.12)}}
+.hero-glimmers[data-paused="true"] .hero-glimmer{animation-play-state:paused}
+@media(max-width:640px){.hero-glimmer:nth-child(3n){display:none}}
+@media(prefers-reduced-motion:reduce){.hero-glimmer{animation:none;opacity:.42;transform:none}}
+  </style>
 </head>
-<body>
-  <canvas id="sky" aria-hidden="true"></canvas>
-  <header>
-    <div class="container">
-      <nav aria-label="주요 메뉴">
-        <a class="logo" href="index.html" aria-current="page">
-          <img class="logo-badge" src="images/logo-banjjak.svg" alt="" width="34" height="34">
-          <span class="logo-text">오늘밤 별</span>
-        </a>
-        <ul>
-          <li><a href="stories.html">이야기</a></li>
-          <li><a href="play.html">따라 그리기·퀴즈</a></li>
-          <li><a href="sky.html">하늘 보기</a></li>
-          <li><a href="constellation-3d.html">3D 보기</a></li>
-        </ul>
+
+<body id="top">
+  <a class="skip" href="#main">본문 바로가기</a>
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="오늘밤 별 홈">
+        <img src="images/logo-banjjak.svg" width="32" height="32" alt="">
+        <span>오늘밤 별</span>
+      </a>
+      <nav class="header-nav" aria-label="주요 메뉴">
+        <a href="stories.html">이야기</a><a href="play.html">따라 그리기·퀴즈</a><a href="sky.html">하늘 보기</a><a href="constellation-3d.html">3D 보기</a>
       </nav>
     </div>
   </header>
-
-  <main>
-    <section class="hero-story" aria-label="오늘 밤 이야기">
-      <div class="hero-frame" id="heroFrame">
-        <picture>
-          <source srcset="images/hero/hero-family.webp" type="image/webp">
-          <img src="images/hero/hero-family.jpg" width="864" height="1152" alt="옅은 오로라 아래, 아빠가 하늘을 가리키고 아이 둘과 함께 서 있어요.">
-        </picture>
-        <div class="hero-sky">
-          <h1>고개만 들면, <span class="title-rest">별 이야기</span></h1>
-          <p>그림책부터 3D 별자리까지</p>
-          <a class="btn" href="sky.html">오늘 밤 하늘 보기</a>
-        </div>
-        <div class="hero-note" id="heroNote" hidden>
-          <p class="hero-note-name" id="heroNoteName"></p>
-          <a class="hero-note-link" id="heroNoteLink" href="stories.html?read=winter">이 별자리 이야기 보기</a>
-        </div>
-        <button type="button" class="hero-const" id="heroConst" hidden aria-pressed="false"></button>
-        <p class="hero-tap" id="heroTap" hidden><span class="hero-tap-ring" aria-hidden="true"></span>눌러 보세요</p>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="heroTitle">
+      <picture class="hero-art">
+        <img src="images/hero/hero-main-watercolor.webp" width="1774" height="887" fetchpriority="high" alt="">
+      </picture>
+      <div class="hero-glimmers" aria-hidden="true">
+        <span class="hero-glimmer" style="--x:7%;--y:12%;--size:1.5px;--duration:6.5s;--delay:-2.4s"></span>
+        <span class="hero-glimmer" style="--x:18%;--y:6%;--size:1.5px;--duration:7.1s;--delay:-5.1s"></span>
+        <span class="hero-glimmer" style="--x:35%;--y:13%;--size:2.0px;--duration:5.6s;--delay:-1.4s"></span>
+        <span class="hero-glimmer" style="--x:45%;--y:5%;--size:1.6px;--duration:6.9s;--delay:-4.2s"></span>
+        <span class="hero-glimmer is-gold" style="--x:51%;--y:24%;--size:2.2px;--duration:5.8s;--delay:-2.9s"></span>
+        <span class="hero-glimmer" style="--x:57%;--y:10%;--size:1.6px;--duration:7.4s;--delay:-1.7s"></span>
+        <span class="hero-glimmer" style="--x:62%;--y:32%;--size:1.7px;--duration:6.3s;--delay:-3.4s"></span>
+        <span class="hero-glimmer is-gold" style="--x:67%;--y:7%;--size:2.4px;--duration:5.1s;--delay:-4.2s"></span>
+        <span class="hero-glimmer" style="--x:73%;--y:21%;--size:1.5px;--duration:7.2s;--delay:-3.1s"></span>
+        <span class="hero-glimmer" style="--x:79%;--y:9%;--size:1.8px;--duration:6.6s;--delay:-5.7s"></span>
+        <span class="hero-glimmer is-gold" style="--x:85%;--y:32%;--size:2.0px;--duration:5.8s;--delay:-1.0s"></span>
+        <span class="hero-glimmer" style="--x:90%;--y:15%;--size:1.6px;--duration:6.2s;--delay:-4.5s"></span>
+        <span class="hero-glimmer" style="--x:94%;--y:26%;--size:1.5px;--duration:7.5s;--delay:-3.4s"></span>
+        <span class="hero-glimmer" style="--x:97%;--y:5%;--size:1.6px;--duration:6.0s;--delay:-2.2s"></span>
+        <span class="hero-glimmer" style="--x:56%;--y:44%;--size:1.6px;--duration:6.8s;--delay:-3.2s"></span>
+        <span class="hero-glimmer" style="--x:71%;--y:40%;--size:1.6px;--duration:5.9s;--delay:-5.4s"></span>
+        <span class="hero-glimmer is-gold" style="--x:89%;--y:45%;--size:1.7px;--duration:7.0s;--delay:-1.6s"></span>
       </div>
+      <div class="hero-inner wrap">
+        <div class="hero-copy">
+          <h1 id="heroTitle"><span id="heroLead">고개만 들면,</span><span id="heroLast">별 이야기</span></h1>
+          <div class="hero-actions">
+            <a class="primary" id="heroStory" href="stories.html">그림책 읽기</a>
+            <a class="secondary" id="heroSky" href="sky.html">하늘에서 찾기 <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a>
+          </div>
+        </div>
+        <div class="hero-foot"><p class="hero-news" id="heroNews" hidden></p><p class="hero-meta" id="heroMeta">계절별 별자리</p></div>
+      </div>
+      <a id="heroConst" class="constellation-art" href="sky.html" hidden aria-label="하늘에서 별자리 찾기"></a>
     </section>
-
-    <div class="container layout no-side">
-      <div class="content home-stack">
-        <section id="tonight" aria-label="오늘 밤 소식">
-          <article class="night-panel">
-            <h2>오늘 밤 소식</h2>
-            <p class="night-line" id="nightNews" aria-live="polite"></p>
-            <p class="night-names" id="nightNames" aria-live="polite">오늘 밤 보이는 별자리: 오리온 · 황소 · 페가수스</p>
-            <p class="night-meta">서울 · 밤 9시 기준</p>
-          </article>
-          <a class="home-3d" href="constellation-3d.html">
-            <span class="home-3d-orb" aria-hidden="true"></span>
-            <span class="home-3d-copy">
-              <strong>3D 별자리</strong>
-              <span>손가락으로 돌려 보는 우리 하늘</span>
-            </span>
-          </a>
-        </section>
-
-        <section id="covers" aria-label="아이와 함께라면">
-          <h2>아이와 함께라면</h2>
-          <p class="sub">계절 별자리 그림책</p>
-          <div class="cover-row">
-            <a class="cover" href="stories.html?read=spring" data-season="spring">
-              <figure class="cover-art" aria-hidden="true">
-                <img src="images/stories/ursa-01.webp" alt="">
-              </figure>
-              <p class="cover-kicker">봄</p>
-              <h3>큰곰과 작은곰</h3>
-            </a>
-            <a class="cover" href="stories.html?read=summer" data-season="summer">
-              <figure class="cover-art" aria-hidden="true">
-                <img src="images/stories/vega-01.webp" alt="">
-              </figure>
-              <p class="cover-kicker">여름</p>
-              <h3>견우와 직녀</h3>
-            </a>
-            <a class="cover" href="stories.html?read=autumn" data-season="autumn">
-              <figure class="cover-art" aria-hidden="true">
-                <img src="images/stories/andromeda-01.webp" alt="">
-              </figure>
-              <p class="cover-kicker">가을</p>
-              <h3>안드로메다 공주</h3>
-            </a>
-            <a class="cover" href="stories.html?read=winter" data-season="winter">
-              <figure class="cover-art" aria-hidden="true">
-                <img src="images/stories/orion-01.webp" alt="">
-              </figure>
-              <p class="cover-kicker">겨울</p>
-              <h3>사냥꾼 오리온</h3>
-            </a>
-          </div>
-        </section>
-
-        <section class="home-play" id="play-home" aria-label="따라 그리기와 퀴즈">
-          <h2>별을 따라 그리고<br>퀴즈로 익혀요</h2>
-          <p class="sub">모양을 눌러 별을 잇고, 문제를 풀어 별자리를 기억해 보세요.</p>
-          <div class="hero-play">
-            <a class="hero-play-card" href="play.html#shapes">
-              <strong>따라 그리기</strong>
-              <span>별을 이어 별자리 모양을 완성해요</span>
-            </a>
-            <a class="hero-play-card" href="play.html#quiz">
-              <strong>퀴즈</strong>
-              <span>문제를 풀며 별자리를 기억해요</span>
-            </a>
-          </div>
-        </section>
-
-        <aside class="install-hint" id="installHint" aria-label="홈 화면 추가 안내" hidden>
-          <p>홈 화면에 추가하면 앱처럼 열려요</p>
-          <p class="install-ios" id="installIos" hidden>사파리의 공유 버튼에서 홈 화면에 추가를 눌러 주세요.</p>
-          <button type="button" class="btn" id="installBtn" hidden>추가하기</button>
-          <button type="button" class="install-x" id="installDismiss" aria-label="홈 화면 추가 안내 닫기">×</button>
-        </aside>
-
+    <section class="library-section wrap" id="covers" aria-labelledby="booksTitle">
+      <div class="section-head"><h2 id="booksTitle">별자리 그림책</h2><p>계절마다 새로운 별 이야기를 만나 보세요.</p></div>
+      <div class="library-controls">
+        <div class="library-tabs" role="group" aria-label="계절별 그림책 선택">
+          <button type="button" data-filter="all" aria-pressed="true">전체</button>
+          <button type="button" data-filter="spring" aria-pressed="false">봄</button>
+          <button type="button" data-filter="summer" aria-pressed="false">여름</button>
+          <button type="button" data-filter="autumn" aria-pressed="false">가을</button>
+          <button type="button" data-filter="winter" aria-pressed="false">겨울</button>
+        </div>
+        <a id="libraryAll" class="library-all" href="stories.html">전체 그림책 보기 <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a>
       </div>
-    </div>
+      <p id="bookStatus" class="sr-only" aria-live="polite"></p>
+      <div class="book-grid">
+        <a class="book-card" href="stories.html?read=spring" data-season="spring">
+          <figure class="book-art"><img src="images/stories/ursa-01.webp" alt="" width="4" height="3" loading="lazy" decoding="async"></figure>
+          <span class="book-season">봄</span><h3>큰곰과 작은곰</h3>
+        </a>
+        <a class="book-card" href="stories.html?read=summer" data-season="summer">
+          <figure class="book-art"><img src="images/stories/vega-01.webp" alt="" width="4" height="3" loading="lazy" decoding="async"></figure>
+          <span class="book-season">여름</span><h3>견우와 직녀</h3>
+        </a>
+        <a class="book-card" href="stories.html?read=autumn" data-season="autumn">
+          <figure class="book-art"><img src="images/stories/andromeda-01.webp" alt="" width="4" height="3" loading="lazy" decoding="async"></figure>
+          <span class="book-season">가을</span><h3>안드로메다 공주</h3>
+        </a>
+        <a class="book-card" href="stories.html?read=winter" data-season="winter">
+          <figure class="book-art"><img src="images/stories/orion-01.webp" alt="" width="4" height="3" loading="lazy" decoding="async"></figure>
+          <span class="book-season">겨울</span><h3>사냥꾼 오리온</h3>
+        </a>
+      </div>
+      <p class="empty-books" id="bookEmpty" hidden>아직 등록된 그림책이 없어요.</p>
+    </section>
+    <section class="explore wrap" aria-label="별자리 체험">
+      <nav class="explore-nav" aria-label="별자리 체험 메뉴">
+        <a class="explore-link" href="sky.html"><svg class="explore-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(-30 20 15)"><rect x="9" y="10" width="21" height="9" rx="1.8"/><path d="M30 9h4v11h-4M9 12H5v5h4M26 10v9"/></g><path d="M19.5 21v5M19.5 26 10.5 36M19.5 26 28.5 36M19.5 26v10"/><circle cx="19.5" cy="25" r="1.4" fill="#FAF7EF"/></svg><span class="explore-label">하늘 보기</span><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a>
+        <a class="explore-link" href="play.html"><svg class="explore-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 28 9-17 11 12 8-15M15 11l-8-3"/><g fill="#FAF7EF"><circle cx="6" cy="28" r="2.3"/><circle cx="15" cy="11" r="2.3"/><circle cx="26" cy="23" r="2.3"/><circle cx="34" cy="8" r="2.3"/><circle cx="7" cy="8" r="2.3"/></g></svg><span class="explore-text"><span class="explore-label">별자리 놀이터</span><span class="explore-sub">따라 그리기 · 퀴즈</span></span><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a>
+        <a class="explore-link" href="constellation-3d.html"><svg class="explore-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="20" r="15.5"/><ellipse cx="20" cy="20" rx="7.1" ry="15.5"/><path d="M4.5 20h31M12 7.1c4 3.1 12 3.1 16 0M12 32.9c4-3.1 12-3.1 16 0M12.5 23.5l6-8.5 7.5 4.5 3-7"/><g fill="#FAF7EF"><circle cx="12.5" cy="23.5" r="1.6"/><circle cx="18.5" cy="15" r="1.6"/><circle cx="26" cy="19.5" r="1.6"/><circle cx="29" cy="12.5" r="1.6"/></g></svg><span class="explore-label">3D 별자리</span><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a>
+      </nav>
+    </section>
   </main>
-
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <p class="footer-logo">✦ 오늘밤 별</p>
-        <p>계절마다 바뀌는 밤하늘을 별자리로 읽는 법을 배우는 곳.</p>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      <p>&copy; 2026 오늘밤 별. 이 사이트는 방문자의 개인정보를 수집하지 않습니다.</p>
+    <div class="wrap">
+      <aside class="install-hint" id="installHint" aria-label="홈 화면 추가 안내" hidden>
+        <div class="install-copy"><p>홈 화면에 추가하면 앱처럼 열려요</p><p class="install-instructions" id="installIos"></p></div>
+        <button type="button" class="install-add" id="installBtn" hidden>추가하기</button>
+        <button type="button" class="install-dismiss" id="installDismiss" aria-label="안내 닫기">×</button>
+      </aside>
+      <div class="copyright"><p>© 2026 오늘밤 별</p><p>이 사이트는 방문자의 개인정보를 수집하지 않습니다.</p></div>
     </div>
   </footer>
+  <!-- 기존 천문 계산 파일만 불러옵니다. -->
+  <script defer src="js/night-news.js?v=20261214aa"></script>
+  <script defer src="js/sky-data.js?v=20261214aa"></script>
+  <script defer src="js/sky-math.js?v=20261214aa"></script>
+  <script>
+/* 메인 전용 스크립트: 기존 js/main.js나 하위 페이지를 수정하지 않습니다.
+   SKY_DATA 및 SkyMath는 기존 배포 파일을 사용합니다. */
+(() => {
+  "use strict";
+  const seasonByMonth = m => m >= 3 && m <= 5 ? "spring" : m >= 6 && m <= 8 ? "summer" : m >= 9 && m <= 11 ? "autumn" : "winter";
+  // 현재 그림책이 있는 별자리만 추천. 새 책을 추가할 때 이 배열과 책 목록에 연결합니다.
+  const candidates = [
+    {id:"ursa-major", season:"spring", read:"spring", name:"큰곰자리", object:"큰곰을", aliases:["큰곰자리","큰곰","Ursa Major","UrsaMajor","UMa"]},
+    {id:"lyra", season:"summer", read:"summer", name:"거문고자리", object:"직녀의 별을", aliases:["거문고자리","거문고","Lyra","Lyr"]},
+    {id:"aquila", season:"summer", read:"summer", name:"독수리자리", object:"견우의 별을", aliases:["독수리자리","독수리","Aquila","Aql"]},
+    {id:"andromeda", season:"autumn", read:"autumn", name:"안드로메다자리", object:"안드로메다를", aliases:["안드로메다자리","안드로메다","Andromeda","And"]},
+    {id:"orion", season:"winter", read:"winter", name:"오리온자리", object:"오리온을", aliases:["오리온자리","오리온","Orion","Ori"]}
+  ];
+  const OBS = {lat:37.5665, lon:126.978, hour:21, zone:"Asia/Seoul"};
+  function kstDay(now) {
+    const parts = new Intl.DateTimeFormat("en-US",{timeZone:OBS.zone,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(now);
+    const get = t => parts.find(p=>p.type===t).value;
+    return {month:Number(get("month")),day:Number(get("day")),when:new Date(get("year")+"-"+get("month")+"-"+get("day")+"T12:00:00Z")};
+  }
+  const normalize = v => String(v??"").toLowerCase().replace(/[\s_-]/g,"");
+  function match(candidate, c) {
+    const keys = [candidate.id,...candidate.aliases].map(normalize);
+    return [c.id,c.key,c.name,c.short,c.slug].some(v=>v!=null && keys.includes(normalize(v)));
+  }
+  function visibilityScore(c) {
+    if (!c || !Array.isArray(c.stars)) return 0;
+    // 위치 계산만 반영: 구름, 광공해, 기상 조건을 보장하지 않습니다.
+    const visible=c.stars.filter(s=>Number.isFinite(s.alt)&&s.alt>12);
+    if (visible.length<2) return 0;
+    return visible.reduce((sum,s)=>sum+Math.max(0,4-(Number.isFinite(s.mag)?s.mag:4)),0);
+  }
+  function chooseRecommendation(now,skyData,skyMath) {
+    const date=kstDay(now),season=seasonByMonth(date.month);
+    const fallback=candidates.find(c=>c.season===season);
+    if(!skyData || typeof skyMath?.skyNow!=="function") return {spec:fallback,observed:false,date};
+    try {
+      const sky=skyMath.skyNow(date.when,OBS.lat,OBS.lon,skyData);
+      if(!Array.isArray(sky?.constellations)) return {spec:fallback,observed:false,date};
+      const ranked=candidates.map(spec=>{
+        const constellation=sky.constellations.find(c=>match(spec,c));
+        return {spec,score:visibilityScore(constellation)};
+      }).filter(x=>x.score>0);
+      // 우선 해당 계절의 책, 없으면 실제 위치 계산에서 점수가 높은 다른 책.
+      ranked.sort((a,b)=>Number(b.spec.season===season)-Number(a.spec.season===season)||b.score-a.score);
+      return ranked.length ? {spec:ranked[0].spec,observed:true,date} : {spec:fallback,observed:false,date};
+    } catch (err) {
+      return {spec:fallback,observed:false,date};
+    }
+  }
+  // 기존 main.js와 동일한 적경·적위 기반 형태 투영(실제 별 데이터 재사용, 애니메이션 없음).
+  function constellationSVG(spec,skyData) {
+    const c=skyData?.constellations?.[spec.id];
+    if(!c||!Array.isArray(c.stars)||c.stars.length<2||!Array.isArray(c.lines))return null;
+    const rad=d=>d*Math.PI/180,rows=c.stars;
+    if(rows.some(s=>!Number.isFinite(s[1])||!Number.isFinite(s[2])))return null;
+    const ras=rows.map(s=>rad(s[1]*15));
+    const ra0=Math.atan2(ras.reduce((sum,r)=>sum+Math.sin(r),0),ras.reduce((sum,r)=>sum+Math.cos(r),0));
+    const dec0=rad(rows.reduce((sum,s)=>sum+s[2],0)/rows.length);
+    const pts=rows.map(s=>{
+      const ra=rad(s[1]*15),dec=rad(s[2]);
+      const dRa=Math.atan2(Math.sin(ra-ra0),Math.cos(ra-ra0)),cosDec=Math.cos(dec);
+      const z=Math.sin(dec)*Math.sin(dec0)+cosDec*Math.cos(dec0)*Math.cos(dRa);
+      if(z<=.001)return null;
+      return {x:-(cosDec*Math.sin(dRa)/z),y:-(Math.sin(dec)*Math.cos(dec0)-cosDec*Math.sin(dec0)*Math.cos(dRa))/z,mag:s[3]};
+    });
+    if(pts.some(p=>!p||!Number.isFinite(p.x)||!Number.isFinite(p.y)))return null;
+    const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);
+    const minX=Math.min(...xs),minY=Math.min(...ys),maxX=Math.max(...xs),maxY=Math.max(...ys);
+    const span=Math.max(maxX-minX,maxY-minY,.001),pad=span*.09;
+    const NS="http://www.w3.org/2000/svg";
+    const el=(name,attrs)=>{const a=document.createElementNS(NS,name);Object.entries(attrs).forEach(([k,v])=>a.setAttribute(k,String(v)));return a;};
+    const svg=el("svg",{viewBox:[minX-pad,minY-pad,maxX-minX+2*pad,maxY-minY+2*pad].join(" "),preserveAspectRatio:"xMidYMid meet","aria-hidden":"true"});
+    c.lines.forEach(([a,b])=>{if(pts[a]&&pts[b])svg.appendChild(el("line",{x1:pts[a].x,y1:pts[a].y,x2:pts[b].x,y2:pts[b].y}));});
+    pts.forEach(p=>{
+      const bright=Math.max(0,Math.min(1,(4.2-(Number.isFinite(p.mag)?p.mag:3))/4.5));
+      svg.appendChild(el("circle",{cx:p.x,cy:p.y,r:span*(.011+bright*.009)}));
+    });
+    return svg;
+  }
+  function initHero() {
+    const {spec,observed,date}=chooseRecommendation(new Date(),window.SKY_DATA,window.SkyMath);
+    const headline=document.getElementById("heroLead"),last=document.getElementById("heroLast");
+    const story=document.getElementById("heroStory"),sky=document.getElementById("heroSky");
+    const meta=document.getElementById("heroMeta"),art=document.getElementById("heroConst");
+    headline.textContent=(observed?"오늘 밤, ":"이번 계절, ")+spec.object;
+    last.textContent=observed?"찾아볼까요?":"만나볼까요?";
+    story.href="stories.html?read="+encodeURIComponent(spec.read);
+    story.setAttribute("aria-label",spec.name+" 그림책 읽기");
+    sky.href="sky.html?find="+encodeURIComponent(spec.id);
+    sky.setAttribute("aria-label",spec.name+" 하늘에서 찾기");
+    meta.textContent=date.month+"월 "+date.day+"일 · "+(observed?"서울 · 밤 9시 기준":"계절 추천");
+    if(observed)meta.title="서울 밤 9시 별의 천구 위치 기준이며, 구름이나 광공해에 따라 실제 관찰 여부는 달라질 수 있습니다.";
+    // 오늘 밤 소식: 박스 없이 날짜 줄 위에 한 줄 글자만 표시.
+    const news=document.getElementById("heroNews");
+    try{const item=window.NightNews&&window.NightNews.news(new Date());if(news&&item&&item.text){news.textContent=item.text;news.hidden=false;}}catch(err){}
+    const svg=constellationSVG(spec,window.SKY_DATA);
+    if(svg){art.replaceChildren(svg);art.href=sky.href;art.setAttribute("aria-label",spec.name+" 하늘에서 찾기");art.hidden=false;}
+  }
+  function initBooks() {
+    const buttons=[...document.querySelectorAll("[data-filter]")],cards=[...document.querySelectorAll(".book-card[data-season]")];
+    const status=document.getElementById("bookStatus"),empty=document.getElementById("bookEmpty"),allLink=document.getElementById("libraryAll");
+    const labels={all:"전체",spring:"봄",summer:"여름",autumn:"가을",winter:"겨울"};
+    function show(filter) {
+      const matches=cards.filter(card=>filter==="all"||card.dataset.season===filter);
+      const shown=new Set(matches.slice(0,4)); // 메인은 최대 4권, 전체 책은 이야기 페이지에서 탐색
+      cards.forEach(card=>{card.hidden=!shown.has(card);});
+      buttons.forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.filter===filter)));
+      empty.hidden=matches.length>0;
+      status.textContent=labels[filter]+" 그림책 "+matches.length+"권 중 "+shown.size+"권 표시";
+      allLink.href=filter==="all"?"stories.html":"stories.html#"+filter;
+    }
+    buttons.forEach(btn=>btn.addEventListener("click",()=>show(btn.dataset.filter)));
+    show("all");
+  }
+  function initInstall() {
+    const card=document.getElementById("installHint"),note=document.getElementById("installIos");
+    const add=document.getElementById("installBtn"),dismiss=document.getElementById("installDismiss");
+    // 미리보기 파일에서는 운영 중인 Service Worker나 설치 상태를 바꾸지 않습니다.
+    const production=/^https?:$/.test(location.protocol)&&(/\/index\.html$/.test(location.pathname)||location.pathname.endsWith("/"));
+    if(!production)return;
+    if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+    const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+    let dismissed=false;try{dismissed=localStorage.getItem("install-dismissed")==="1";}catch(err){}
+    if(standalone||dismissed)return;
+    const ua=navigator.userAgent||"",ios=/iPhone|iPad|iPod/i.test(ua),android=/Android/i.test(ua);
+    let prompt=null;
+    // 기존 설치 안내는 모바일에서 필요한 때에만 보이도록 조용하게 유지.
+    if(ios||android){note.textContent=ios?"공유 메뉴에서 ‘홈 화면에 추가’를 선택하세요.":"브라우저 메뉴에서 ‘홈 화면에 추가’를 선택하세요.";card.hidden=false;}
+    window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();prompt=e;add.hidden=false;note.textContent="앱처럼 열 수 있습니다.";card.hidden=false;});
+    add.addEventListener("click",async()=>{if(!prompt)return;try{await prompt.prompt();await prompt.userChoice;}finally{prompt=null;add.hidden=true;card.hidden=true;}});
+    dismiss.addEventListener("click",()=>{card.hidden=true;try{localStorage.setItem("install-dismissed","1");}catch(e){}});
+    window.addEventListener("appinstalled",()=>{prompt=null;card.hidden=true;});
+  }
+  function initGlimmers() {
+    const layer=document.querySelector(".hero-glimmers");
+    if (!layer) return;
+    let inView=true;
+    const update=()=>{layer.dataset.paused=String(document.hidden||!inView);};
+    if ("IntersectionObserver" in window) {
+      const observer=new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;update();},{threshold:0.01});
+      observer.observe(layer);
+    }
+    document.addEventListener("visibilitychange",update);
+    update();
+  }
+  function init(){
+    initHero();initBooks();initInstall();initGlimmers();
+    // base href를 사용하는 독립 미리보기에서도 본문 바로가기는 이 문서 안에서 작동합니다.
+    const skip=document.querySelector(".skip");
+    if(skip)skip.addEventListener("click",e=>{
+      e.preventDefault(); const content=document.getElementById("main");
+      content.focus({preventScroll:true});content.scrollIntoView({block:"start"});
+    });
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
+  else init();
+})();
 
-  <script src="js/night-news.js?v=20261214aa"></script>
-  <script src="js/sky-data.js?v=20261214aa"></script>
-  <script src="js/sky-math.js?v=20261214aa"></script>
-  <script src="js/main.js?v=20261215a"></script>
+  </script>
 </body>
 </html>

@@ -398,8 +398,8 @@
     const target = sky.constellations.find((c) => c.id === findId) || null;
 
     const g = ctx.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, "#131a2a");
-    g.addColorStop(1, "#252c40");
+    g.addColorStop(0, "#171020");
+    g.addColorStop(1, "#2c2238");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
 
