@@ -1105,3 +1105,20 @@ img, svg, canvas { max-width: 100%; }
   .hero-play { max-width: none; grid-template-columns: 1fr 1fr; }
   .space-ui { left: max(16px, calc((100% - 960px) / 2 + 16px)); }
 }
+
+/* index.html 추가 요소 보완 */
+.btn-primary {
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .32);
+}
+.night-meta {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: .84rem;
+  line-height: 1.4;
+}
+.install-ios {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.45;
+}

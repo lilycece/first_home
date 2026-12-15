@@ -100,19 +100,23 @@ function skySvg(ids, kind) {
   const noteName = document.getElementById("heroNoteName");
   const noteLink = document.getElementById("heroNoteLink");
   const seasons = {
-    winter: { ids: ["orion"], name: "오리온자리", href: "stories.html?read=winter" },
-    spring: { ids: ["ursa-major"], name: "큰곰자리", href: "stories.html?read=spring" },
-    summer: { ids: ["lyra", "aquila"], name: "거문고자리 · 독수리자리", href: "stories.html?read=summer" },
-    autumn: { ids: ["andromeda"], name: "안드로메다자리", href: "stories.html?read=autumn" }
+    winter: { ids: ["orion"], name: "오리온자리", storyLabel: "겨울 이야기 보기", href: "stories.html?read=winter" },
+    spring: { ids: ["ursa-major"], name: "큰곰자리", storyLabel: "봄 이야기 보기", href: "stories.html?read=spring" },
+    summer: { ids: ["lyra", "aquila"], name: "거문고자리 · 독수리자리", storyLabel: "여름 이야기 보기", href: "stories.html?read=summer" },
+    autumn: { ids: ["andromeda"], name: "안드로메다자리", storyLabel: "가을 이야기 보기", href: "stories.html?read=autumn" }
   };
   const spec = seasons[nowSeason];
   const svg = spec && skySvg(spec.ids, "hero");
   if (!svg) return;
   btn.appendChild(svg);
-  btn.setAttribute("aria-label", spec.name);
+  btn.setAttribute("aria-label", `${spec.name} 모양 보기`);
   btn.hidden = false;
-  noteName.textContent = spec.name;
-  noteLink.href = spec.href;
+  if (noteName) noteName.textContent = spec.name;
+  if (noteLink) {
+    noteLink.href = spec.href;
+    noteLink.textContent = spec.storyLabel || "이 별자리 이야기 보기";
+    noteLink.setAttribute("aria-label", `${spec.name} — ${noteLink.textContent}`);
+  }
   const hint = document.getElementById("heroTap");
   const seenKey = "hero-const-tapped";
   let seen = false;
@@ -126,7 +130,7 @@ function skySvg(ids, kind) {
     const on = !btn.classList.contains("is-on");
     btn.classList.toggle("is-on", on);
     btn.setAttribute("aria-pressed", on ? "true" : "false");
-    note.hidden = !on;
+    if (note) note.hidden = !on;
     if (hint) hint.hidden = true;
     try { localStorage.setItem(seenKey, "1"); } catch (err) { /* 저장 못 해도 막대는 열린다 */ }
   });
@@ -136,7 +140,7 @@ function skySvg(ids, kind) {
   const slot = document.getElementById("nightNews");
   if (!slot || !window.NightNews) return;
   const item = window.NightNews.news(new Date());
-  slot.textContent = item.text;
+  if (item && item.text) slot.textContent = item.text;
 })();
 
 (() => {
@@ -146,32 +150,69 @@ function skySvg(ids, kind) {
   let dismissed = false;
   try { dismissed = localStorage.getItem("install-dismissed") === "1"; } catch (err) { dismissed = false; }
   if (standalone || dismissed) return;
-  const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-  const iosNote = document.getElementById("installIos");
+
+  const ua = navigator.userAgent || "";
+  const ios = /iPhone|iPad|iPod/i.test(ua);
+  const android = /Android/i.test(ua);
+  const noteEl = document.getElementById("installIos");
   const addBtn = document.getElementById("installBtn");
-  if (ios && iosNote) iosNote.hidden = false;
+
+  const setInstallGuide = (hasPrompt) => {
+    if (!noteEl) return;
+    if (ios) {
+      noteEl.textContent = "사파리의 공유 버튼에서 '홈 화면에 추가'를 눌러 주세요.";
+      noteEl.hidden = false;
+    } else if (hasPrompt) {
+      noteEl.textContent = "아래 버튼을 누르면 홈 화면에 바로가기를 만들 수 있어요.";
+      noteEl.hidden = false;
+    } else if (android) {
+      noteEl.textContent = "브라우저 메뉴(⋮)에서 '홈 화면에 추가' 또는 '앱 설치'를 눌러 주세요.";
+      noteEl.hidden = false;
+    } else {
+      noteEl.textContent = "브라우저 주소창이나 메뉴에서 '홈 화면에 추가' 또는 '앱 설치'를 찾아보세요.";
+      noteEl.hidden = false;
+    }
+  };
+
+  setInstallGuide(false);
   card.hidden = false;
+
   document.getElementById("installDismiss")?.addEventListener("click", () => {
     card.hidden = true;
     try { localStorage.setItem("install-dismissed", "1"); } catch (err) { /* 다음에 다시 보여 준다 */ }
   });
+
   let promptEvent = null;
   window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
     promptEvent = event;
     if (addBtn) addBtn.hidden = false;
+    setInstallGuide(true);
   });
+
   addBtn?.addEventListener("click", async () => {
-    if (!promptEvent) return;
+    if (!promptEvent) {
+      setInstallGuide(false);
+      return;
+    }
     promptEvent.prompt();
     await promptEvent.userChoice;
     promptEvent = null;
     addBtn.hidden = true;
+    card.hidden = true;
   });
+
+  window.addEventListener("appinstalled", () => {
+    promptEvent = null;
+    if (addBtn) addBtn.hidden = true;
+    card.hidden = true;
+  });
+
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }
 })();
+
 document.querySelectorAll(`[data-season="${nowSeason}"]`).forEach((el) => {
   el.classList.add("is-now");
   const slot = el.querySelector(".season-card-top, .story-kicker, :scope > .season");
