@@ -210,6 +210,17 @@ button{cursor:pointer}
 @media(min-width:1345px) {
   .hero-art{-webkit-mask-image:linear-gradient(90deg,transparent,#000 140px,#000 calc(100% - 140px),transparent);mask-image:linear-gradient(90deg,transparent,#000 140px,#000 calc(100% - 140px),transparent)}
 }
+
+/* PC·태블릿(641px~): 하단 메뉴를 폰처럼 아이콘 위·글자 아래로 쌓고 판 높이를 키움. 폰(≤640px)은 그대로. */
+@media(min-width:641px) {
+  .explore-nav{padding-block:0}
+  .explore-link{flex-direction:column;justify-content:flex-start;gap:8px;padding:16px 12px 14px;min-height:116px}
+  .explore-icon{width:52px;height:52px}
+  .explore-label{font-size:20px;line-height:1.3}
+  .explore-text{align-items:center;text-align:center}
+  .explore-sub{font-size:14px;line-height:1.35;margin-top:2px}
+  .explore-link .arrow{display:none}
+}
   </style>
 </head>
 
