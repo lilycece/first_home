@@ -18,7 +18,8 @@
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://lilycece.github.io/first_home/images/og-share.jpg">
-  <meta name="theme-color" content="#171020">
+  <meta name="theme-color" content="#252b50">
+  <meta name="color-scheme" content="light dark">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="images/logo-banjjak.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
@@ -32,8 +33,8 @@
   <style>
 /* 오늘밤 별 v2 — 메인 전용. 기존 css/style.css 및 다른 페이지를 변경하지 않습니다. */
 :root {
-  color-scheme: light;
-  --night:#171020; --ink:#30243b; --paper:#faf7ef; --gold:#bca16f;
+  color-scheme: light dark;
+  --night:#252b50; --ink:#30243b; --paper:#faf7ef; --gold:#bca16f;
   --text:#2d2532; --muted:#665e66; --rule:#ded8cf; --light:#f8f3eb;
   --max:1120px;
 }
@@ -61,10 +62,10 @@ button{cursor:pointer}
 .hero-art{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
 .hero-art img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero-art img{object-fit:cover;object-position:center 77%}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(23,16,32,.16) 0%,rgba(23,16,32,.08) 40%,transparent 75%),linear-gradient(0deg,rgba(23,16,32,.04),transparent 28%);pointer-events:none}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(37,43,80,.16) 0%,rgba(37,43,80,.08) 40%,transparent 75%),linear-gradient(0deg,rgba(37,43,80,.04),transparent 28%);pointer-events:none}
 .hero-inner{position:relative;z-index:3;min-height:inherit;display:flex;align-items:center;padding-block:58px 76px}
 .hero-copy{position:relative;z-index:2;width:min(560px,60%);padding-block:8px}
-.hero h1{font-size:clamp(34px,4.1vw,51px);line-height:1.25;letter-spacing:-.045em;font-weight:650;margin:0;word-break:keep-all;text-wrap:balance;text-shadow:0 2px 14px rgba(17,10,22,.36)}
+.hero h1{font-size:clamp(34px,4.1vw,51px);line-height:1.25;letter-spacing:-.045em;font-weight:650;margin:0;word-break:keep-all;text-wrap:balance;text-shadow:0 2px 14px rgba(14,18,44,.36)}
 .hero h1 span{display:block}
 .hero-actions{display:flex;align-items:center;gap:24px;margin-top:32px;flex-wrap:wrap}
 .primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:45px;padding:10px 18px;font-size:16px;font-weight:650;line-height:1.3;white-space:nowrap;border-radius:5px}
@@ -107,7 +108,7 @@ button{cursor:pointer}
 .explore-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--night);border-radius:16px;overflow:hidden;padding:6px 0}
 .explore-link{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--paper);padding:12px 15px;min-height:74px;min-width:0}
 .explore-link+.explore-link{border-left:1px solid rgba(250,247,239,.14)}
-.explore-link:hover{background:#241a30}
+.explore-link:hover{background:#313868}
 .explore-link:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
 .explore-link .arrow{color:var(--gold)}
 .explore-icon{width:44px;height:44px;flex:none}
@@ -150,12 +151,12 @@ button{cursor:pointer}
   /* 휴대폰: 그림 아래에 어두운 띠를 두고 소식·날짜 글자를 거기에 놓아 가족 그림과 겹치지 않게 한다 */
   .hero{min-height:calc(clamp(418px,112vw,540px) + 62px)}
   .hero-art{bottom:62px;height:auto}
-  .hero-art::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 88%,#171020 100%);pointer-events:none}
+  .hero-art::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 88%,#252b50 100%);pointer-events:none}
   .hero-foot{bottom:12px;gap:1px}
   .hero-news{font-size:13px;line-height:1.45}
   .hero-meta{font-size:12px}
   .hero-art img{object-position:73% 65%}
-  .hero::before{background:linear-gradient(180deg,rgba(23,16,32,.15) 0%,rgba(23,16,32,.05) 36%,transparent 65%,rgba(23,16,32,.04) 100%)}
+  .hero::before{background:linear-gradient(180deg,rgba(37,43,80,.15) 0%,rgba(37,43,80,.05) 36%,transparent 65%,rgba(37,43,80,.04) 100%)}
   .constellation-art{left:auto;right:calc(16px + (100% - 32px)*.05);top:11%;width:104px;height:150px}
   .library-section{padding-block:34px 32px}
   .section-head{margin-bottom:16px}
