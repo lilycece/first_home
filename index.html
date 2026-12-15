@@ -199,6 +199,17 @@ button{cursor:pointer}
 .hero-glimmers[data-paused="true"] .hero-glimmer{animation-play-state:paused}
 @media(max-width:640px){.hero-glimmer:nth-child(3n){display:none}}
 @media(prefers-reduced-motion:reduce){.hero-glimmer{animation:none;opacity:.42;transform:none}}
+
+/* PC(861px~): 큰 화면에서 사진이 화면 폭만큼 늘어나 확대·잘리고 오리온이 같이 커지던 문제를 막음.
+   사진과 별빛은 1280px 폭 안에 두고(가운데 정렬), 오리온은 사진 기준으로 크기·위치를 고정. */
+@media(min-width:861px) {
+  .hero-art,.hero-glimmers{left:0;right:0;width:min(100%,1280px);margin-inline:auto}
+  .constellation-art{left:min(83%,calc(50% + 418px));width:min(12%,150px);height:auto}
+  .constellation-art svg{height:auto}
+}
+@media(min-width:1345px) {
+  .hero-art{-webkit-mask-image:linear-gradient(90deg,transparent,#000 140px,#000 calc(100% - 140px),transparent);mask-image:linear-gradient(90deg,transparent,#000 140px,#000 calc(100% - 140px),transparent)}
+}
   </style>
 </head>
 
