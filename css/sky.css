@@ -1,5 +1,6 @@
 /* 폰으로 하늘 보기. 색은 사이트 변수(--star, --accent, --text)를 그대로 쓴다. */
 body.sky-page {
+  --sky-under: calc(122px + env(safe-area-inset-top));
   height: 100dvh;
   min-height: 100dvh;
   display: flex;
@@ -36,7 +37,7 @@ body.sky-page .footer-bottom {
 }
 .sky-banner {
   position: absolute;
-  top: 60px;
+  top: var(--sky-under);
   left: 12px;
   right: 12px;
   z-index: 2;
@@ -65,6 +66,30 @@ body.sky-page .footer-bottom {
   background: rgba(23, 16, 32, .68);
   border: 1px solid rgba(70, 52, 92, .85);
   backdrop-filter: blur(8px);
+}
+/* 지금 보는 방향 글자(위)와 나침반 띠(아래, 캔버스에 그림). 띠 위치는 sky-view.js의 BAND_DY·BAND_H와 맞춘다. */
+.sky-heading {
+  position: absolute;
+  top: calc(62px + env(safe-area-inset-top));
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: 52px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  pointer-events: none;
+}
+.sky-heading span {
+  display: inline-block;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgba(23, 16, 32, .62);
+  color: #FAF7EF;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 24px;
+  white-space: nowrap;
 }
 .sky-short { display: none; }
 .sky-tools button {
@@ -127,7 +152,7 @@ body.sky-page .footer-bottom {
 }
 .sky-guide {
   position: absolute;
-  top: 60px;
+  top: var(--sky-under);
   left: 12px;
   right: 12px;
   bottom: auto;
@@ -203,13 +228,13 @@ body.sky-page .footer-bottom {
 }
 .sky-places button[aria-pressed="true"] { border-color: var(--star); color: var(--star); }
 .sky-find {
-  top: 62px;
+  top: var(--sky-under);
   z-index: 2;
   color: var(--star);
   font-size: 1.05rem;
   font-weight: 800;
 }
-.sky-banner:not([hidden]) ~ .sky-find { top: 118px; }
+.sky-banner:not([hidden]) ~ .sky-find { top: calc(var(--sky-under) + 56px); }
 .sky-stage aside.sky-card {
   position: absolute;
   top: auto;
@@ -228,7 +253,7 @@ body.sky-page .footer-bottom {
 }
 .sky-note {
   position: absolute;
-  top: 62px;
+  top: var(--sky-under);
   left: 12px;
   right: 12px;
   z-index: 3;
@@ -265,7 +290,6 @@ body.sky-page .footer-bottom {
 @media (max-width: 640px) {
   .sky-long { display: none; }
   .sky-short { display: inline; }
-  .sky-find { top: 58px; }
   .sky-tools { gap: 2px; padding: 3px; }
   .sky-tools button { padding: 0 9px; min-height: 44px; }
   .sky-help { width: 44px; min-width: 44px; }

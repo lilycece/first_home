@@ -1,5 +1,100 @@
 // 폰으로 하늘 보기 화면. 계산은 js/sky-math.js.
 (function () {
+  // ---- 폰 센서 → 뒷면(카메라) 방향 계산과 떨림 필터 (하늘 보기 안정화) ----
+  const SkyOrient = (function () {
+    const D = Math.PI / 180;
+    const norm360 = (x) => ((x % 360) + 360) % 360;
+    const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+
+    // W3C 표준: R = Rz(alpha) · Rx(beta) · Ry(gamma). 폰 좌표 → 땅 좌표(x 동, y 북, z 위).
+    function rotation(alpha, beta, gamma) {
+      const a = alpha * D, b = beta * D, g = gamma * D;
+      const ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b), cg = Math.cos(g), sg = Math.sin(g);
+      return [
+        [ca * cg - sa * sb * sg, -sa * cb, ca * sg + sa * sb * cg],
+        [sa * cg + ca * sb * sg, ca * cb, sa * sg - ca * sb * cg],
+        [-cb * sg, sb, cb * cg]
+      ];
+    }
+    const mul = (R, v) => ({
+      x: R[0][0] * v[0] + R[0][1] * v[1] + R[0][2] * v[2],
+      y: R[1][0] * v[0] + R[1][1] * v[1] + R[1][2] * v[2],
+      z: R[2][0] * v[0] + R[2][1] * v[1] + R[2][2] * v[2]
+    });
+
+    // 화면 위쪽이 폰 몸체의 어느 축인지. 센서 값은 세로로 든 기준이라, 화면이 돌면 보정한다.
+    function screenUp(angle) {
+      const a = ((Math.round(angle / 90) * 90) % 360 + 360) % 360;
+      if (a === 90) return [1, 0, 0];
+      if (a === 180) return [0, -1, 0];
+      if (a === 270) return [-1, 0, 0];
+      return [0, 1, 0];
+    }
+
+    // back: 뒷면(카메라)이 향한 방향, top: 화면 위쪽이 향한 방향. 둘 다 길이 1인 땅 좌표 벡터.
+    function vectors(alpha, beta, gamma, screenAngle) {
+      const R = rotation(alpha, beta, gamma);
+      return { back: mul(R, [0, 0, -1]), top: mul(R, screenUp(screenAngle || 0)) };
+    }
+
+    // 벡터 → 방위·높이. 하늘 꼭대기(또는 땅 바닥)를 볼 때는 뒷면 방향의 좌우가 불안정해서
+    // 화면 위쪽이 가리키는 쪽으로 방위를 잡는다.
+    function azAlt(back, top) {
+      const alt = Math.asin(clamp(back.z, -1, 1)) / D;
+      const hz = Math.hypot(back.x, back.y);
+      let az;
+      if (hz > 0.25) az = Math.atan2(back.x, back.y) / D;
+      else {
+        const s = back.z > 0 ? -1 : 1;
+        az = Math.atan2(s * top.x, s * top.y) / D;
+      }
+      return { az: norm360(az), alt };
+    }
+
+    const dot = (a, b) => a.x * b.x + a.y * b.y + a.z * b.z;
+    const angleBetween = (a, b) => Math.acos(clamp(dot(a, b), -1, 1)) / D;
+    const unit = (v) => { const l = Math.hypot(v.x, v.y, v.z) || 1; return { x: v.x / l, y: v.y / l, z: v.z / l }; };
+    const mix = (a, b, k) => unit({ x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, z: a.z + (b.z - a.z) * k });
+
+    // 떨림 줄이기: ① 벡터를 부드럽게 따라가기(작은 움직임은 느리게, 큰 회전은 빠르게)
+    // ② 1도 이내의 떨림은 아예 무시(데드밴드). 각도(0/360)가 아니라 벡터에 적용해서 경계에서 튀지 않는다.
+    function createFilter(opt) {
+      const o = Object.assign({ tauSlow: 0.12, tauFast: 0.02, fastFrom: 5, fastTo: 20, deadband: 1.0 }, opt || {});
+      let sB = null, sT = null, dB = null, dT = null, last = 0;
+      function dead(disp, target) {
+        const ang = angleBetween(disp, target);
+        if (ang <= o.deadband) return disp;
+        return mix(disp, target, 1 - o.deadband / ang);
+      }
+      return {
+        reset() { sB = sT = dB = dT = null; },
+        ready() { return !!sB; },
+        update(back, top, tSec) {
+          if (!sB) { sB = dB = back; sT = dT = top; last = tSec; return azAlt(dB, dT); }
+          const dt = clamp(tSec - last, 0.001, 0.1);
+          last = tSec;
+          const ang = angleBetween(sB, back);
+          const f = clamp((ang - o.fastFrom) / (o.fastTo - o.fastFrom), 0, 1);
+          const tau = o.tauSlow + (o.tauFast - o.tauSlow) * f;
+          const k = 1 - Math.exp(-dt / tau);
+          sB = mix(sB, back, k);
+          sT = mix(sT, top, k);
+          dB = dead(dB, sB);
+          dT = dead(dT, sT);
+          return azAlt(dB, dT);
+        }
+      };
+    }
+
+    const NAMES8 = ["북", "북동", "동", "남동", "남", "남서", "서", "북서"];
+  const dirName8 = (az) => NAMES8[Math.round(norm360(az) / 45) % 8];
+  const NAMES16 = ["북", "북북동", "북동", "동북동", "동", "동남동", "남동", "남남동", "남", "남남서", "남서", "서남서", "서", "서북서", "북서", "북북서"];
+    const dirName = (az) => NAMES16[Math.round(norm360(az) / 22.5) % 16];
+
+    return { rotation, vectors, azAlt, createFilter, angleBetween, dirName, dirName8, norm360, screenUp };
+  })();
+
+  const SO = SkyOrient;
   const M = window.SkyMath;
   if (!M) return;
   const params = new URLSearchParams(location.search);
@@ -16,6 +111,8 @@
   const guide = document.getElementById("skyGuide");
   const compassHint = document.getElementById("skyCompassHint");
   const stage = document.getElementById("skyStage");
+  const headingEl = document.getElementById("skyHeading");
+  const headText = document.getElementById("skyHeadText");
   if (!canvas || !stage) return;
 
   const CITIES = [
@@ -42,8 +139,12 @@
   let sensorOn = false;
   let sensorTimer = null;
   let sensorListening = false;
-  let smoothAz = null;
-  let smoothAlt = null;
+  // 센서 줄기는 하나만 쓴다: "abs"(진짜 나침반) | "devabs"(absolute 표시가 있는 deviceorientation) | "ios"
+  let streamMode = null;
+  let absWait = true;
+  let iosOfs = null;
+  const stopTimers = [];
+  const filter = SO.createFilter();
   const view = {
     az: Number.isFinite(azQ) ? azQ : 180,
     alt: Number.isFinite(altQ) ? altQ : 40
@@ -333,7 +434,7 @@
 
   function uiZones() {
     const base = stage.getBoundingClientRect();
-    return [...stage.querySelectorAll(".sky-tools, .sky-status, .sky-hint, .sky-note, .sky-banner, .sky-find, .sky-card, .sky-guide, .sky-places")]
+    return [...stage.querySelectorAll(".sky-tools, .sky-heading, .sky-status, .sky-hint, .sky-note, .sky-banner, .sky-find, .sky-card, .sky-guide, .sky-places")]
       .filter((el) => !el.hidden && el.getClientRects().length)
       .map((el) => {
         const r = el.getBoundingClientRect();
@@ -385,6 +486,72 @@
       ctx.fillStyle = item.fill;
       ctx.fillText(item.text, x, y);
     });
+  }
+
+  // 위쪽 나침반 띠: 북·동·남·서와 사이 방향. 하늘 높이와 상관없이 늘 같은 자리에 있다.
+  const BAND_DY = 28;
+  const BAND_H = 24;
+  const BAND_SPAN = 140;
+  const CARDINAL = { 0: "북", 90: "동", 180: "남", 270: "서" };
+  const MIDDLE = { 45: "북동", 135: "남동", 225: "남서", 315: "북서" };
+  const BAND_FONT = "Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif";
+
+  function drawCompass(w) {
+    if (!headingEl) return;
+    const top = headingEl.offsetTop + BAND_DY;
+    const bw = Math.min(w - 24, 520);
+    const x0 = (w - bw) / 2;
+    const pxPerDeg = bw / BAND_SPAN;
+    ctx.save();
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = "rgba(23, 16, 32, .62)";
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(x0, top, bw, BAND_H, 8);
+    else ctx.rect(x0, top, bw, BAND_H);
+    ctx.fill();
+    ctx.clip();
+    ctx.textAlign = "center";
+    ctx.textBaseline = "alphabetic";
+    const first = Math.floor((view.az - BAND_SPAN / 2) / 15) * 15;
+    for (let a = first; a <= view.az + BAND_SPAN / 2 + 15; a += 15) {
+      const deg = M.norm360(a);
+      const x = w / 2 + (a - view.az) * pxPerDeg;
+      // 글자는 띠 안에 통째로 들어올 때만 그린다(반쯤 잘린 글자는 그리지 않는다). 눈금은 가장자리까지 그린다.
+      const fits = (text) => {
+        const half = ctx.measureText(text).width / 2 + 3;
+        return x - half >= x0 && x + half <= x0 + bw;
+      };
+      if (CARDINAL[deg]) {
+        ctx.font = "800 17px " + BAND_FONT;
+        ctx.fillStyle = deg === 0 ? "#BCA16F" : "#FAF7EF";
+        if (fits(CARDINAL[deg])) ctx.fillText(CARDINAL[deg], x, top + 18);
+      } else if (MIDDLE[deg]) {
+        ctx.font = "700 12px " + BAND_FONT;
+        ctx.fillStyle = "#cfc4d6";
+        if (fits(MIDDLE[deg])) ctx.fillText(MIDDLE[deg], x, top + 16);
+      } else {
+        ctx.fillStyle = "rgba(250, 247, 239, .55)";
+        ctx.fillRect(Math.round(x) - 0.5, top + BAND_H - 6, 1, 6);
+      }
+    }
+    ctx.restore();
+    // 지금 보는 곳(가운데) 표시
+    ctx.fillStyle = "#BCA16F";
+    ctx.beginPath();
+    ctx.moveTo(w / 2, top + BAND_H + 1);
+    ctx.lineTo(w / 2 - 5, top + BAND_H + 8);
+    ctx.lineTo(w / 2 + 5, top + BAND_H + 8);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function updateHeading() {
+    if (!headText) return;
+    const az = Math.round(M.norm360(view.az)) % 360;
+    const alt = Math.round(view.alt);
+    const altText = alt < 0 ? `땅 아래 ${-alt}°` : `높이 ${alt}°`;
+    const text = `${SO.dirName8(view.az)} ${az}° · ${altText}`;
+    if (headText.textContent !== text) headText.textContent = text;
   }
 
   function render() {
@@ -472,6 +639,8 @@
     frameLabels = null;
     drawBody(sky.sun, "해", "#ffd9a0", 11);
     drawBody(sky.moon, "달", "#f4f1ff", 8);
+    drawCompass(w);
+    updateHeading();
 
     const day = sky.sun.alt > -6;
     const focus = target || nearestConstellation(sky, w, h);
@@ -566,43 +735,86 @@
     markDirty();
   }
 
+  function screenAngle() {
+    if (window.screen && screen.orientation && typeof screen.orientation.angle === "number") return screen.orientation.angle;
+    return typeof window.orientation === "number" ? window.orientation : 0;
+  }
+
   function stopSensors() {
     if (sensorListening) {
-      window.removeEventListener("deviceorientationabsolute", onOrient, true);
-      window.removeEventListener("deviceorientation", onOrient, true);
+      window.removeEventListener("deviceorientationabsolute", onAbs, true);
+      window.removeEventListener("deviceorientation", onDev, true);
       sensorListening = false;
     }
+    stopTimers.splice(0).forEach(clearTimeout);
     if (sensorTimer) {
       clearTimeout(sensorTimer);
       sensorTimer = null;
     }
+    streamMode = null;
+    iosOfs = null;
+    filter.reset();
     sensorOn = false;
     syncToolStates();
     markDirty();
   }
 
-  function onOrient(e) {
-    let heading = null;
-    if (typeof e.webkitCompassHeading === "number" && !Number.isNaN(e.webkitCompassHeading)) {
-      heading = e.webkitCompassHeading;
-    } else if (typeof e.alpha === "number" && !Number.isNaN(e.alpha)) {
-      heading = (360 - e.alpha) % 360;
-    }
-    if (heading == null || typeof e.beta !== "number" || Number.isNaN(e.beta)) return;
-    const alt = Math.max(-5, Math.min(88, 90 - e.beta));
-    const k = reduce ? 1 : 0.18;
-    if (smoothAz == null) { smoothAz = heading; smoothAlt = alt; }
-    else {
-      smoothAz = smoothAngle(smoothAz, heading, k);
-      smoothAlt = smoothAlt + (alt - smoothAlt) * k;
-    }
-    view.az = smoothAz;
-    view.alt = smoothAlt;
+  const isNum = (x) => typeof x === "number" && !Number.isNaN(x);
+
+  // 폰 뒷면이 향한 방향(전체 alpha·beta·gamma 회전 + 화면 회전 보정) → 떨림 필터 → 화면 방향
+  function handleSample(alpha, beta, gamma) {
+    const v = SO.vectors(alpha, beta, gamma, screenAngle());
+    const r = filter.update(v.back, v.top, performance.now() / 1000);
+    view.az = r.az;
+    view.alt = Math.max(-10, Math.min(89.5, r.alt));
     sensorOn = true;
     syncToolStates();
     if (sensorNote) sensorNote.hidden = true;
     if (sensorTimer) { clearTimeout(sensorTimer); sensorTimer = null; }
     markDirty();
+  }
+
+  function onAbs(e) {
+    if (streamMode && streamMode !== "abs") return;
+    if (!isNum(e.alpha) || !isNum(e.beta) || !isNum(e.gamma)) return;
+    streamMode = "abs";
+    handleSample(e.alpha, e.beta, e.gamma);
+  }
+
+  function onDev(e) {
+    if (streamMode === "abs") return;
+    if (!isNum(e.beta) || !isNum(e.gamma)) return;
+    const ios = isNum(e.webkitCompassHeading);
+    if (!streamMode) {
+      if (ios) streamMode = "ios";
+      else if (e.absolute === true && !absWait) streamMode = "devabs";
+      else return;
+    }
+    if (streamMode === "devabs" && (e.absolute !== true || !isNum(e.alpha))) return;
+    if (streamMode === "ios" && !ios) return;
+    let alpha = e.alpha;
+    if (streamMode === "ios") {
+      // iOS의 alpha는 시작 방향 기준이라 나침반 값(webkitCompassHeading)으로 북쪽 기준을 맞춘다.
+      const a0 = isNum(alpha) ? alpha : 0;
+      const target = M.norm360(360 - e.webkitCompassHeading - a0);
+      const usable = Math.abs(e.beta) < 20 || (e.beta > 60 && e.beta < 120);
+      if (iosOfs == null) iosOfs = target;
+      else if (usable) iosOfs = M.norm360(iosOfs + (((target - iosOfs + 540) % 360) - 180) * 0.05);
+      alpha = M.norm360(a0 + iosOfs);
+    }
+    handleSample(alpha, e.beta, e.gamma);
+  }
+
+  function startListening() {
+    if (sensorListening) return;
+    streamMode = null;
+    absWait = true;
+    filter.reset();
+    window.addEventListener("deviceorientationabsolute", onAbs, true);
+    window.addEventListener("deviceorientation", onDev, true);
+    sensorListening = true;
+    // 1초 안에 진짜 나침반 신호가 없을 때만 다음 후보로 넘어간다.
+    stopTimers.push(setTimeout(() => { absWait = false; }, 1000));
   }
 
   function showNote(text) {
@@ -650,11 +862,7 @@
       syncToolStates();
       return;
     }
-    if (!sensorListening) {
-      window.addEventListener("deviceorientationabsolute", onOrient, true);
-      window.addEventListener("deviceorientation", onOrient, true);
-      sensorListening = true;
-    }
+    startListening();
     if (fromTap) armSensorWatch();
   }
 
