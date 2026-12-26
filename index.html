@@ -222,6 +222,41 @@ button{cursor:pointer}
   .explore-sub{font-size:14px;line-height:1.35;margin-top:2px}
   .explore-link .arrow{display:none}
 }
+
+/* ---------- 첫 화면 A안: 오늘의 별 하나 ---------- */
+.hero-sub{margin:14px 0 0;font-size:17px;color:#e7dfeb;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.hero-actions{margin-top:26px}
+.primary{min-height:52px;padding-inline:28px;font-size:17px;border-radius:12px}
+.book-art img{filter:saturate(1.25) contrast(1.1)}
+@media(min-width:1345px){
+  .hero-art{-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+}
+@media(max-width:640px){
+  .hero{min-height:max(600px,calc(100svh - 150px))}
+  .hero-inner{flex-direction:column;align-items:stretch;justify-content:flex-start;padding-block:0 66px}
+  .hero-copy{max-width:none;flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:196px}
+  .hero h1{font-size:clamp(30px,8.4vw,40px);line-height:1.28}
+  .hero-sub{font-size:15px;margin-top:8px}
+  .hero-actions{margin-top:auto;width:100%;flex-direction:column;gap:2px}
+  .primary{width:100%;font-size:17px;min-height:54px}
+  .secondary{font-size:15px}
+  .hero-art{top:270px;bottom:150px;height:auto;-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%,#000 80%,transparent);mask-image:linear-gradient(180deg,transparent,#000 30%,#000 80%,transparent)}
+  .hero-art img{object-position:74% 80%}
+  .hero-art::after{display:none}
+  .hero-foot{text-align:center}
+  .constellation-art,.hero .constellation-art{left:50%;right:auto;top:16px;width:150px;height:166px;grid-template:minmax(0,1fr)/minmax(0,1fr);transform:translateX(-50%)}
+  .hero .constellation-art svg{width:100%;height:100%;min-height:0}
+}
+@media(max-width:640px) and (max-height:700px){
+  .hero{min-height:470px}
+  .hero-inner{padding-bottom:58px}
+  .hero-copy{padding-top:126px}
+  .hero h1{font-size:28px}
+  .hero-sub{display:none}
+  .constellation-art,.hero .constellation-art{top:10px;height:104px;width:110px}
+  .hero-art{top:190px;bottom:120px}
+  .primary{min-height:46px}
+}
   </style>
 </head>
 
@@ -265,9 +300,10 @@ button{cursor:pointer}
       <div class="hero-inner wrap">
         <div class="hero-copy">
           <h1 id="heroTitle"><span id="heroLead">고개만 들면,</span><span id="heroLast">별 이야기</span></h1>
+          <p class="hero-sub">이야기를 읽고, 밤하늘에서 찾아봐요.</p>
           <div class="hero-actions">
-            <a class="primary" id="heroStory" href="stories.html">그림책 읽기</a>
-            <a class="secondary" id="heroSky" href="sky.html">하늘에서 찾기 <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a>
+            <a class="primary" id="heroStory" href="stories.html">이야기 읽고 찾기</a>
+            <a class="secondary" id="heroOther" href="#covers">다른 계절 보기</a>
           </div>
         </div>
         <div class="hero-foot"><p class="hero-news" id="heroNews" hidden></p><p class="hero-meta" id="heroMeta">계절별 별자리</p></div>
@@ -311,7 +347,7 @@ button{cursor:pointer}
       <nav class="explore-nav" aria-label="별자리 체험 메뉴">
         <a class="explore-link" href="sky.html"><svg class="explore-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(-30 20 15)"><rect x="9" y="10" width="21" height="9" rx="1.8"/><path d="M30 9h4v11h-4M9 12H5v5h4M26 10v9"/></g><path d="M19.5 21v5M19.5 26 10.5 36M19.5 26 28.5 36M19.5 26v10"/><circle cx="19.5" cy="25" r="1.4" fill="#BCA16F"/></svg><span class="explore-label">하늘 보기</span><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a>
         <a class="explore-link" href="play.html"><svg class="explore-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 28 9-17 11 12 8-15M15 11l-8-3"/><g fill="#BCA16F"><circle cx="6" cy="28" r="2.3"/><circle cx="15" cy="11" r="2.3"/><circle cx="26" cy="23" r="2.3"/><circle cx="34" cy="8" r="2.3"/><circle cx="7" cy="8" r="2.3"/></g></svg><span class="explore-text"><span class="explore-label">별자리 놀이터</span><span class="explore-sub">따라 그리기 · 퀴즈</span></span><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a>
-        <a class="explore-link" href="constellation-3d.html"><svg class="explore-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="20" r="15.5"/><ellipse cx="20" cy="20" rx="7.1" ry="15.5"/><path d="M4.5 20h31M12 7.1c4 3.1 12 3.1 16 0M12 32.9c4-3.1 12-3.1 16 0M12.5 23.5l6-8.5 7.5 4.5 3-7"/><g fill="#BCA16F"><circle cx="12.5" cy="23.5" r="1.6"/><circle cx="18.5" cy="15" r="1.6"/><circle cx="26" cy="19.5" r="1.6"/><circle cx="29" cy="12.5" r="1.6"/></g></svg><span class="explore-label">3D 별자리</span><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a>
+        <a class="explore-link" href="constellation-3d.html"><svg class="explore-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="20" r="15.5"/><ellipse cx="20" cy="20" rx="7.1" ry="15.5"/><path d="M4.5 20h31M12 7.1c4 3.1 12 3.1 16 0M12 32.9c4-3.1 12-3.1 16 0M12.5 23.5l6-8.5 7.5 4.5 3-7"/><g fill="#BCA16F"><circle cx="12.5" cy="23.5" r="1.6"/><circle cx="18.5" cy="15" r="1.6"/><circle cx="26" cy="19.5" r="1.6"/><circle cx="29" cy="12.5" r="1.6"/></g></svg><span class="explore-label">3D 보기</span><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a>
       </nav>
     </section>
   </main>
@@ -412,21 +448,20 @@ button{cursor:pointer}
   function initHero() {
     const {spec,observed,date}=chooseRecommendation(new Date(),window.SKY_DATA,window.SkyMath);
     const headline=document.getElementById("heroLead"),last=document.getElementById("heroLast");
-    const story=document.getElementById("heroStory"),sky=document.getElementById("heroSky");
+    const story=document.getElementById("heroStory");
     const meta=document.getElementById("heroMeta"),art=document.getElementById("heroConst");
     headline.textContent=(observed?"오늘 밤, ":"이번 계절, ")+spec.object;
     last.textContent=observed?"찾아볼까요?":"만나볼까요?";
     story.href="stories.html?read="+encodeURIComponent(spec.read);
-    story.setAttribute("aria-label",spec.name+" 그림책 읽기");
-    sky.href="sky.html?find="+encodeURIComponent(spec.id);
-    sky.setAttribute("aria-label",spec.name+" 하늘에서 찾기");
+    story.setAttribute("aria-label",spec.name+" 이야기 읽고 찾기");
+    const skyHref="sky.html?find="+encodeURIComponent(spec.id);
     meta.textContent=date.month+"월 "+date.day+"일 · "+(observed?"서울 · 밤 9시 기준":"계절 추천");
     if(observed)meta.title="서울 밤 9시 별의 천구 위치 기준이며, 구름이나 광공해에 따라 실제 관찰 여부는 달라질 수 있습니다.";
     // 오늘 밤 소식: 박스 없이 날짜 줄 위에 한 줄 글자만 표시.
     const news=document.getElementById("heroNews");
     try{const item=window.NightNews&&window.NightNews.news(new Date());if(news&&item&&item.text){news.textContent=item.text;news.hidden=false;}}catch(err){}
     const svg=constellationSVG(spec,window.SKY_DATA);
-    if(svg){art.replaceChildren(svg);art.href=sky.href;art.setAttribute("aria-label",spec.name+" 하늘에서 찾기");art.hidden=false;drawConstellation(art,svg);}
+    if(svg){art.replaceChildren(svg);art.href=skyHref;art.setAttribute("aria-label",spec.name+" 하늘에서 찾기");art.hidden=false;drawConstellation(art,svg);}
   }
   // 처음 한 번만: 별이 하나씩 켜지고 선이 이어짐(약 3초). 끝나면 원래 그림과 똑같은 상태로 멈춤.
   // JS가 실패하거나 움직임 줄이기 설정이면 처음부터 완성된 그림 그대로 둡니다.
@@ -526,7 +561,7 @@ button{cursor:pointer}
     let prompt=null;
     // 기존 설치 안내는 모바일에서 필요한 때에만 보이도록 조용하게 유지.
     if(ios||android){note.textContent=ios?"공유 메뉴에서 ‘홈 화면에 추가’를 선택하세요.":"브라우저 메뉴에서 ‘홈 화면에 추가’를 선택하세요.";card.hidden=false;}
-    window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();prompt=e;add.hidden=false;note.textContent="앱처럼 열 수 있습니다.";card.hidden=false;});
+    window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();prompt=e;add.hidden=false;note.textContent="버튼을 누르면 바로 추가돼요.";card.hidden=false;});
     add.addEventListener("click",async()=>{if(!prompt)return;try{await prompt.prompt();await prompt.userChoice;}finally{prompt=null;add.hidden=true;card.hidden=true;}});
     dismiss.addEventListener("click",()=>{card.hidden=true;try{localStorage.setItem("install-dismissed","1");}catch(e){}});
     window.addEventListener("appinstalled",()=>{prompt=null;card.hidden=true;});

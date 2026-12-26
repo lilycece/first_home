@@ -12,6 +12,7 @@
       <article class="book-page">
         <button type="button" class="book-nav prev" aria-label="이전 쪽"><span aria-hidden="true">‹</span></button>
         <div class="book-art"></div>
+        <div class="book-stars" hidden></div>
         <button type="button" class="book-nav next" aria-label="다음 쪽"><span aria-hidden="true">›</span></button>
         <div class="book-copy"></div>
         <div class="book-bar">
@@ -19,6 +20,7 @@
           <p class="book-count" aria-live="polite"></p>
         </div>
         <div class="book-end" hidden>
+          <button type="button" class="book-replay"></button>
           <a class="btn" id="bookFind">오늘 밤 하늘에서 찾아봐요</a>
           <button type="button" class="book-share" id="bookShare">공유하기</button>
         </div>
@@ -86,8 +88,59 @@
     img.src = src;
   };
 
+  // 마지막 장: 그림이 밤하늘로 바뀌며 별이 하나씩 켜지고 선이 이어진다.
+  const sky = root.querySelector(".book-stars");
+  const replay = root.querySelector(".book-replay");
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  let skyTimer = 0;
+
+  const drawStars = (shape) => {
+    const step = 0.3;
+    const after = shape.stars.length * step;
+    const xs = shape.stars.map((s) => s[0]);
+    const ys = shape.stars.map((s) => s[1]);
+    const x0 = Math.min(...xs) - 8;
+    const y0 = Math.min(...ys) - 8;
+    const box = `${x0} ${y0} ${Math.max(...xs) - x0 + 8} ${Math.max(...ys) - y0 + 8}`;
+    const lines = shape.lines.map(([a, b], n) => {
+      const [x1, y1] = shape.stars[a];
+      const [x2, y2] = shape.stars[b];
+      return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" pathLength="1" style="animation-delay:${after + n * step}s"/>`;
+    }).join("");
+    const stars = shape.stars.map(([x, y, r, color], n) =>
+      `<circle class="${color || ""}" cx="${x}" cy="${y}" r="${r}" style="animation-delay:${n * step}s"/>`).join("");
+    const guides = (shape.guides || []).map(([a, b]) => {
+      const [x1, y1] = shape.stars[a];
+      const [x2, y2] = shape.stars[b];
+      return `<line class="guide" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="animation-delay:${after + shape.lines.length * step}s"/>`;
+    }).join("");
+    const name = document.createElement("p");
+    name.textContent = shape.name;
+    sky.innerHTML = `<svg viewBox="${box}" role="img" aria-label="${shape.name} 별 잇기">${lines}${guides}${stars}</svg>`;
+    sky.append(name);
+  };
+
+  const showSky = (on) => {
+    clearTimeout(skyTimer);
+    const shape = story && window.CONSTELLATIONS?.[story.find];
+    sky.hidden = !(on && shape);
+    art.classList.toggle("is-under", !sky.hidden);
+    if (!sky.hidden) drawStars(shape);
+    replay.hidden = !shape;
+    replay.textContent = sky.hidden ? "별 이어보기" : "그림 보기";
+  };
+  replay.addEventListener("click", () => showSky(sky.hidden));
+
+  const turnPage = (dir) => {
+    if (!dir || still.matches) return;
+    [art, copy].forEach((el) => el.animate(
+      [{ opacity: 0, transform: `translateX(${dir * 36}px)` }, { opacity: 1, transform: "none" }],
+      { duration: 320, easing: "ease-out" }));
+  };
+
   const show = (i) => {
     if (!story) return;
+    const before = index;
     index = Math.max(0, Math.min(story.pages.length - 1, i));
     const page = story.pages[index];
     const ticket = ++turn;
@@ -115,6 +168,10 @@
     }));
     const last = index === story.pages.length - 1;
     end.hidden = !last;
+    showSky(false);
+    replay.hidden = !last;
+    turnPage(Math.sign(index - before));
+    if (last) skyTimer = setTimeout(() => showSky(true), 1600);
     prev.hidden = index === 0;
     next.hidden = last;
     count.textContent = `${index + 1} / ${story.pages.length}`;
@@ -144,12 +201,14 @@
     }));
     src.pages.forEach((p) => { if (p.image) preload(p.image); });
     root.hidden = false;
+    index = 0;
     document.body.classList.add("book-open");
     show(0);
     if (push) history.pushState({ read: id }, "", `stories.html?read=${encodeURIComponent(id)}`);
   };
 
   const close = (fromPop) => {
+    clearTimeout(skyTimer);
     root.hidden = true;
     story = null;
     document.body.classList.remove("book-open");
