@@ -1219,3 +1219,39 @@ body.theme-light .qg-result .btn.ghost { color: var(--text); border-color: var(-
 /* ---------- 어두운 쪽(하늘 보기·3D): 남색 대신 검보라 ---------- */
 body.sky-page, body:has(.space3d) { background: #171020; }
 
+
+/* ---------- 그림책: 별 잇기 ---------- */
+.book-stars { grid-area: art; z-index: 1; align-self: stretch; min-height: 0; aspect-ratio: 4 / 3; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 12px; border-radius: 16px; background: #1d1838; animation: fade-in .5s both; }
+.book-stars svg { flex: 1; min-height: 0; width: 100%; height: 0; }
+.book-stars p { margin: 0; color: #f7e6ba; font-size: 1rem; }
+.book-stars line { stroke: #dec79d; stroke-width: .6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: line-draw .5s ease forwards; }
+.book-stars circle { fill: #fff5d6; opacity: 0; transform-box: fill-box; transform-origin: center; animation: star-on .5s ease forwards; }
+.book-stars circle.red, .book-stars circle.orange { fill: #ffb08a; }
+.book-stars circle.blue { fill: #b9d4ff; }
+#storybook .book-art.is-under { visibility: hidden; }
+.book-replay { border: 0; background: none; min-height: 44px; color: var(--muted); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+@keyframes star-on { 0% { opacity: 0; transform: scale(.2); } 60% { opacity: 1; transform: scale(1.7); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .book-stars, .book-stars line, .book-stars circle { animation: none; opacity: 1; stroke-dashoffset: 0; }
+}
+/* ---------- 그림책: 휴대폰 레이아웃 ---------- */
+@media (max-width: 899px) {
+  #storybook .book-stage { flex: 1 0 auto; display: flex; justify-content: center; }
+  #storybook .book-nav, #storybook .book-bar { z-index: 2; }
+  #storybook .book-page { width: min(100%, 620px); grid-template-columns: minmax(0, 1fr); grid-template-areas: "art" "copy" "end"; align-content: start; row-gap: 16px; padding: 56px 4px 92px; position: relative; }
+  #storybook .book-copy p { font-size: 1.3rem; line-height: 1.65; }
+  #storybook .book-nav, #storybook .book-bar { position: absolute; bottom: calc(16px + env(safe-area-inset-bottom)); }
+  #storybook .book-nav { width: 52px; height: 52px; }
+  #storybook .book-nav.prev { left: 12px; }
+  #storybook .book-nav.next { right: 12px; }
+  #storybook .book-bar { left: 68px; right: 68px; gap: 0; }
+  #storybook .book-dots button { width: clamp(20px, 6vw, 28px); height: 32px; }
+}
+@media (min-width: 900px) {
+  #storybook { justify-content: safe center; }
+  #storybook .book-art, #storybook .book-stars { width: min(960px, calc(52vh * 4 / 3), 100%); max-height: 52vh; justify-self: center; }
+  #storybook .book-page { row-gap: 10px; }
+}
+.book-stars line.guide { stroke-dasharray: 2 2; stroke-dashoffset: 0; opacity: 0; animation: fade-in .6s ease forwards; }
+.book-stars circle.galaxy { fill: rgba(190, 200, 255, .5); }
+@media (prefers-reduced-motion: reduce) { .book-stars line.guide { animation: none; opacity: 1; } }
