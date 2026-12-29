@@ -91,6 +91,28 @@ body.sky-page .footer-bottom {
   line-height: 24px;
   white-space: nowrap;
 }
+/* 화면 가운데 조준 원 근처, 지금 가리키는 별자리 이름. 위치는 sky-view.js가 맞춘다. */
+.sky-aim-name {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  margin: 0;
+  max-width: calc(100% - 32px);
+  padding: 3px 10px 4px;
+  transform: translate(-50%, 0);
+  border-radius: 999px;
+  background: rgba(23, 16, 32, .72);
+  color: #ffd9a0;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  text-align: center;
+  pointer-events: none;
+}
+.sky-aim-name[hidden] { display: none !important; }
 .sky-short { display: none; }
 .sky-tools button {
   pointer-events: auto;

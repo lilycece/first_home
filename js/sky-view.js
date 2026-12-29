@@ -113,6 +113,7 @@
   const stage = document.getElementById("skyStage");
   const headingEl = document.getElementById("skyHeading");
   const headText = document.getElementById("skyHeadText");
+  const aimNameEl = document.getElementById("skyAimName");
   if (!canvas || !stage) return;
 
   const CITIES = [
@@ -153,6 +154,7 @@
   let moved = false;
   let userMoved = false;
   let aimKey = "";
+  let aimedId = "";
   let dirty = true;
   let lastRenderMinute = "";
 
@@ -305,6 +307,157 @@
     return best;
   }
 
+  // 화면 한가운데 조준 원. 폰·PC 모두 작은 원으로 두고, 이 안의 별자리를 가리킨 것으로 본다.
+  function reticleRadius(w, h) {
+    return Math.round(Math.max(22, Math.min(30, Math.min(w, h) * 0.068)));
+  }
+
+  function distToSegment(px, py, ax, ay, bx, by) {
+    const dx = bx - ax;
+    const dy = by - ay;
+    const len2 = dx * dx + dy * dy;
+    if (len2 < 1e-6) return Math.hypot(px - ax, py - ay);
+    let t = ((px - ax) * dx + (py - ay) * dy) / len2;
+    t = Math.max(0, Math.min(1, t));
+    return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+  }
+
+  // 조준점에서 별자리 별·연결선까지의 가장 가까운 거리. 땅 아래이거나 화면 밖이면 큰 값.
+  function constellationAimDist(c, cx, cy) {
+    let best = 1e9;
+    const pts = c.stars.map((s) => {
+      if (s.alt < -2) return null;
+      return project(s.az, s.alt);
+    });
+    pts.forEach((p) => {
+      if (!p) return;
+      best = Math.min(best, Math.hypot(p.x - cx, p.y - cy));
+    });
+    c.lines.forEach(([a, b]) => {
+      const pa = pts[a];
+      const pb = pts[b];
+      if (!pa || !pb) return;
+      best = Math.min(best, distToSegment(cx, cy, pa.x, pa.y, pb.x, pb.y));
+    });
+    return best;
+  }
+
+  // 원 안에 들어온 별자리를 우선하고, 없으면 가까운 별자리를 고른다. 너무 멀면 없음.
+  function pickAimedConstellation(sky, w, h) {
+    const cx = w / 2;
+    const cy = h / 2;
+    const r = reticleRadius(w, h);
+    const nearLimit = Math.max(r * 3.8, 92);
+    let inside = null;
+    let insideD = 1e9;
+    let nearest = null;
+    let nearestD = 1e9;
+    sky.constellations.forEach((c) => {
+      const visible = c.stars.some((s) => s.alt > 0 && project(s.az, s.alt));
+      if (!visible) return;
+      const d = constellationAimDist(c, cx, cy);
+      if (d < nearestD) { nearestD = d; nearest = c; }
+      if (d <= r && d < insideD) { insideD = d; inside = c; }
+    });
+    let pick = inside || (nearest && nearestD <= nearLimit ? nearest : null);
+    if (aimedId && pick) {
+      const prev = sky.constellations.find((c) => c.id === aimedId);
+      if (prev) {
+        const pd = constellationAimDist(prev, cx, cy);
+        const hold = inside ? r + 10 : nearLimit;
+        const pickD = inside ? insideD : nearestD;
+        if (pd <= hold && pd <= pickD + 16) pick = prev;
+      }
+    }
+    aimedId = pick ? pick.id : "";
+    return pick;
+  }
+
+  function drawReticle(w, h) {
+    const cx = w / 2;
+    const cy = h / 2;
+    const r = reticleRadius(w, h);
+    ctx.save();
+    ctx.globalAlpha = 1;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(255, 217, 160, .7)";
+    ctx.lineWidth = 1.35;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cx, cy, 1.6, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(255, 217, 160, .72)";
+    ctx.fill();
+    ctx.restore();
+    return r;
+  }
+
+  function placeAimName(aimed, w, h, r) {
+    if (!aimNameEl) return;
+    if (!aimed) {
+      aimNameEl.hidden = true;
+      aimNameEl.textContent = "";
+      return;
+    }
+    const name = aimed.name;
+    aimNameEl.hidden = false;
+    if (aimNameEl.textContent !== name) aimNameEl.textContent = name;
+    const below = h / 2 + r + 8;
+    const above = h / 2 - r - 30;
+    const statusTop = (() => {
+      if (!statusEl || statusEl.hidden) return h;
+      const base = stage.getBoundingClientRect();
+      return statusEl.getBoundingClientRect().top - base.top;
+    })();
+    const headingBottom = (() => {
+      if (!headingEl) return 0;
+      const base = stage.getBoundingClientRect();
+      return headingEl.getBoundingClientRect().bottom - base.top + BAND_H + 12;
+    })();
+    const mid = centroid(aimed);
+    const midP = mid ? project(mid.az, mid.alt) : null;
+    const findOpen = !!(findEl && !findEl.hidden);
+    const guideOpen = !!(guide && !guide.hidden);
+    // 찾기 화살표는 원 아래에 그려지므로 이름은 위에 둔다. 안내 카드가 위를 가리면 아래에 둔다.
+    let useAbove = findOpen || (midP && midP.y > h / 2 + 8);
+    if (guideOpen) useAbove = false;
+    if (useAbove && above < headingBottom) useAbove = false;
+    if (!useAbove && below + 22 > statusTop - 8 && above > headingBottom) useAbove = true;
+
+    const base = stage.getBoundingClientRect();
+    const blockers = [...stage.querySelectorAll(".sky-guide, .sky-card, .sky-places, .sky-banner, .sky-note, .sky-find, .sky-heading, .sky-tools, .sky-status")]
+      .filter((el) => !el.hidden && el.getClientRects().length)
+      .map((el) => {
+        const r = el.getBoundingClientRect();
+        return {
+          l: r.left - base.left - 4,
+          t: r.top - base.top - 4,
+          r: r.right - base.left + 4,
+          b: r.bottom - base.top + 4
+        };
+      });
+    const nameBox = (top) => {
+      const tw = Math.max(aimNameEl.offsetWidth, 72);
+      const th = Math.max(aimNameEl.offsetHeight, 22);
+      return { l: w / 2 - tw / 2, r: w / 2 + tw / 2, t: top, b: top + th };
+    };
+    const hits = (top) => {
+      const box = nameBox(top);
+      if (box.t < 4 || box.b > h - 4) return true;
+      return blockers.some((z) => box.l < z.r && box.r > z.l && box.t < z.b && box.b > z.t);
+    };
+    let top = useAbove ? above : below;
+    if (hits(top)) {
+      const other = useAbove ? below : above;
+      if (!hits(other)) top = other;
+      else {
+        aimNameEl.hidden = true;
+        return;
+      }
+    }
+    aimNameEl.style.top = `${top}px`;
+  }
+
   function centroid(c) {
     let x = 0, y = 0, n = 0;
     // 밝은 별이 하나도 없는 별자리(물고기자리 등)는 더 어두운 별까지 써서 이름표 자리를 잡는다.
@@ -431,7 +584,7 @@
 
   function uiZones() {
     const base = stage.getBoundingClientRect();
-    return [...stage.querySelectorAll(".sky-tools, .sky-heading, .sky-status, .sky-hint, .sky-note, .sky-banner, .sky-find, .sky-card, .sky-guide, .sky-places")]
+    return [...stage.querySelectorAll(".sky-tools, .sky-heading, .sky-status, .sky-hint, .sky-note, .sky-banner, .sky-find, .sky-card, .sky-guide, .sky-places, .sky-aim-name")]
       .filter((el) => !el.hidden && el.getClientRects().length)
       .map((el) => {
         const r = el.getBoundingClientRect();
@@ -560,6 +713,8 @@
     const sky = M.skyNow(date, lat, lon, window.SKY_DATA);
     aimIfNeeded(sky);
     const target = sky.constellations.find((c) => c.id === findId) || null;
+    const aimed = pickAimedConstellation(sky, w, h);
+    const aimR = reticleRadius(w, h);
 
     const g = ctx.createLinearGradient(0, 0, 0, h);
     g.addColorStop(0, "#171020");
@@ -569,20 +724,43 @@
 
     const labelQueue = [];
     frameLabels = labelQueue;
+    if (target && findEl) {
+      // 찾기 안내가 켜질 자리를 먼저 잡아, 조준 이름과 화살표가 겹치지 않게 한다.
+      findEl.hidden = false;
+    }
+    placeAimName(aimed, w, h, aimR);
     labelZones = uiZones();
+    labelZones.push({
+      l: w / 2 - aimR - 10,
+      t: h / 2 - aimR - 32,
+      r: w / 2 + aimR + 10,
+      b: h / 2 + aimR + 32
+    });
     drawField(date, lat, lon);
     drawHorizon(w, h);
     sky.constellations.forEach((c) => {
       const hi = target && c.id === target.id && findCentered(target);
+      const isAim = !!(aimed && c.id === aimed.id);
+      const dim = !!(aimed && !isAim && !hi);
       c.lines.forEach(([a, b]) => {
         const sa = c.stars[a], sb = c.stars[b];
         if (!sa || !sb) return;
         const pa = project(sa.az, sa.alt), pb = project(sb.az, sb.alt);
         if (!pa || !pb) return;
         const under = sa.alt < 0 || sb.alt < 0;
-        ctx.globalAlpha = under ? 0.28 : 0.6;
-        ctx.strokeStyle = hi ? "#f1e6cf" : "#9fb0cc";
-        ctx.lineWidth = hi ? 2.1 : 1.35;
+        if (isAim || hi) {
+          ctx.globalAlpha = under ? 0.42 : 0.96;
+          ctx.strokeStyle = "#f6edd8";
+          ctx.lineWidth = 2.25;
+        } else if (dim) {
+          ctx.globalAlpha = under ? 0.14 : 0.28;
+          ctx.strokeStyle = "#9fb0cc";
+          ctx.lineWidth = 1.15;
+        } else {
+          ctx.globalAlpha = under ? 0.28 : 0.6;
+          ctx.strokeStyle = "#9fb0cc";
+          ctx.lineWidth = 1.35;
+        }
         ctx.beginPath();
         ctx.moveTo(pa.x, pa.y);
         ctx.lineTo(pb.x, pb.y);
@@ -593,8 +771,10 @@
         const p = project(s.az, s.alt);
         if (!p) return;
         const under = s.alt < 0;
-        ctx.globalAlpha = under ? 0.38 : 1;
-        const rad = Math.max(0.9, 2.7 - s.mag * 0.38);
+        if (isAim || hi) ctx.globalAlpha = under ? 0.5 : 1;
+        else if (dim) ctx.globalAlpha = under ? 0.2 : 0.42;
+        else ctx.globalAlpha = under ? 0.38 : 1;
+        const rad = Math.max(0.9, 2.7 - s.mag * 0.38) * (isAim || hi ? 1.12 : 1);
         ctx.fillStyle = "#f4f7fb";
         ctx.beginPath();
         ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
@@ -604,10 +784,10 @@
             text: s.name,
             x: p.x + rad + 4,
             y: p.y - 2,
-            priority: 5 - s.mag,
+            priority: (isAim || hi ? 8 : 5) - s.mag,
             align: "left",
             font: "600 12px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif",
-            fill: "#d5dbe6"
+            fill: dim ? "rgba(213, 219, 230, .42)" : "#d5dbe6"
           });
         }
       });
@@ -616,15 +796,18 @@
         const p = project(mid.az, mid.alt);
         const onScreen = p && p.x > 28 && p.x < w - 28 && p.y > 36 && p.y < h - 36;
         const visibleStars = c.stars.filter((s) => s.alt > 0 && project(s.az, s.alt)).length;
-        if (onScreen && visibleStars >= 2) {
+        // 가리킨 별자리 이름은 조준 원 옆에 한 줄로 보여 주므로, 그림 위 이름표는 겹치지 않게 뺀다.
+        if (onScreen && visibleStars >= 2 && !isAim) {
           labelQueue.push({
             text: c.name,
             x: p.x,
             y: p.y + 34,
-            priority: 0.4,
+            priority: hi ? 2.4 : 0.4,
             align: "center",
-            font: "700 16px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif",
-            fill: "#f1e6cf",
+            font: hi
+              ? "800 17px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+              : "700 16px Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif",
+            fill: dim ? "rgba(241, 230, 207, .38)" : (hi ? "#ffe9b8" : "#f1e6cf"),
             lineWidth: 5
           });
         }
@@ -634,6 +817,7 @@
 
     paintLabels(labelQueue, w, h);
     frameLabels = null;
+    drawReticle(w, h);
     drawBody(sky.sun, "해", "#ffd9a0", 11);
     drawBody(sky.moon, "달", "#f4f1ff", 8);
     drawCompass(w);
